@@ -618,7 +618,7 @@ function removeStudentPrint(){
 }
 function prepareStudentPrint(){
   if(!['tarl','cc','ai','releve','classes'].includes(current)||!roster().length)return;
-  const source=[...document.querySelectorAll('#view table.structured-table')].find(t=>t.tBodies[0]?.rows.length===roster().length&&[...t.tHead?.rows[0]?.cells||[]].some(c=>/Code Massar|Nom et prénom|Nom complet/i.test(c.textContent)));
+  const source=current==='classes'?$('#studentList table'):[...document.querySelectorAll('#view table.structured-table')].find(t=>t.tBodies[0]?.rows.length===roster().length&&[...t.tHead?.rows[0]?.cells||[]].some(c=>/Code Massar|Nom et prénom|Nom complet/i.test(c.textContent)));
   if(!source&&current!=='tarl')return;
   removeStudentPrint();
   const root=document.createElement('div');
@@ -638,7 +638,8 @@ function prepareStudentPrint(){
       })));
     }else if(pages[i].length){
       const copy=source.cloneNode(true),body=copy.tBodies[0];
-      [...body.rows].forEach((row,j)=>{if(j<i*20||j>=i*20+pages[i].length)row.remove()});
+      [...body.rows].forEach((row,j)=>{if(j<i*20||j>=i*20+pages[i].length)row.remove();else row.hidden=false});
+      if(current==='classes')copy.querySelectorAll('.print-action').forEach(cell=>cell.remove());
       for(const input of copy.querySelectorAll('input,select')){
         const output=input.parentElement.querySelector('.cc-print-value');
         if(output)input.remove();
@@ -646,6 +647,8 @@ function prepareStudentPrint(){
       }
       page.append(copy);
     }
+    const results=page.querySelector('table.structured-table');
+    if(results)formatPrintRosterTable(results);
     if(current==='tarl'&&i===pages.length-1)page.insertAdjacentHTML('beforeend',tarlPrintStats());
     root.append(page);
   }
@@ -1439,7 +1442,25 @@ function refreshManualSchoolProvince(form){
   form.elements.province.innerHTML=adminOptions(adminProvinces(form.elements.academy.value),'','Choisir une province');
 }
 function printStudentRowHeight(index,count){
-  return index===0?'5.15mm':Math.min(3.35,88/Math.max(1,count))+'mm';
+  return index===0?'6mm':Math.min(5.1,100/Math.max(1,count))+'mm';
+}
+function formatPrintRosterTable(tableElement){
+  const headers=[...tableElement.tHead.rows[0].cells];
+  const widths=headers.flatMap(cell=>{
+    if(cell.colSpan>1)return Array(cell.colSpan).fill('');
+    if(cell.classList.contains('print-name')||/nom et prénom/i.test(cell.textContent))return ['31%'];
+    if(/^s*code massars*$/i.test(cell.textContent))return ['13%'];
+    if(cell.textContent.trim()==='N°')return ['5%'];
+    return [''];
+  });
+  const group=document.createElement('colgroup');
+  for(const width of widths){
+    const col=document.createElement('col');
+    if(width)col.style.width=width;
+    group.append(col);
+  }
+  tableElement.prepend(group);
+  tableElement.classList.add('print-roster-table');
 }
 if(typeof document!=='undefined'){
   const style=document.createElement('style');
@@ -1457,6 +1478,24 @@ if(typeof document!=='undefined'){
     .two-page-print :is(.livret-print-statistics,.tarl-report-stats) .result-dashboard-ring{width:15mm}
     .two-page-print :is(.livret-print-statistics,.tarl-report-stats) .tablewrap>table{zoom:1}
     .two-page-print .tarl-report-stats .report-chart{border-radius:0}
+    .two-page-print>.print-roster-table,.two-page-print>.tablewrap>.print-roster-table,
+    .two-page-print.livret-print-page>.tablewrap>.structured-table,
+    .two-page-print .filled-livret-table>.tablewrap>.structured-table{
+      width:100%!important;table-layout:fixed;border-collapse:collapse;margin:0;
+    }
+    .two-page-print>.print-roster-table tbody td,
+    .two-page-print>.tablewrap>table tbody td,.two-page-print .filled-livret-table tbody td{
+      height:var(--student-row-height);font-size:9.5pt!important;line-height:1.12!important;
+      padding:0 2px!important;vertical-align:middle;text-align:center;overflow-wrap:anywhere;
+    }
+    .two-page-print .structured-table th{font-size:9pt!important;text-align:center;vertical-align:middle}
+    .two-page-print .structured-table td.print-name,
+    .two-page-print .filled-livret-table .structured-table tr>:first-child{ text-align:center!important;vertical-align:middle;white-space:normal!important }
+    .two-page-print .print-roster-table tr>*{width:auto!important;min-width:0!important;max-width:none!important;position:static!important}
+    .two-page-print .structured-table thead th{background:#eaf1f7!important;color:#20374a!important}
+    .two-page-print .structured-table th,.two-page-print .structured-table td{border:1px solid #b8c9d8}
+    .two-page-print .structured-table tr{break-inside:avoid}
+    .two-page-print .structured-table thead{display:table-header-group}
   }`;
   document.head.append(style);
 }
