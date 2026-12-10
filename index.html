@@ -117,7 +117,8 @@ const descOpenV4=openDescriptorGrid;openDescriptorGrid=function(k){let t=k.split
 async function importSeveralLivrets(mode){let fs=await pickMany('.xlsx');if(!fs.length)return;livretMode=mode;let old=pick;try{for(let f of fs){pick=async()=>f;await importWorkbook('LIVRET')}}finally{pick=old}render()}
 const lvV4=livret;livret=function(){let m=templateFor('LIVRET');return `<div class="toolbar"><button onclick="importSeveralLivrets('saisie')">📥 Importer plusieurs livrets officiels</button><button class="secondary" onclick="importSeveralLivrets('analyse')">📊 Analyser plusieurs livrets remplis</button></div><div class="card"><div class="row"><span class="pill ${m?'A':''}">1 · Import du livret</span><span class="muted">→</span><span class="pill ${m&&rubric('CC')?'B':''}">2 · Report des seuils disponibles</span><span class="muted">→</span><span class="pill ${m?'A':''}">3 · Export du classeur</span></div></div>`+lvV4()};
 // Numeric quick-entry keypad, attached only to real editable grade cells.
-let keypadEnabled=true;const renderBeforeKeypad=render;render=function(){renderBeforeKeypad();if(!['cc','ai'].includes(current)||!document.querySelector('[data-mark]'))return;let inputs=[...document.querySelectorAll('[data-mark]')],pos=0;let panel=document.createElement('div');panel.className='card noprint';panel.innerHTML='<div class="row"><h2>Clavier de saisie rapide</h2><span class="spacer"></span><button class="secondary" id="toggleK">Masquer / afficher</button></div><div id="keybody"></div>';$('#view').append(panel);let body=panel.querySelector('#keybody');function show(){body.style.display=keypadEnabled?'block':'none';let e=inputs[pos],name=roster().find(s=>s.id===e.dataset.id)?.name;let max=+e.max;body.innerHTML=`<p><b>${esc(name)}</b> · ${esc(e.dataset.code)} / ${max}</p><div class="row">${Array.from({length:Math.round(max*4)+1},(_,i)=>i/4).map(v=>`<button data-kval="${v}" class="secondary" style="min-width:48px">${fmt(v)}</button>`).join('')}</div><div class="row" style="margin-top:12px"><button id="kprev" class="secondary">← Précédent</button><button id="kclear" style="background:#dc2626">Effacer</button><button id="knext">Suivant →</button><span class="pill">Cellule ${pos+1} / ${inputs.length}</span></div>`;body.querySelectorAll('[data-kval]').forEach(b=>b.onclick=()=>{e.value=b.dataset.kval;e.dispatchEvent(new Event('change'));pos=Math.min(pos+1,inputs.length-1);inputs[pos].focus();show()});body.querySelector('#kprev').onclick=()=>{pos=Math.max(0,pos-1);inputs[pos].focus();show()};body.querySelector('#knext').onclick=()=>{pos=Math.min(inputs.length-1,pos+1);inputs[pos].focus();show()};body.querySelector('#kclear').onclick=()=>{e.value='';e.dispatchEvent(new Event('change'));show()}}inputs.forEach((e,i)=>e.addEventListener('focus',()=>{pos=i;show()}));panel.querySelector('#toggleK').onclick=()=>{keypadEnabled=!keypadEnabled;show()};show()};
+let keypadEnabled=true;function mountNumericKeypad(inputs){if(!inputs.length)return null;let pos=0;let panel=document.createElement('div');panel.className='card noprint';panel.innerHTML='<div class="row"><h2>Clavier de saisie rapide</h2><span class="spacer"></span><button class="secondary" id="toggleK">Masquer / afficher</button></div><div id="keybody"></div>';$('#view').append(panel);let body=panel.querySelector('#keybody');function show(){body.style.display=keypadEnabled?'block':'none';let e=inputs[pos],name=e.dataset.studentName||roster().find(s=>s.id===e.dataset.id)?.name;let max=+e.max;body.innerHTML=`<p><b>${esc(name)}</b> · ${esc(e.dataset.code)} / ${max}</p><div class="row">${Array.from({length:Math.round(max*4)+1},(_,i)=>i/4).map(v=>`<button data-kval="${v}" class="secondary" style="min-width:48px">${fmt(v)}</button>`).join('')}</div><div class="row" style="margin-top:12px"><button id="kprev" class="secondary">← Précédent</button><button id="kclear" style="background:#dc2626">Effacer</button><button id="knext">Suivant →</button><span class="pill">Cellule ${pos+1} / ${inputs.length}</span></div>`;body.querySelectorAll('[data-kval]').forEach(b=>b.onclick=()=>{e.value=b.dataset.kval;e.dispatchEvent(new Event('change'));pos=Math.min(pos+1,inputs.length-1);inputs[pos].focus();show()});body.querySelector('#kprev').onclick=()=>{pos=Math.max(0,pos-1);inputs[pos].focus();show()};body.querySelector('#knext').onclick=()=>{pos=Math.min(inputs.length-1,pos+1);inputs[pos].focus();show()};body.querySelector('#kclear').onclick=()=>{e.value='';e.dispatchEvent(new Event('change'));show()}}inputs.forEach((e,i)=>e.addEventListener('focus',()=>{pos=i;show()}));panel.querySelector('#toggleK').onclick=()=>{keypadEnabled=!keypadEnabled;show()};show();return panel}
+const renderBeforeKeypad=render;render=function(){renderBeforeKeypad();if(['cc','ai'].includes(current))mountNumericKeypad([...document.querySelectorAll('[data-mark]')])};
 // Period dashboard, individual reports and a light print-only layout.
 const bands=['A','B','C','D','N/A','INC'],bandColors=['#79c8a1','#84cbe9','#f7d88c','#f3a7ac','#d8dde6','#c6b6ec'];
 function periodRecord(s){let r=rubric('CC'),ccRow=marks('CC')[s.id]||{},cv=total(ccRow,r),a=aiPeriodRow(s.id),ccStarted=Object.values(ccRow).some(v=>num(v)!==null),aiStarted=aiTypes.some(t=>Object.values(marks(t)[s.id]||{}).some(v=>num(v)!==null));return {s,cc:cv,ai:a.total,bilan:finalScore(cv,a.total),ccStarted,aiStarted}}
@@ -135,7 +136,7 @@ if(typeof document!=='undefined'){let s=document.createElement('style');s.textCo
 let ccView='menu';function setCCView(v){ccView=v;render()}const gradeV6=gradePage;gradePage=function(t){if(current!=='cc')return gradeV6(t);if(!cls())return noClass();if(ccView==='menu')return filters(sel('Contrôle continu','cc',[1,2,3]))+`<div class="grid"><button class="tile" style="--accent:#1685d4" onclick="setCCView('notes')"><span>📝</span>Tableau des notes CC<small>Saisir par compétence</small></button><button class="tile" style="--accent:#16a34a" onclick="setCCView('officiel')"><span>📊</span>Fichier officiel Notes CC<small>Importer ou exporter</small></button></div>`;if(ccView==='officiel')return filters(sel('Contrôle','cc',[1,2,3]))+`<div class="toolbar"><button class="secondary" onclick="setCCView('menu')">← Contrôles continus</button><button onclick="importWorkbook('classes')">Importer le fichier officiel</button><button onclick="exportMassar()">Exporter le fichier officiel rempli</button></div><div class="card"><h2>Notes de la période 2 dans le modèle officiel</h2>${table(['Code Massar','Élève','Contrôle /20','AI /20'],roster().map(s=>{let v=semesterScores(s.id);return [esc(s.code),esc(s.name),fmt(v.cc),fmt(v.ai)]}))}</div>`;return `<div class="toolbar"><button class="secondary" onclick="setCCView('menu')">← Contrôles continus</button></div>`+gradeV6(t)};const descOpenV6=openDescriptorGrid;openDescriptorGrid=function(k){if(k.split('|')[2]==='CC')ccView='notes';descOpenV6(k)};
 let tarlActive=null;function selectTarl(id,k){tarlActive={id,k};render()}function nextTarlTarget(){let a=roster(),r=tarlActive&&a.find(s=>s.id===tarlActive.id);if(r&&tarlLogic(tset()[r.id]||{}).needed)return {id:r.id,k:tarlLogic(tset()[r.id]||{}).needed};let s=a.find(s=>tarlLogic(tset()[s.id]||{}).needed);return s?{id:s.id,k:tarlLogic(tset()[s.id]||{}).needed}:null}function tarlQuickValue(v){let a=tarlActive||nextTarlTarget();if(!a)return;let row=trow(a.id);row[a.k]=v;let result=tarlLogic(row);for(let n of tkeys)if(result.data[n]==='N/A')delete row[n];tarlActive=result.needed?{id:a.id,k:result.needed}:null;if(!tarlActive)tarlActive=nextTarlTarget();save();render()}function stepTarl(dir){let a=roster(),idx=a.findIndex(s=>s.id===tarlActive?.id),s=a[Math.max(0,Math.min(a.length-1,idx+dir))];if(s)tarlActive={id:s.id,k:tarlLogic(tset()[s.id]||{}).needed||'LPS'};render()}
 tarlClick=function(id,k){selectTarl(id,k)};const tarlV6=tarl;tarl=function(){let h=tarlV6();if(!cls()||ctx.mode!=='saisie'||!roster().length)return h;let a=tarlActive&&roster().some(s=>s.id===tarlActive.id)?tarlActive:nextTarlTarget();tarlActive=a;if(!a)return h;let s=roster().find(x=>x.id===a.id);return `<div class="card noprint"><div class="row"><h2>Saisie rapide TaRL</h2><span class="spacer"></span><span class="pill">${esc(s.name)} · ${esc(a.k)}</span></div><div class="row"><button class="secondary" onclick="stepTarl(-1)">← Précédent</button><button class="val0" style="font-size:26px;min-width:84px" onclick="tarlQuickValue(0)">0</button><button class="val1" style="font-size:26px;min-width:84px" onclick="tarlQuickValue(1)">1</button><button class="secondary" onclick="tarlQuickValue(null)">Effacer</button><button onclick="stepTarl(1)">Suivant →</button><span class="muted">Touches 0 et 1 : saisie et passage automatique.</span></div></div>`+h};if(typeof document!=='undefined')document.addEventListener('keydown',e=>{if(current==='tarl'&&ctx.mode==='saisie'&&!$('#dlg').open&&!['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)&&['0','1'].includes(e.key)){e.preventDefault();tarlQuickValue(+e.key)}});
-const previousClassPanel=classes;classes=function(){let c=cls(),arch=S.archivedClasses||[];return `<div class="grid">${statCard('Classes',S.classes.length)}${statCard('Élèves',S.classes.reduce((s,c)=>s+c.students.length,0))}${statCard('Année scolaire',S.settings.year)}<button class="tile" style="--accent:#1685d4;min-height:100px" onclick="importWorkbook('classes')"><span>📥</span>Importer une classe</button></div><div class="toolbar"><button onclick="newClass()">＋ Nouvelle classe</button><button class="secondary" onclick="newStudent()" ${c?'':'disabled'}>＋ Nouvel élève</button></div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(310px,1fr))"><div class="card"><h2>Classes importées</h2>${table(['Classe','Niveau','Effectif','Actions'],S.classes.map(s=>[`<button class="secondary" onclick="ctx.classId='${s.id}';render()">${esc(s.name)}</button>`,esc(s.level),s.students.length,`<button class="secondary" onclick="renameClass('${s.id}')">Modifier</button> <button style="background:#d65e72" onclick="archiveClass('${s.id}')">Supprimer</button>`]))}</div><div class="card"><h2>Liste des élèves · ${esc(c?.name||'—')}</h2><input id="rosterSearch" placeholder="Nom ou code Massar" oninput="let q=this.value.toLowerCase();document.querySelectorAll('#studentList tbody tr').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q))"><div id="studentList">${table(['Code Massar','N°','Nom complet','Fiche'],roster().map((s,i)=>[esc(s.code),i+1,esc(s.name),`<button onclick="showIndividual('${c.id}','${s.id}')">Voir fiche</button> <button class="secondary" onclick="editStudent('${s.id}')">Modifier</button>`]))}</div></div></div>${arch.length?'<div class="card"><h2>Classes archivées</h2>'+table(['Classe','Action'],arch.map(s=>[esc(s.name),`<button onclick="restoreClass('${s.id}')">Restaurer</button>`]))+'</div>':''}`};
+const previousClassPanel=classes;classes=function(){let c=cls(),arch=S.archivedClasses||[];return `<div class="grid">${statCard('Classes',S.classes.length)}${statCard('Élèves',S.classes.reduce((s,c)=>s+c.students.length,0))}${statCard('Année scolaire',S.settings.year)}<button class="tile" style="--accent:#1685d4;min-height:100px" onclick="importWorkbook('classes')"><span>📥</span>Importer une classe</button></div><div class="toolbar"><button onclick="newClass()">＋ Nouvelle classe</button><button class="secondary" onclick="newStudent()" ${c?'':'disabled'}>＋ Nouvel élève</button></div><div class="card"><h2>Classes importées</h2>${table(['Classe','Niveau','Effectif','Actions'],S.classes.map(s=>[`<button class="secondary" onclick="ctx.classId='${s.id}';render()">${esc(s.name)}</button>`,esc(s.level),s.students.length,`<button class="secondary" onclick="renameClass('${s.id}')">Modifier</button> <button style="background:#d65e72" onclick="archiveClass('${s.id}')">Supprimer</button>`]))}</div><div class="card full-roster"><h2>Liste des élèves · ${esc(c?.name||'—')}</h2><input id="rosterSearch" placeholder="Nom ou code Massar" oninput="let q=this.value.toLowerCase();document.querySelectorAll('#studentList tbody tr').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q))"><div id="studentList">${table(['Code Massar','N°','Nom complet','Fiche'],roster().map((s,i)=>[esc(s.code),i+1,esc(s.name),`<button onclick="showIndividual('${c.id}','${s.id}')">Voir fiche</button> <button class="secondary" onclick="editStudent('${s.id}')">Modifier</button> <button class="secondary" onclick="moveRosterStudent('${s.id}')" ${S.classes.length<2?'disabled':''}>Déplacer</button> <button class="secondary student-delete" onclick="removeRosterStudent('${s.id}')">Supprimer</button>`]))}</div></div>${arch.length?'<div class="card"><h2>Classes archivées</h2>'+table(['Classe','Action'],arch.map(s=>[esc(s.name),`<button onclick="restoreClass('${s.id}')">Restaurer</button>`]))+'</div>':''}`};
 // Match the exact verified source PDFs; never infer a new barème from its filename alone.
 const verifiedPDFs={'4815534538405eefd49b107fc86e6e5eb7c12d7f8811bf5d41a9f32a6b2b6ef7':'1AC','45aa7ec870620dcc623007a70b146bb9cdfb1dd0e193051ec468c0f6faf8eaa4':'2AC','19501089314b4755472d9454953fdb93f58a950b25dde46bb87e127f00117c8d':'3AC'};
 async function fingerprint(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('')}
@@ -156,15 +157,15 @@ function excelMastery(v){let s=String(v??'').trim().toUpperCase();return ['A','B
 const sourceBeforeManual=sourceLivretCell;sourceLivretCell=function(m,c,st){let v=m.manualValues?.[c.code]?.[st.col];return livretMode!=='analyse'&&v? v==='NA'?'N/A':v:sourceBeforeManual(m,c,st)};
 function editLivretCell(code,col,value){let m=templateFor('LIVRET');if(!m?.officialLivret)return;m.manualValues??={};m.manualValues[code]??={};if(value)m.manualValues[code][col]=value;else delete m.manualValues[code][col];save()}
 const exportBeforeLivretFix=exportTemplate;exportTemplate=async function(t){let m=templateFor(t);if(t!=='LIVRET'||!m?.officialLivret)return exportBeforeLivretFix(t);try{let book=await openBook(un64(m.bytes)),{doc,rows}=readSheet(book,m.sheet),source=officialLivret(rows);if(!source)throw Error('Structure du livret officiel non reconnue.');let count=0,evaluated=0;for(const comp of source.competences)for(const st of source.students){let v=excelMastery(sourceLivretCell(m,comp,st));if(v!=='NA')evaluated++;if(patchCell(doc,comp.row,st.col,v))count++}book.files.set(m.sheet,te.encode(new XMLSerializer().serializeToString(doc)));download(m.name.replace(/\.xlsx$/i,'')+'_rempli.xlsx',zip(book.files),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');note(`${count} cellules renseignées (${evaluated} niveaux A–D ; ${count-evaluated} NA). Le classeur original, ses feuilles, styles et validations sont conservés.`)}catch(e){note('Export impossible : '+e.message)}};
-const livretBeforeFix=livret;livret=function(){let h=livretBeforeFix(),m=templateFor('LIVRET');if(!m?.officialLivret||!m.sourceStudents)return h;let st=m.sourceStudents,cs=m.sourceCompetences||m.competences;let manual=livretMode==='analyse'?'':`<div class="card noprint"><h2>Compléter le livret officiel</h2><p>Les niveaux calculés sont proposés automatiquement. Vous pouvez corriger une cellule sans modifier les notes sources.</p>${table(['Code','Compétence',...st.map(s=>s.name)],cs.map(c=>[esc(c.code),esc(c.label),...st.map(s=>`<select aria-label="${esc(c.code+' '+s.name)}" onchange="editLivretCell('${esc(c.code)}','${s.col}',this.value)">${opt([['','Automatique ('+excelMastery(sourceBeforeManual(m,c,s))+')'],'A','B','C','D','NA'],m.manualValues?.[c.code]?.[s.col]||'')}</select>`)]))}</div>`;return `<div class="toolbar"><button onclick="exportTemplate('LIVRET')">Exporter livret rempli (Excel officiel)</button><button onclick="printLivretTwoPages()">Imprimer le livret · 2 pages</button></div>`+h+manual};
+const livretBeforeFix=livret;livret=function(){let h=livretBeforeFix(),m=templateFor('LIVRET');if(!m?.officialLivret||!m.sourceStudents)return h;return `<div class="toolbar"><button onclick="exportTemplate('LIVRET')">Exporter livret rempli (Excel officiel)</button><button onclick="printLivretTwoPages()">Imprimer le livret · 2 pages</button></div>`+h};
 function livretPrintPages(m){let st=m.sourceStudents||[],cs=m.sourceCompetences||m.competences||[],half=Math.ceil(st.length/2),parts=[st.slice(0,half),st.slice(half)].filter(a=>a.length);return parts.map((part,i)=>`<section class="livret-print-page"><h2>Livret de compétences — ${esc(cls()?.name)} · P${ctx.period}</h2><div class="livret-print-meta">Académie : ${esc(m.meta?.academy||S.settings.academy||'—')} · Direction : ${esc(m.meta?.province||S.settings.province||'—')}<br>Établissement : ${esc(m.meta?.school||S.settings.school||'—')} · Enseignant : ${esc(S.settings.teacher||'—')} · ${esc(S.settings.year)}</div>${table(['Élève',...cs.map(c=>c.code)],part.map(s=>[esc(s.name),...cs.map(c=>esc(excelMastery(sourceLivretCell(m,c,s))))]))}<p class="livret-print-footer">A : maîtrise avancée · B : bonne maîtrise · C : faible maîtrise · D : non-maîtrise · NA : non évalué · Page ${i+1}/${parts.length}</p></section>`).join('')}
 function printLivretTwoPages(){let m=templateFor('LIVRET');if(!m?.sourceStudents)return note('Importez le livret officiel avant impression.');let root=document.createElement('div');root.id='livretPrintOnly';root.innerHTML=livretPrintPages(m);document.body.append(root);document.body.classList.add('print-livret');window.print();document.body.classList.remove('print-livret');root.remove()}
 if(typeof document!=='undefined'){let p=document.createElement('style');p.textContent=`#livretPrintOnly{display:none}@media print{body.print-livret> *:not(#livretPrintOnly){display:none!important}body.print-livret #livretPrintOnly{display:block!important;color:#334155;background:white}.livret-print-page{break-after:page;page-break-after:always;break-inside:avoid}.livret-print-page:last-child{break-after:auto;page-break-after:auto}.livret-print-page h2{font-size:16pt;margin:0 0 5px;color:#334155}.livret-print-meta{font-size:9pt;margin:0 0 8px;line-height:1.4}.livret-print-page table{font-size:8.5pt;table-layout:fixed;width:100%;border-collapse:collapse}.livret-print-page th:first-child{width:27%}.livret-print-page td,.livret-print-page th{padding:3px 4px!important;text-align:center;border:1px solid #d6e0e9!important}.livret-print-page td:first-child{text-align:left}.livret-print-footer{font-size:8pt;margin:6px 0;color:#536474}.livret-print-page th{background:#edf3f8!important}}`;document.head.appendChild(p)}
 // Current academic scope: S1/P2, one written control per period. TaRL remains independent.
 const defaultsBeforeP2=defaults;defaults=function(){let a=defaultsBeforeP2();for(let l of levels)a[l+'|2|CC']=clone(a[l+'|1|CC']);return a};
 function setupP2(){if(S.settings.period2Setup)return;S.settings.period2Setup=true;let has=Object.keys(S.descs).length>0;for(let l of levels){let k=l+'|2|CC';if(has&&!S.descs[k]&&!S.archivedDescs?.[k])S.descs[k]=clone(defaults()[k])}save()}
-const selBeforeP2=sel;sel=function(label,k,a){if(k==='cc')return '';if(k==='sem')return selBeforeP2(label,k,[1]);if(k==='period')return selBeforeP2(label,k,[2]);return selBeforeP2(label,k,a)};
-const renderBeforeP2=render;render=function(){ctx.sem=1;ctx.period=2;ctx.cc=1;setupP2();renderBeforeP2()};
+const selBeforeP2=sel;sel=function(label,k,a){if(k==='cc'&&current!=='cc')return '';if(k==='sem')return selBeforeP2(label,k,[1]);if(k==='period')return selBeforeP2(label,k,[2]);return selBeforeP2(label,k,a)};
+const renderBeforeP2=render;render=function(){ctx.sem=1;ctx.period=2;if(current!=='cc'||![1,2,3].includes(ctx.cc))ctx.cc=1;setupP2();renderBeforeP2()};
 let descriptorLevel='1AC';function deleteArchivedDesc(k){if(!S.archivedDescs?.[k]||!confirm('Supprimer définitivement ce descriptif archivé ? Les notes sont conservées.'))return;delete S.archivedDescs[k];save();render()}
 function restoreReferenceDesc(k){let r=defaults()[k];if(!r)return;if(!confirm('Restaurer le barème de référence de la période 2 ?'))return;S.descs[k]=clone(r);save();render()}
 desc=function(){let l=descriptorLevel,keys=types.map(t=>l+'|2|'+t),arch=Object.entries(S.archivedDescs||{}).filter(([k])=>k.startsWith(l+'|2|')),docs=Object.entries(S.archivedDescriptorDocs||{}).filter(([id,d])=>!d.meta?.level||d.meta.level===l);return `<div class="toolbar"><label>Niveau<select onchange="descriptorLevel=this.value;render()">${opt(levels,l)}</select></label><label>Semestre<select disabled><option>Semestre 1</option></select></label><label>Période<select disabled><option>Période 2</option></select></label></div><div class="card"><h2>Descriptifs pédagogiques · ${l}</h2><p>Barèmes de référence en lecture seule. Les compétences et seuils sont intégrés au programme.</p></div>${keys.map(k=>{let t=k.split('|')[2],r=S.descs[k];return r?`<div class="card"><div class="row"><h2>${typeNames[t]}</h2><span class="spacer"></span><button style="background:#c64e60" onclick="archiveDesc('${k}')">Supprimer</button></div>${table(['Code','Compétence','Barème','Minimum A','Minimum B','Minimum C'],r.map(x=>[esc(x.code),esc(x.label||competencyLabels[x.code]||x.code),fmt(x.max),fmt(x.a),fmt(x.b),fmt(x.c)]))}<p class="ok">Total : ${fmt(r.reduce((s,x)=>s+x.max,0))} / ${t==='CC'?20:5}</p></div>`:`<div class="card"><div class="row"><h2>${typeNames[t]} — non disponible</h2><span class="spacer"></span>${S.archivedDescs?.[k]?`<button onclick="restoreDesc('${k}')">Restaurer</button> <button style="background:#c64e60" onclick="deleteArchivedDesc('${k}')">Supprimer définitivement</button>`:defaults()[k]?`<button onclick="restoreReferenceDesc('${k}')">Restaurer le descriptif</button>`:''}</div></div>`}).join('')}${docs.length?`<div class="card"><h2>Documents archivés</h2>${table(['Document','Action'],docs.map(([id,d])=>[esc(d.name),`<button onclick="restoreDescriptorDocument('${id}')">Restaurer</button> <button style="background:#c64e60" onclick="deleteArchivedDocument('${id}')">Supprimer définitivement</button>`]))}</div>`:''}`};
@@ -296,7 +297,28 @@ const isMastery=v=>['A','B','C','D'].includes(String(v??'').trim().toUpperCase()
 const cleanMastery=v=>isMastery(v)?String(v).trim().toUpperCase():'';
 const priorLivretMastery=livretValue;livretValue=function(s,code){const k=norm(code);if(['LF','CO','PO','PD'].includes(k)){const r=rubric(k,ctx.period),v=total(marks(k,ctx.period,0,ctx.sem)[s.id],r);return cleanMastery(aiLevel(v))||null}const r=(rubric('CC')||[]).find(x=>norm(x.code)===k);if(r)return cleanMastery(mastery(num(marks('CC')[s.id]?.[r.code]),r))||null;return priorLivretMastery(s,code)};
 function livretDisplayModel(){const m=templateFor('LIVRET');if(m?.sourceStudents)return m;if(!cls()||!roster().length)return null;const sourceStudents=roster().map((s,i)=>({col:colName(i+5),name:s.name}));return {sourceStudents,sourceCompetences:(rubric('CC')||[]).map(c=>({code:c.code,label:c.label||c.code})),columns:Object.fromEntries(roster().map((s,i)=>[s.code,sourceStudents[i].col])),displayOnly:true};}
-function livretDisplayCompetences(m){const base=[...(m.sourceCompetences||m.competences||[])],seen=new Set(base.map(c=>norm(c.code)));for(const code of [...(rubric('CC')||[]).map(c=>c.code),'LF','CO','PO','PD'])if(!seen.has(norm(code))){base.push({code,label:typeNames[code]||code,supplemental:true});seen.add(norm(code))}return base;}
+const livretCompetenceOrder=['CE1F','CE1','CE2','CE3','VLA','VLA1F','PE','LF','CO','PO'];
+function livretCompetenceKey(c){
+  return livretLinkedActivity(c)||norm(c.code);
+}
+function orderLivretCompetences(items){
+  const rank=item=>{
+    const index=livretCompetenceOrder.indexOf(livretCompetenceKey(item));
+    return index<0?livretCompetenceOrder.length:index;
+  };
+  return items.filter(c=>livretCompetenceKey(c)!=='PD'&&!/^PARTICIPATIONETDEVOIRS?$/.test(norm(c.label))).sort((a,b)=>rank(a)-rank(b));
+}
+function livretDisplayCompetences(m){
+  const base=[...(m.sourceCompetences||m.competences||[])];
+  const seen=new Set(base.map(livretCompetenceKey));
+  for(const code of [...(rubric('CC')||[]).map(c=>c.code),'LF','CO','PO']){
+    if(!seen.has(norm(code))){
+      base.push({code,label:typeNames[code]||code,supplemental:true});
+      seen.add(norm(code));
+    }
+  }
+  return orderLivretCompetences(base);
+}
 function livretPresentationValue(m,c,st){if(c.supplemental||m.displayOnly){if(livretMode==='analyse'&&!m.displayOnly)return '';const code=Object.keys(m.columns||{}).find(k=>m.columns[k]===st.col),s=roster().find(x=>x.code===code);return s?cleanMastery(livretValue(s,c.code)):''}return cleanMastery(sourceLivretCell(m,c,st));}
 function livretColored(v){v=cleanMastery(v);return v?`<span class="livret-grade livret-grade-${v}">${v}</span>`:'';}
 function livretResultTable(m,students,start=0){const cs=livretDisplayCompetences(m);return table(['N°','Élève',...cs.map(c=>c.code)],students.map((s,i)=>[start+i+1,esc(String(s.name||'').toLocaleUpperCase('fr-FR')),...cs.map(c=>livretColored(livretPresentationValue(m,c,s)))]));}
@@ -306,7 +328,7 @@ const oldLivretPresentation=livret;livret=function(){let h=oldLivretPresentation
 function tintLivretCell(e){const selected=e.options[e.selectedIndex];const v=cleanMastery(e.value||selected?.textContent);e.classList.remove('livret-edit-A','livret-edit-B','livret-edit-C','livret-edit-D');if(v)e.classList.add('livret-edit-'+v)}
 const renderBeforeLivretPrint=render;render=function(){renderBeforeLivretPrint();document.body.classList.toggle('livret-screen',current==='livret');if(current==='livret'){for(const e of document.querySelectorAll('select[onchange^="editLivretCell"]')){tintLivretCell(e);e.addEventListener('change',()=>{tintLivretCell(e);const m=livretDisplayModel(),summary=document.querySelector('.livret-summary .tablewrap'),inline=document.querySelector('.livret-inline-print');if(m&&summary)summary.outerHTML=livretResultTable(m,m.sourceStudents);if(m&&inline)inline.innerHTML=livretPrintPages(m)})}}};
 // Les classeurs officiels gardent leurs colonnes et styles ; les NA automatiques ne sont plus écrits.
-const exportBeforeBlankLivret=exportTemplate;exportTemplate=async function(t){const m=templateFor(t);if(t!=='LIVRET'||!m?.officialLivret)return exportBeforeBlankLivret(t);try{const book=await openBook(un64(m.bytes)),{doc,rows}=readSheet(book,m.sheet),source=officialLivret(rows);if(!source)throw Error('Structure du livret officiel non reconnue.');let n=0;for(const comp of source.competences)for(const st of source.students){const val=cleanMastery(sourceLivretCell(m,comp,st));if(val){if(patchCell(doc,comp.row,st.col,val))n++;}else if(/^(NA|N\/A)$/i.test(String(rows.get(comp.row)?.[st.col]??'').trim())||m.manualValues?.[comp.code]?.[st.col]==='NA'){const cell=els(doc,'c').find(c=>c.getAttribute('r')===st.col+comp.row);if(cell&&!direct(cell,'f')){for(const ch of [...cell.children])if(['v','is'].includes(ch.localName))cell.removeChild(ch);cell.removeAttribute('t')}}}book.files.set(m.sheet,te.encode(new XMLSerializer().serializeToString(doc)));download(m.name.replace(/\.xlsx$/i,'')+'_rempli.xlsx',zip(book.files),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');note(`${n} niveaux A–D renseignés. Les cases non évaluées sont laissées vides ; la structure originale est conservée.`)}catch(e){note('Export impossible : '+e.message)}};
+const exportBeforeBlankLivret=exportTemplate;exportTemplate=async function(t){const m=templateFor(t);if(t!=='LIVRET'||!m?.officialLivret)return exportBeforeBlankLivret(t);try{const book=await openBook(un64(m.bytes)),{doc,rows}=readSheet(book,m.sheet),source=officialLivret(rows);if(!source)throw Error('Structure du livret officiel non reconnue.');let n=0;for(const comp of source.competences)for(const st of source.students){const val=cleanMastery(sourceLivretCell(m,comp,st));if(val){if(patchCell(doc,comp.row,st.col,val))n++;}else if(/^(NA|N\/A)$/i.test(String(rows.get(comp.row)?.[st.col]??'').trim())||m.manualValues?.[comp.code]?.[st.col]==='NA'){const cell=els(doc,'c').find(c=>c.getAttribute('r')===st.col+comp.row);if(cell&&!direct(cell,'f')){for(const ch of [...cell.children])if(['v','is'].includes(ch.localName))cell.removeChild(ch);cell.removeAttribute('t')}}}book.files.set(m.sheet,te.encode(new XMLSerializer().serializeToString(doc)));download(m.name,zip(book.files),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');note(`${n} niveaux A–D renseignés. Les cases non évaluées sont laissées vides ; la structure originale est conservée.`)}catch(e){note('Export impossible : '+e.message)}};
 if(typeof document!=='undefined'){let s=document.createElement('style');s.textContent=`.livret-inline-print{display:none}.livret-grade{display:inline-grid;place-items:center;min-width:22px;padding:3px 7px;border-radius:5px;font-weight:800;text-align:center}.livret-grade-A,.livret-edit-A{background:#d6efdc!important;color:#176230!important}.livret-grade-B,.livret-edit-B{background:#d9eaf9!important;color:#194c7d!important}.livret-grade-C,.livret-edit-C{background:#fff2cc!important;color:#805a0b!important}.livret-grade-D,.livret-edit-D{background:#f9dce0!important;color:#972e38!important}.livret-summary td:has(.livret-grade){text-align:center}.livret-summary td:nth-child(n+3){text-align:center}@media print{body.livret-screen:not(.print-livret) #view>*:not(.livret-inline-print){display:none!important}body.livret-screen:not(.print-livret) .livret-inline-print{display:block!important}.livret-print-page .structured-table td:has(.livret-grade){padding:0!important}.livret-print-page .structured-table td .livret-grade{display:block;width:100%;border-radius:0;padding:4px 0!important;font-size:9pt}.livret-print-page .structured-table td:has(.livret-grade-A){background:#d6efdc!important}.livret-print-page .structured-table td:has(.livret-grade-B){background:#d9eaf9!important}.livret-print-page .structured-table td:has(.livret-grade-C){background:#fff2cc!important}.livret-print-page .structured-table td:has(.livret-grade-D){background:#f9dce0!important}.livret-print-page .report-title h2{font-size:14pt!important}.livret-print-footer .livret-grade{padding:1px 4px!important;min-width:0}.livret-print-page .report-top{padding:5px 4px!important}}`;document.head.appendChild(s)}
 const livretBlankDisplay=livret;livret=function(){return livretBlankDisplay().replace(/<span class="pill NA">(?:N\/A|NA)<\/span>/g,'')};
 // Interface lisible dans l'esprit de Massar Note ; les éditions PDF restent inchangées.
@@ -325,7 +347,59 @@ function isLatinStudentName(v){return /[A-Za-zÀ-ÿ]/.test(String(v||''))&&!/\p{
 function linkedLivretStudent(m,st){const code=Object.keys(m.columns||{}).find(k=>m.columns[k]===st.col);return roster().find(s=>s.code===code)}
 function livretLatinName(m,st){const s=linkedLivretStudent(m,st);return [s?.latinName,s?.nameFr,s?.name,st.nameFr,st.name].find(isLatinStudentName)||''}
 livretResultTable=function(m,students,start=0){const cs=livretDisplayCompetences(m);return table(['N°','Nom et prénom',...cs.map(c=>c.code)],students.map((s,i)=>[start+i+1,esc(livretLatinName(m,s).toLocaleUpperCase('fr-FR')),...cs.map(c=>livretColored(livretPresentationValue(m,c,s)))]));};
-function editLatinNames(){const m=livretDisplayModel();if(!m)return note('Importez une classe.');const d=dialog(`<h2>Noms et prénoms en français</h2><p>Renseignez l’orthographe latine officielle. Les noms originaux et les codes Massar ne sont pas modifiés.</p><form>${table(['Code Massar','Nom d’origine','Nom et prénom en français'],m.sourceStudents.map(st=>{const s=linkedLivretStudent(m,st);return [esc(s?.code||'—'),esc(st.name),s?`<input name="${esc(s.id)}" value="${esc(livretLatinName(m,st))}" placeholder="Nom et prénom" style="width:100%">`:'Élève non associé']}))}<button>Enregistrer les noms</button></form>`);d.querySelector('form').onsubmit=e=>{e.preventDefault();const data=new FormData(e.target);for(const s of roster()){if(!data.has(s.id))continue;const v=String(data.get(s.id)||'').trim();if(v&&!isLatinStudentName(v))return note('Utilisez uniquement l’orthographe en alphabet latin.')}for(const s of roster())if(data.has(s.id))s.latinName=String(data.get(s.id)||'').trim();save();d.close();render()}};
+function updateLivretIdentities(group,edits){
+  const byId=new Map(edits.map(edit=>[edit.id,edit]));
+  const used=new Set();
+  const changes=new Map();
+  for(const student of group.students){
+    const edit=byId.get(student.id);
+    const code=String(edit?.code??student.code??'').trim().toUpperCase();
+    if(edit&&code!==String(student.code??'').trim().toUpperCase()&&!/^[A-Z][0-9]{6,12}$/.test(code))throw Error('Vérifiez le format du code Massar.');
+    if(code&&used.has(code))throw Error('Le code Massar '+code+' est déjà utilisé dans cette classe.');
+    if(code)used.add(code);
+    if(!edit)continue;
+    if([edit.lastName,edit.firstName].some(name=>name&&!isLatinStudentName(name)))throw Error('Saisissez les noms et prénoms en alphabet latin.');
+    if(student.code!==code)changes.set(student.code,code);
+  }
+  const mappings=Object.entries(S.templates||{}).filter(([key])=>key.startsWith(group.id+'|'))
+    .flatMap(([,model])=>['columns','refs','existing'].filter(field=>model[field]).map(field=>({model,field})));
+  for(const {model,field} of mappings){
+    const map=model[field];
+    for(const next of changes.values()){
+      if(Object.hasOwn(map,next)&&!changes.has(next))throw Error('Le code '+next+' est déjà associé à un élève dans un classeur importé.');
+    }
+  }
+  for(const {model,field} of mappings){
+    model[field]=Object.fromEntries(Object.entries(model[field]).map(([code,value])=>[changes.get(code)??code,value]));
+  }
+  for(const student of group.students){
+    const edit=byId.get(student.id);
+    if(!edit)continue;
+    student.code=edit.code.trim().toUpperCase();
+    student.latinLastName=edit.lastName;
+    student.latinFirstName=edit.firstName;
+    student.latinName=[edit.lastName,edit.firstName].filter(Boolean).join(' ');
+  }
+}
+function editLatinNames(){
+  const group=cls(),m=livretDisplayModel();
+  if(!group||!m)return note('Importez une classe.');
+  const rows=group.students.map(student=>{
+    const original=m.sourceStudents.find(s=>linkedLivretStudent(m,s)?.id===student.id);
+    const legacy=[student.latinName,student.nameFr,student.name,original?.name].find(isLatinStudentName)||'';
+    const [last='',...first]=legacy.trim().split(/\s+/);
+    const values=[student.code,student.latinLastName??last,student.latinFirstName??first.join(' ')];
+    return [esc(student.name),...['Code Massar','Nom','Prénom'].map((label,i)=>'<input name="'+esc(student.id+'-'+i)+'" aria-label="'+esc(label+' · '+student.name)+'" value="'+esc(values[i])+'"'+(i===0?' required':'')+'>')];
+  });
+  const d=dialog('<h2>Identité des élèves</h2><form>'+table(['Nom d’origine','Code Massar','Nom en alphabet latin','Prénom en alphabet latin'],rows)+'<button>Enregistrer</button></form>');
+  d.querySelector('form').onsubmit=e=>{
+    e.preventDefault();
+    const form=new FormData(e.target);
+    const edits=group.students.map(({id})=>({id,code:String(form.get(id+'-0')||''),lastName:String(form.get(id+'-1')||'').trim(),firstName:String(form.get(id+'-2')||'').trim()}));
+    try{updateLivretIdentities(group,edits)}catch(error){return note(error.message)}
+    save();d.close();render();
+  };
+}
 const livretWithLatin=livret;livret=function(){let h=livretWithLatin(),m=livretDisplayModel();if(!m)return h;const missing=m.sourceStudents.filter(s=>!livretLatinName(m,s)).length;for(const st of m.sourceStudents){const original=esc(st.name),latin=esc(livretLatinName(m,st).toLocaleUpperCase('fr-FR'));if(original!==latin)h=h.replaceAll('<th>'+original+'</th>','<th>'+latin+'</th>')}return `<div class="toolbar noprint"><button onclick="editLatinNames()">✎ Noms et prénoms en français</button>${missing?`<span class="warn">${missing} nom(s) latin(s) à renseigner.</span>`:''}</div>`+h};
 // Saisie directe indépendante des résultats par compétence ; priorité au total explicitement saisi.
 function directCC(id,p=ctx.period,sem=ctx.sem,ccn=ctx.cc){const v=num(S.ccDirect?.[key('CC',p,ccn,sem)]?.[id]);return v!==null&&v>=0&&v<=20?v:null}
@@ -338,14 +412,829 @@ const gradeBeforeDirect=gradePage;gradePage=function(t){if(current!=='cc')return
 const adminHeaderBeforeTable=adminPrintHeader;adminPrintHeader=function(title,meta={},page=''){const a=S.settings,c=cls(),val=k=>meta[k]||a[k]||'—',academic=current==='tarl'?(ctx.session==='Final'?'Post-test':'Test de positionnement'):`Semestre ${ctx.sem} · Période ${ctx.period}`;return `<div class="report-header"><div class="report-kicker report-ministry">ROYAUME DU MAROC<br>${esc(ministryCurrent)}</div><div class="report-title"><h2>${printText(title)}</h2>${page?`<span>${printText(page)}</span>`:''}</div><table class="report-admin-table"><tbody><tr><th>Région / Académie</th><td>${printText(val('academy'))}</td><th>Direction provinciale</th><td>${printText(val('province'))}</td></tr><tr><th>Commune</th><td>${printText(a.commune)}</td><th>Établissement</th><td>${printText(val('school'))}</td></tr><tr><th>Nom et prénom de l’enseignant(e)</th><td class="print-name">${printText(a.teacher)}</td><th>Année scolaire</th><td>${printText(a.year)}</td></tr><tr><th>Classe / Niveau</th><td>${printText(c?.name)} · ${printText(c?.level)}</td><th>Matière / Évaluation</th><td>${printText(a.subject||'Français')} · ${printText(academic)}</td></tr></tbody></table></div>`};
 const renderBeforeDirectCC=render;render=function(){renderBeforeDirectCC();const card=$('.cc-direct-card');if(card){card.classList.add('entry-focus-target');const tools=document.createElement('div');tools.className='row entry-focus-tools noprint';tools.innerHTML='<button id="entryFocusButton" class="secondary" onclick="toggleEntryFocus()" aria-pressed="false">⛶ Agrandir le tableau</button>';card.prepend(tools);updateEntryFocus();const inputs=[...card.querySelectorAll('[data-cc-direct]')];inputs.forEach((e,i)=>e.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();e.blur();inputs[i+1]?.focus();inputs[i+1]?.select()}})}};
 if(typeof document!=='undefined'){const s=document.createElement('style');s.textContent=`.cc-print-value{display:none}.report-ministry{text-align:center;font-weight:800;line-height:1.4;padding:4px 0}.report-admin-table{width:100%;table-layout:fixed;border-collapse:collapse;white-space:normal}.report-admin-table th{width:20%;text-align:left}.report-admin-table td{width:30%;font-weight:700}.cc-direct-card input{width:120px;text-align:center;font-weight:800}@media print{.cc-direct-card input{display:none!important}.cc-print-value{display:inline!important;font-weight:800}.report-admin-table th,.report-admin-table td{font-size:8.5pt!important;padding:3px 5px!important;border:1px solid #b8c9d8!important;position:static!important;vertical-align:middle;overflow-wrap:anywhere}.report-admin-table th{background:#edf3f8!important;color:#243b50!important}.report-admin-table td{background:white!important}.report-ministry{font-size:9pt!important}.report-header{margin-bottom:7px}.report-title{padding:5px 8px}}`;document.head.appendChild(s)}
-// Massar S1 : P2 correspond au premier contrôle, seules les deux notes autorisées sont écrites.
 function arabicHeaderKey(v){return String(v??'').normalize('NFD').replace(/\p{M}/gu,'').replace(/[أإآ]/g,'ا').replace(/[\sـ]/g,'')}
-function massarTargetColumns(rows){const h=rows.get(16)||{},sub=rows.get(17)||{},canon=v=>arabicHeaderKey(v).toLowerCase().replace(/[^\p{L}\p{N}]/gu,''),noteKeys=new Set(['النقطة','نقطة','Note','Notes'].map(canon)),find=names=>{const aliases=new Set(names.map(canon));return Object.keys(h).filter(c=>aliases.has(canon(h[c]))&&noteKeys.has(canon(sub[c])))};const cc=find(['الفرض الأول','الفرض 1','Premier contrôle','Contrôle 1','1er contrôle']),ai=find(['الأنشطة المندمجة','Activités intégrées','Activité intégrée']);if(cc.length!==1||ai.length!==1||cc[0]===ai[0])throw Error('Colonnes de notes du premier contrôle et des activités intégrées non reconnues. Vérifiez le modèle NotesCC officiel.');return {cc:cc[0],ai:ai[0]}}
+
+function massarTargetColumns(rows){
+  const groups=rows.get(16)||{}, labels=rows.get(17)||{};
+  const canon=v=>arabicHeaderKey(v).toLowerCase().replace(/[^\p{L}\p{N}]/gu,'').replace(/[١٢٣]/g,c=>'١٢٣'.indexOf(c)+1);
+  const notes=new Set(['النقطة','نقطة','Note','Notes'].map(canon));
+  const names=[
+    ['الفرض الأول','الفرض 1','Premier contrôle','Contrôle 1','1er contrôle','EVA 1'],
+    ['الفرض الثاني','الفرض 2','Deuxième contrôle','Contrôle 2','2e contrôle','EVA 2'],
+    ['الفرض الثالث','الفرض 3','Troisième contrôle','Contrôle 3','3e contrôle','EVA 3'],
+    ['الأنشطة المندمجة','Activités intégrées','Activité intégrée','AI']
+  ];
+  const columns=names.map((group,i)=>{
+    const aliases=new Set(group.map(canon));
+    const matches=Object.keys(groups).filter(col=>aliases.has(canon(groups[col]))&&notes.has(canon(labels[col])));
+    if(matches.length!==1)throw Error('Colonne de note '+['CC 1','CC 2','CC 3','AI'][i]+' introuvable ou ambiguë dans le modèle NotesCC officiel.');
+    return matches[0];
+  });
+  if(new Set(columns).size!==columns.length)throw Error('Les colonnes de notes du modèle se chevauchent.');
+  return columns;
+}
 function massarP2Values(id){const cc=effectiveCC(id,2,1,1),parts=aiTypes.map(t=>total(marks(t,2,0,1)[id],rubric(t,2)));return {cc,ai:parts.every(v=>v!==null)?rnd(parts.reduce((a,b)=>a+b,0)):null,parts}}
-function massarP2Updates(rows,students){const cols=massarTargetColumns(rows),source=massarRoster(rows);if(!source)throw Error('Structure NotesCC non reconnue.');const refs=new Map(source.students.map(s=>[s.code,s.row])),updates=[];for(const s of students){const row=refs.get(String(s.code||'').trim().toUpperCase());if(!row)continue;const v=massarP2Values(s.id);for(const [col,value] of [[cols.cc,v.cc],[cols.ai,v.ai]])if(value!==null&&Number.isFinite(value)&&value>=0&&value<=20)updates.push({row,col,value})}return updates}
-exportMassar=async function(){const m=S.templates[cls()?.id+'|MASSAR|1'];if(!m?.bytes)return note('Importez le fichier officiel NotesCC du premier semestre.');try{const book=await openBook(un64(m.bytes)),{doc,rows}=readSheet(book,m.sheet),updates=massarP2Updates(rows,roster());let count=0;for(const u of updates)if(patchCell(doc,u.row,u.col,u.value))count++;if(count)book.files.set(m.sheet,te.encode(new XMLSerializer().serializeToString(doc)));download(m.name.replace(/\.xlsx$/i,'')+'_rempli.xlsx',zip(book.files),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');note(`${count} notes reportées : P2 dans الفرض الأول et activités intégrées dans الأنشطة المندمجة. Les autres cellules, noms, données administratives et feuilles sont conservés.`)}catch(e){note('Export impossible : '+e.message)}};
+function massarP2Updates(rows,students,templateRefs={}){
+  const columns=massarTargetColumns(rows),source=massarRoster(rows);
+  if(!source)throw Error('Structure NotesCC non reconnue.');
+  const refs=new Map(source.students.map(s=>[s.code,s.row])),updates=[];
+  for(const student of students){
+    const code=String(student.code||'').trim().toUpperCase();
+    const row=templateRefs[code]??refs.get(code);
+    if(!row)continue;
+    const values=[...[1,2,3].map(n=>effectiveCC(student.id,2,1,n)),massarP2Values(student.id).ai];
+    values.forEach((value,i)=>{
+      if(Number.isFinite(value)&&value>=0&&value<=20)updates.push({row,col:columns[i],value});
+    });
+  }
+  return updates;
+}
+exportMassar=async function(){const m=S.templates[cls()?.id+'|MASSAR|1'];if(!m?.bytes)return note('Importez le fichier officiel NotesCC du premier semestre.');try{const book=await openBook(un64(m.bytes)),{doc,rows}=readSheet(book,m.sheet),updates=massarP2Updates(rows,roster(),m.refs);let count=0;for(const u of updates)if(patchCell(doc,u.row,u.col,u.value))count++;if(count)book.files.set(m.sheet,te.encode(new XMLSerializer().serializeToString(doc)));download(m.name.replace(/\.xlsx$/i,'')+'_rempli.xlsx',zip(book.files),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');note(`${count} notes reportées dans les colonnes CC 1, CC 2, CC 3 et AI du fichier importé.`)}catch(e){note('Export impossible : '+e.message)}};
 semesterScores=function(id){const v=massarP2Values(id),official=S.massarTotals?.[cls()?.id+'|1']?.[id]||{},cc=v.cc??official.CC1??null,ai=v.ai??official.AI??null;return {cs:[cc,official.CC2??null,official.CC3??null],as:types.slice(1).map(t=>total(marks(t,2,0,1)[id],rubric(t,2))),cc,ai}};
 const gradeBeforeMassarMapping=gradePage;gradePage=function(t){let h=gradeBeforeMassarMapping(t);if(current==='cc'&&ccView==='officiel')h=h.replace('Notes de la période 2 dans le modèle officiel','Report vers le fichier officiel · période 2').replace('Contrôle /20','الفرض الأول /20').replace('AI /20','الأنشطة المندمجة /20');return h};
+// TaRL : présence, type de test et identité telle qu'elle figure dans le classeur.
+function presenceFlag(value){
+  const text=String(value??'').normalize('NFKC').replace(/\p{M}/gu,'').trim().toLowerCase();
+  if(['oui','نعم'].includes(text))return true;
+  if(['non','لا'].includes(text))return false;
+  return null;
+}
+function tarlImportedRow(cells,flag,name){
+  const isNA=v=>/^N\s*\/?\s*A$/i.test(String(v??'').trim());
+  const absent=presenceFlag(flag)??cells.every(isNA);
+  const raw={_absent:absent,_sourceName:name};
+  if(!absent)tkeys.forEach((k,i)=>{
+    const v=num(cells[i]);
+    if(isNA(cells[i]))raw[k]=0;
+    else if(v===0||v===1)raw[k]=v;
+  });
+  return raw;
+}
+const tarlLogicBeforePresence=tarlLogic;
+tarlLogic=function(raw={}){
+  if(raw._absent)return {data:Object.fromEntries(tkeys.map(k=>[k,'N/A'])),needed:null,palier:null,absent:true};
+  const result=tarlLogicBeforePresence(raw);
+  if(raw._sourceName)for(const k of tkeys)if(raw[k]===0||raw[k]===1)result.data[k]=raw[k];
+  return result;
+};
+const officialTarlBeforePresence=officialTarl;
+officialTarl=function(rows){
+  const model=officialTarlBeforePresence(rows);
+  if(!model)return null;
+  const label=arabicHeaderKey(rows.get(16)?.H);
+  const initial=label.includes('القبلي'),final=label.includes('البعدي');
+  if(initial||final)model.session=initial===final?null:initial?'Initial':'Final';
+  const header={...rows.get(21),...rows.get(22)};
+  const absenceCol=Object.keys(header).find(c=>/غياب|تغيب|absen/i.test(String(header[c])))||'E';
+  for(const record of model.records){
+    const cells=rows.get(record.row)||{};
+    record.raw=tarlImportedRow(tkeys.map((_,i)=>cells[colName(i+6)]),cells[absenceCol],record.name);
+    record.palier=tarlLogic(record.raw).palier;
+  }
+  return model;
+};
+const tarlImportBeforeValidation=importWorkbook;
+importWorkbook=async function(type){
+  if(type!=='TARL')return tarlImportBeforeValidation(type);
+  const expected=ctx.session==='Final'?'Final':'Initial';
+  const label=session=>session==='Final'?'post-test':'test de positionnement';
+  const file=await pick('.xlsx');
+  if(!file)return;
+  try{
+    const bytes=new Uint8Array(await file.arrayBuffer()),book=await openBook(bytes);
+    const sheet=book.sheets.find(s=>norm(s.name)==='LISTRESULTSOUTIEN');
+    const model=sheet&&officialTarl(readSheet(book,sheet.path).rows);
+    if(!model?.records.length||!model.session)throw Error('Type de test non reconnu. Importez le fichier officiel de '+label(expected)+' avec son en-tête.');
+    if(model.session!==expected)throw Error('Ce fichier correspond au '+label(model.session)+'. Importez le fichier de '+label(expected)+'.');
+    const lists=S.tarlClasses??={};
+    const groups=lists[expected]??=[];
+    let c=groups.find(group=>group.name===model.name&&group.level===model.level);
+    if(!c){c={id:uid(),name:model.name,level:model.level,students:[]};groups.push(c)}
+    const existing=new Map(c.students.map(s=>[s.code,s.id]));
+    const records=[...new Map(model.records.map(record=>[record.code,record])).values()];
+    c.students=records.map(r=>({id:existing.get(r.code)||uid(),code:r.code,name:r.name}));
+    ctx.classId=c.id;
+    ctx.session=expected;
+    const results={},refs={};
+    for(const [i,record] of records.entries()){
+      results[c.students[i].id]=record.raw;
+      refs[record.code]=record.row;
+    }
+    const testKey=c.id+'|TARL|'+expected;
+    S.tarl[c.id+'|'+expected]=results;
+    S.templates[testKey]={name:file.name,bytes:b64(bytes),sheet:sheet.path,refs,mapping:Object.fromEntries(tkeys.map((k,i)=>[k,colName(i+6)])),officialTarl:true};
+    for(const k of ['year','school','academy','province'])if(!S.settings[k]&&model[k])S.settings[k]=model[k];
+    tarlActive=null;
+    save();
+    switchTo('tarl');
+  }catch(e){note('Import impossible. '+e.message)}
+};
+const exportFieldBeforePresence=tarlExportField;
+tarlExportField=function(result,k,original,official){return result.absent?null:exportFieldBeforePresence(result,k,original,official)};
+function tarlPresenceSummary(){
+  const results=roster().map(s=>tarlLogic(tset()[s.id]||{}));
+  const counts=[1,2,3,4].map(n=>results.filter(r=>r.palier===n).length);
+  const absent=results.filter(r=>r.absent).length;
+  return {effectif:results.length,absent,present:results.length-absent,counts,unfinished:results.length-absent-counts.reduce((a,b)=>a+b,0)};
+}
+function tarlAttendanceTable(){const s=tarlPresenceSummary();return table(['Effectif','Présents','Absents','Palier 1','Palier 2','Palier 3','Palier 4','Présents à compléter'],[[s.effectif,s.present,s.absent,...s.counts,s.unfinished]])}
+const tarlBeforeAttendance=tarl;
+tarl=function(){
+  let html=tarlBeforeAttendance();
+  if(!cls())return html;
+  html=html.replace('Tests de positionnement – Français',ctx.session==='Final'?'Post-test TaRL – Français':'Test de positionnement TaRL – Français');
+  html=html.replace('N/A : non applicable ou réponse à compléter (cellule bleue).','N/A : réponse hors parcours ou élève absent.');
+  for(const s of roster()){
+    const raw=tset()[s.id];
+    if(!raw?._sourceName)continue;
+    const codeCell='<td class="print-code">'+esc(s.code)+'</td>';
+    html=html.replace(codeCell+'<td class="print-name">'+esc(s.name)+'</td>',codeCell+'<td class="print-name">'+esc(raw._sourceName)+' <span class="pill">'+(raw._absent?'Absent':'Présent')+'</span></td>');
+  }
+  return html+'<div class="card"><h2>Présence et paliers</h2>'+tarlAttendanceTable()+'</div>';
+};
+
+// Lecture autonome des livrets remplis, avec statistiques fondées sur les valeurs importées.
+let analyzedLivrets=[],analyzedLivretIndex=0;
+async function importFilledLivrets(multiple=false){
+  const files=multiple?await pickMany('.xlsx'):[await pick('.xlsx')].filter(Boolean);
+  if(!files.length)return;
+  const models=[],errors=[];
+  for(const file of files){
+    try{
+      const book=await openBook(new Uint8Array(await file.arrayBuffer()));
+      const before=models.length;
+      for(const sheet of book.sheets){
+        const rows=readSheet(book,sheet.path).rows,h=rows.get(11)||{};
+        if(!/الرمز|code/i.test(String(h.C||''))||!(/الكفايات|الكفاية/.test(String(h.D||''))||['COMPETENCE','COMPETENCES'].includes(norm(h.D))))continue;
+        const sourceStudents=Object.keys(h).filter(c=>colNum(c)>=5&&String(h[c]??'').trim()).sort((a,b)=>colNum(a)-colNum(b)).map(col=>({col,name:String(h[col]).trim()}));
+        const sourceCompetences=[...rows].filter(([i,r])=>i>=12&&r.C&&r.D).map(([row,r])=>({row,code:String(r.C).trim(),label:String(r.D).trim()}));
+        if(!sourceStudents.length||!sourceCompetences.length)continue;
+        const originalValues=Object.fromEntries(sourceCompetences.map(c=>[c.code,Object.fromEntries(sourceStudents.map(s=>[s.col,String(rows.get(c.row)?.[s.col]??'').trim()]))]));
+        models.push({name:file.name,sheet:sheet.name,sourceStudents,sourceCompetences,originalValues,meta:{academy:rows.get(3)?.C,province:rows.get(3)?.H,school:rows.get(3)?.O,level:rows.get(4)?.C,className:rows.get(4)?.H,subject:rows.get(4)?.O,period:rows.get(5)?.C,year:rows.get(6)?.C}});
+      }
+      if(models.length===before)throw Error('Aucune feuille du livret reconnue.');
+    }catch(e){errors.push(file.name+' : '+e.message)}
+  }
+  if(models.length){analyzedLivrets=models;analyzedLivretIndex=0;livretMode='analyse';switchTo('livret')}
+  if(errors.length)note(errors.join('\n'));
+}
+function filledResultTable(m,students){
+  const competencies=orderLivretCompetences(m.sourceCompetences);
+  return table(['Nom et prénom',...competencies.map(c=>c.code)],students.map(s=>[esc(s.name),...competencies.map(c=>{
+    const value=m.originalValues[c.code][s.col];
+    return cleanMastery(value)?livretColored(value):/^NA$|^N\/A$/i.test(value)?'':esc(value);
+  })]));
+}
+function splitStudentPages(values){return [values.slice(0,35),values.slice(35)].filter((p,i)=>i===0||p.length)}
+function continuationPrintHeader(title,pageNumber,pageCount){
+  return '<div class="report-title"><h2>'+esc(title)+' · suite</h2><span>'+pageNumber+' / '+pageCount+'</span></div>';
+}
+function printLivretSections(m,filled=false){
+  const pages=splitStudentPages(m.sourceStudents);
+  return pages.map((students,i)=>{
+    const fields=[['Académie',m.meta?.academy],['Direction',m.meta?.province],['Établissement',m.meta?.school],['Classe',m.meta?.className],['Période',m.meta?.period],['Année scolaire',m.meta?.year]].filter(([,v])=>v);
+    const header=filled?'<div class="report-ministry">ROYAUME DU MAROC<br>'+esc(ministryCurrent)+'</div><div class="report-title"><h2>Livret de compétences</h2><span>'+(i+1)+' / '+pages.length+'</span></div><table class="report-admin-table"><tbody><tr>'+fields.slice(0,3).map(([k,v])=>'<th>'+esc(k)+'</th><td>'+esc(v)+'</td>').join('')+'</tr><tr>'+fields.slice(3).map(([k,v])=>'<th>'+esc(k)+'</th><td>'+esc(v)+'</td>').join('')+'</tr></tbody></table>':adminPrintHeader('Livret de compétences',m.meta||{},(i+1)+' / '+pages.length);
+    return '<section class="livret-print-page compact-student-page">'+(i===0?header:continuationPrintHeader('Livret de compétences',i+1,pages.length))+(students.length?(filled?filledResultTable(m,students):livretResultTable(m,students,i*35)):'')+'<p class="livret-print-footer">A : avancée · B : bonne · C : faible · D : non-maîtrise. Case vide : non évalué.</p></section>';
+  }).join('');
+}
+livretPrintPages=m=>printLivretSections(m);
+function returnToLivretEntry(){analyzedLivrets=[];livretMode='saisie';render()}
+const livretBeforeFilled=livret;
+livret=function(){
+  const m=analyzedLivrets[analyzedLivretIndex];
+  if(!m)return livretBeforeFilled().replace("openLivretMode('analyse')","importFilledLivrets()").replace("importSeveralLivrets('analyse')","importFilledLivrets(true)");
+  livretMode='analyse';
+  return '<div class="noprint"><div class="toolbar"><button onclick="importFilledLivrets()">Importer un livret déjà rempli</button><button onclick="importFilledLivrets(true)">Importer plusieurs livrets</button><button onclick="returnToLivretEntry()">Retour à la saisie</button><button onclick="window.print()">Imprimer / PDF</button></div><div class="card"><label>Livret<select onchange="analyzedLivretIndex=Number(this.value);render()">'+opt(analyzedLivrets.map((b,i)=>[i,b.name+' · '+b.sheet]),analyzedLivretIndex)+'</select></label></div><div class="card"><h2>Résultats importés</h2>'+filledResultTable(m,m.sourceStudents)+'</div>'+livretAnalysis(m).replaceAll('N/A','Hors niveaux A–D')+'</div><div class="livret-inline-print">'+printLivretSections(m,true)+'</div>';
+};
+
+// Les grilles d'élèves imprimées partagent le découpage après la 35e ligne.
+function removeStudentPrint(){
+  document.getElementById('studentPrintOnly')?.remove();
+  document.body.classList.remove('student-print');
+}
+function prepareStudentPrint(){
+  if(!['tarl','cc','ai','releve','classes'].includes(current)||!roster().length)return;
+  const source=[...document.querySelectorAll('#view table.structured-table')].find(t=>t.tBodies[0]?.rows.length===roster().length&&[...t.tHead?.rows[0]?.cells||[]].some(c=>/Code Massar|Nom et prénom|Nom complet/i.test(c.textContent)));
+  if(!source&&current!=='tarl')return;
+  removeStudentPrint();
+  const root=document.createElement('div');
+  root.id='studentPrintOnly';
+  const students=roster(),pages=splitStudentPages(students);
+  if(current==='releve'&&pages.length===1)pages.push([]);
+  for(let i=0;i<pages.length;i++){
+    const page=document.createElement('section');
+    page.className='compact-student-page';
+    const title=current==='tarl'?(ctx.session==='Final'?'Post-test TaRL':'Test de positionnement TaRL'):pagesTitleForPrint();
+    page.innerHTML=i===0?adminPrintHeader(title,{},'1 / '+pages.length):continuationPrintHeader(title,i+1,pages.length);
+    if(current==='tarl'){
+      if(pages[i].length)page.insertAdjacentHTML('beforeend',table(['N°','Code Massar','Nom et prénom','Présence',...tkeys,'Palier'],pages[i].map((s,j)=>{
+        const raw=tset()[s.id]||{},r=tarlLogic(raw);
+        return [i*35+j+1,esc(s.code),esc(raw._sourceName||s.name),tarlTint(r.absent?'Absent':'Présent',r.absent?'red':'green'),...tkeys.map(k=>tarlValueCell(r.data[k])),r.palier?tarlTint(r.palier,'p'+r.palier):'—'];
+      })));
+    }else if(pages[i].length){
+      const copy=source.cloneNode(true),body=copy.tBodies[0];
+      [...body.rows].forEach((row,j)=>{if(j<i*35||j>=i*35+pages[i].length)row.remove()});
+      for(const input of copy.querySelectorAll('input,select')){
+        const output=input.parentElement.querySelector('.cc-print-value');
+        if(output)input.remove();
+        else input.replaceWith(document.createTextNode(input.value));
+      }
+      page.append(copy);
+    }
+    root.append(page);
+  }
+  document.body.append(root);
+  document.body.classList.add('student-print');
+}
+function pagesTitleForPrint(){return pages.find(p=>p[0]===current)?.[2]||'Relevé pédagogique'}
+if(typeof document!=='undefined'){
+  window.addEventListener('beforeprint',prepareStudentPrint);
+  window.addEventListener('afterprint',removeStudentPrint);
+  const style=document.createElement('style');
+  style.textContent='#studentPrintOnly{display:none}@media print{body.student-print>*:not(#studentPrintOnly){display:none!important}body.student-print #studentPrintOnly{display:block!important}.compact-student-page{break-after:page}.compact-student-page:last-child{break-after:auto}.compact-student-page .structured-table{font-size:7.5pt!important;line-height:1.05!important}.compact-student-page .structured-table td,.compact-student-page .structured-table th{padding:1px 3px!important;line-height:1.05!important}.compact-student-page .report-admin-table td,.compact-student-page .report-admin-table th{padding:2px 4px!important}.compact-student-page .structured-table .livret-grade{padding:1px 0!important;font-size:7.5pt!important}.compact-student-page h3{margin:4px 0}.compact-student-page .tablewrap{overflow:visible!important;max-height:none!important}}';
+  document.head.appendChild(style);
+}
+function currentTarlClasses(){return S.tarlClasses?.[ctx.session==='Final'?'Final':'Initial']||[]}
+const generalClass=cls;
+cls=function(){
+  if(current!=='tarl')return generalClass();
+  const groups=currentTarlClasses();
+  return groups.find(c=>c.id===ctx.classId)||groups[0];
+};
+const selectBeforeTarlIsolation=sel;
+sel=function(label,key,choices){
+  if(current==='tarl'&&key==='classId')choices=currentTarlClasses().map(c=>[c.id,c.name]);
+  return selectBeforeTarlIsolation(label,key,choices);
+};
+let classIdBeforeTarl='';
+const switchBeforeTarlIsolation=switchTo;
+switchTo=function(page){
+  if(current!=='tarl'&&page==='tarl')classIdBeforeTarl=ctx.classId;
+  if(current==='tarl'&&page!=='tarl')ctx.classId=classIdBeforeTarl;
+  return switchBeforeTarlIsolation(page);
+};
+const tarlBeforeIsolation=tarl;
+tarl=function(){
+  if(cls())return tarlBeforeIsolation();
+  return '<div class="grid"><button class="tile" style="--accent:#16a34a" onclick="ctx.session=\'Initial\';render()">Test de positionnement</button><button class="tile" style="--accent:#f97316" onclick="ctx.session=\'Final\';render()">Post-test</button></div><div class="card"><h2>'+(ctx.session==='Final'?'Post-test':'Test de positionnement')+'</h2><button onclick="importWorkbook(\'TARL\')">Importer le fichier TaRL officiel</button></div>';
+};
+const tarlStatsBeforeIsolation=tarlStats;
+tarlStats=function(){
+  const stats=tarlStatsBeforeIsolation();
+  return stats.replace(/<div class="card"><h2>Comparaison initial \/ final<\/h2>[\s\S]*?(?=<button onclick="window\.print\(\)">)/,'<div class="card">').replace('Imprimer les statistiques / PDF','Imprimer les résultats et statistiques / PDF');
+};
+const tarlStepNames={LPS:'Lecture de phrases simples',LM:'Lecture de mots',CPS:'Compréhension de phrases simples',LPE:'Lecture de phrases enrichies',CPE:'Compréhension de phrases enrichies',LP:'Lecture de paragraphe'};
+function tarlTint(value,tone){return '<span class="tarl-tint tarl-'+tone+'">'+esc(value)+'</span>'}
+function tarlValueCell(value){return tarlTint(value??'—',value===1?'green':value===0?'red':'gray')}
+function tarlPrintStats(){
+  const summary=tarlPresenceSummary(),done=summary.counts.reduce((a,b)=>a+b,0);
+  const present=roster().map(s=>tarlLogic(tset()[s.id]||{})).filter(r=>!r.absent);
+  const chart=summary.counts.map((count,i)=>{
+    const percent=done?Math.round(count*100/done):0;
+    return '<div class="tarl-bar-row"><b>P'+(i+1)+'</b><div class="tarl-bar-track"><span class="tarl-p'+(i+1)+'" style="width:'+percent+'%"></span></div><span>'+count+(done?' · '+percent+' %':'')+'</span></div>';
+  }).join('');
+  const skills=tkeys.map(k=>{
+    const yes=present.filter(r=>r.data[k]===1).length,no=present.filter(r=>r.data[k]===0).length;
+    return [k,yes,no,present.length-yes-no];
+  });
+  return '<section class="tarl-report-stats"><h3>Statistiques de la classe</h3>'+tarlAttendanceTable()+'<div class="tarl-report-grid"><div><h4>Répartition des paliers attribués</h4>'+chart+'</div><div><h4>Compétences des élèves présents</h4>'+table(['Code','Validés','Non validés','Sans résultat'],skills)+'</div></div></section>';
+}
+let individualTarlId='';
+function currentTarlStudent(){return roster().find(s=>s.id===individualTarlId)||roster().find(s=>tarlLogic(tset()[s.id]||{}).needed)||roster()[0]}
+function changeTarlTest(value){ctx.session=value;individualTarlId='';tarlActive=null;render()}
+function changeTarlMode(mode){ctx.mode=mode;individualTarlId='';tarlActive=null;render()}
+function individualTarlMove(direction){
+  const students=roster(),i=students.findIndex(s=>s.id===currentTarlStudent()?.id);
+  if(students[i+direction])individualTarlId=students[i+direction].id;
+  render();
+}
+function setTarlPresence(absent){
+  const student=currentTarlStudent();if(!student)return;
+  const row=trow(student.id);
+  row._absent=absent;
+  row._attendanceEdited=true;
+  individualTarlId=student.id;
+  save();render();
+}
+function resetIndividualTarl(){
+  const student=currentTarlStudent();
+  if(!student||!confirm('Effacer les réponses de cet élève et recommencer le test ?'))return;
+  const row=trow(student.id);
+  for(const key of tkeys)delete row[key];
+  row._absent=false;row._attendanceEdited=true;
+  individualTarlId=student.id;save();render();
+}
+tarlQuickValue=function(value){
+  if(ctx.mode!=='saisie'||![0,1].includes(value))return;
+  const student=currentTarlStudent();if(!student)return;
+  const row=trow(student.id),result=tarlLogic(row);
+  if(result.absent||!result.needed)return;
+  individualTarlId=student.id;
+  row._absent=false;row._attendanceEdited=true;
+  row[result.needed]=value;
+  save();render();
+};
+function individualTarlCard(){
+  const students=roster(),student=currentTarlStudent(),i=students.indexOf(student);
+  if(!student)return '';
+  const raw=tset()[student.id]||{},result=tarlLogic(raw);
+  const status=result.absent?tarlTint('Absent','red'):result.palier?tarlTint('Palier '+result.palier,'p'+result.palier):tarlTint('À évaluer','gray');
+  const stage=result.needed&&!result.absent?'<div class="tarl-step"><h3>'+esc(tarlStepNames[result.needed])+' ('+esc(result.needed)+')</h3><div class="row"><button class="val1" onclick="tarlQuickValue(1)">1 · Validé</button><button class="val0" onclick="tarlQuickValue(0)">0 · Non validé</button></div></div>':'<div class="tarl-step"><h3>'+(result.absent?'Élève absent':'Test terminé · palier '+result.palier)+'</h3></div>';
+  return '<div class="card tarl-passation"><div class="row"><h2>Passation individuelle</h2><span class="spacer"></span>'+status+'</div><label>Élève '+(i+1)+' / '+students.length+'<select onchange="individualTarlId=this.value;render()">'+opt(students.map(s=>[s.id,s.name]),student.id)+'</select></label><div class="row"><button class="secondary" onclick="setTarlPresence(false)">Présent</button><button class="secondary" onclick="setTarlPresence(true)">Absent</button></div>'+stage+'<div class="row"><button class="secondary" onclick="individualTarlMove(-1)" '+(i===0?'disabled':'')+'>Élève précédent</button><button onclick="individualTarlMove(1)" '+(i===students.length-1?'disabled':'')+'>Élève suivant</button><span class="spacer"></span><button class="secondary" onclick="resetIndividualTarl()">Recommencer les réponses</button></div></div>';
+}
+tarl=function(){
+  const final=ctx.session==='Final',title=final?'Post-test':'Test de positionnement',analysis=ctx.mode==='analyse';
+  const group=cls();
+  const toolbar='<div class="toolbar"><label>Test TaRL<select onchange="changeTarlTest(this.value)">'+opt([['Initial','Test de positionnement'],['Final','Post-test']],final?'Final':'Initial')+'</select></label><button class="'+(analysis?'secondary':'')+'" onclick="changeTarlMode(\'saisie\')">Faire passer le test</button><button class="'+(analysis?'':'secondary')+'" onclick="changeTarlMode(\'analyse\')">Analyser un fichier rempli</button></div><div class="toolbar">'+(group?sel('Groupe TaRL','classId',[]):'')+'<button onclick="importWorkbook(\'TARL\')">'+(analysis?'Importer un fichier rempli':'Importer la liste du test')+'</button>'+(group?'<button class="secondary" onclick="exportTemplate(\'TARL\')">Exporter Excel</button><button class="secondary" onclick="window.print()">Imprimer / PDF</button>':'')+'</div>';
+  if(!group)return toolbar+'<div class="card"><h2>'+title+'</h2><p>Importez le classeur officiel de ce test pour afficher la liste des élèves.</p></div>';
+  if(!analysis)return toolbar+individualTarlCard()+'<div class="card"><h2>Progression de la classe</h2>'+tarlAttendanceTable()+'</div>';
+  const rows=roster().map((s,i)=>{
+    const raw=tset()[s.id]||{},r=tarlLogic(raw);
+    return [i+1,esc(s.code),esc(raw._sourceName||s.name),tarlTint(r.absent?'Absent':'Présent',r.absent?'red':'green'),...tkeys.map(k=>tarlValueCell(r.data[k])),r.palier?tarlTint(r.palier,'p'+r.palier):'—'];
+  });
+  return toolbar+'<div class="card"><h2>'+title+' · résultats du groupe</h2>'+table(['N°','Code Massar','Nom complet','Présence',...tkeys,'Palier'],rows)+'</div><div class="card">'+tarlPrintStats()+'</div>';
+};
+const exportBeforeTarlAttendance=exportTemplate;
+exportTemplate=async function(type){
+  if(type!=='TARL')return exportBeforeTarlAttendance(type);
+  const template=templateFor(type);
+  if(!template?.bytes)return note('Importez le fichier TaRL officiel.');
+  try{
+    const book=await openBook(un64(template.bytes)),{doc,rows}=readSheet(book,template.sheet);
+    const header={...rows.get(21),...rows.get(22)};
+    const absenceCol=Object.keys(header).find(c=>/غياب|تغيب|absen/i.test(String(header[c])))||'E';
+    let count=0;
+    for(const s of roster()){
+      const row=template.refs?.[s.code];if(!row)continue;
+      const raw=tset()[s.id]||{},result=tarlLogic(raw),source=rows.get(row)||{};
+      if(raw._attendanceEdited){
+        const french=/^(oui|non)$/i.test(String(source[absenceCol]||'').trim())||/absen/i.test(String(header[absenceCol]||''));
+        const flag=french?(result.absent?'Oui':'Non'):(result.absent?'نعم':'لا');
+        if(patchCell(doc,row,absenceCol,flag))count++;
+      }
+      for(const k of [...tkeys,'PALIER']){
+        const col=template.mapping?.[k];if(!col)continue;
+        const v=result.absent&&raw._attendanceEdited&&k!=='PALIER'?'NA':tarlExportField(result,k,source[col],template.officialTarl);
+        if(v!==null&&patchCell(doc,row,col,v))count++;
+      }
+    }
+    book.files.set(template.sheet,te.encode(new XMLSerializer().serializeToString(doc)));
+    download(template.name.replace(/\.xlsx$/i,'')+'_rempli.xlsx',zip(book.files),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    note(count+' cellules reportées dans le classeur officiel.');
+  }catch(e){note('Export impossible : '+e.message)}
+};
+if(typeof document!=='undefined'){
+  const style=document.createElement('style');
+  style.textContent='.tarl-passation{max-width:850px}.tarl-passation .row{margin:9px 0}.tarl-passation select{width:100%}.tarl-step{padding:14px;background:#eff6ff;border-radius:9px;margin:12px 0}.dark .tarl-step{background:#20364e}.tarl-step button{min-width:130px}.tarl-tint{display:inline-block;padding:2px 6px;font-weight:800;border-radius:4px}.tarl-green,.tarl-p4{background:#bbf7d0;color:#14532d}.tarl-red,.tarl-p1{background:#fecaca;color:#7f1d1d}.tarl-gray{background:#f1f5f9;color:#334155}.tarl-p2{background:#fde68a;color:#78350f}.tarl-p3{background:#bfdbfe;color:#1e3a8a}.tarl-report-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:5mm;margin-top:2mm}.tarl-report-grid h4{margin:2px 0}.tarl-bar-row{display:grid;grid-template-columns:22px 1fr 62px;gap:5px;align-items:center;margin:3px 0}.tarl-bar-track{height:10px;background:#e2e8f0;border-radius:3px;overflow:hidden}.tarl-bar-track span{display:block;height:100%}@media screen and (max-width:700px){.tarl-report-grid{grid-template-columns:1fr}}@media print{.tarl-tint,.tarl-bar-track,.tarl-bar-track span{print-color-adjust:exact;-webkit-print-color-adjust:exact}.tarl-tint{padding:0 3px}.tarl-report-stats{font-size:7.5pt;margin-top:3mm;break-inside:avoid}.tarl-report-stats h3,.tarl-report-stats h4{margin:2px 0}}';
+  document.head.appendChild(style);
+}
+// Synthèse imprimée sous la dernière partie du tableau de la classe.
+const printResultBands=['A','B','C','D','Sans résultat'];
+function printableDistribution(values,details=''){
+  const counts=printResultBands.map(k=>values.filter(v=>v===k).length);
+  const colors=['#15803d','#2563eb','#b45309','#b91c1c','#64748b'];
+  const percent=n=>values.length?Math.round(n*100/values.length):0;
+  const chart=counts.map((n,i)=>'<div><b>'+n+'</b><span class="printed-result-track"><i style="height:'+percent(n)+'%;background:'+colors[i]+'"></i></span><b>'+esc(printResultBands[i])+'</b></div>').join('');
+  return '<section class="printed-result-stats"><h3>Statistiques des résultats</h3>'+details+'<div class="printed-result-chart" aria-label="Répartition des niveaux">'+chart+'</div>'+table(['Niveau',...printResultBands],[['Effectif',...counts],['Part',...counts.map(n=>values.length?percent(n)+' %':'—')]])+'</section>';
+}
+function printableGradeDistribution(section){
+  const activity=section==='ai'&&aiTypes.includes(aiView)?ctx.activity:null;
+  const maximum=activity?5:20;
+  const numbers=roster().map(s=>{
+    if(activity)return total(marks(activity)[s.id],rubric(activity));
+    if(section==='ai')return aiPeriodRow(s.id).total;
+    if(section==='releve')return evaluationSummary(s.id).average;
+    return effectiveCC(s.id);
+  });
+  const evaluated=numbers.filter(n=>n!=null);
+  const mean=evaluated.length?fmt(evaluated.reduce((a,b)=>a+b,0)/evaluated.length):'—';
+  const levels=numbers.map(n=>n==null?'Sans résultat':activity?aiLevel(n):aggregateBand(n,true));
+  return printableDistribution(levels,'<p>Évalués : '+evaluated.length+' / '+numbers.length+' · Moyenne : '+mean+' /'+maximum+(activity?' · '+esc(typeNames[activity]):' · Seuils indicatifs du relevé général')+'</p>');
+}
+function printableLivretDistribution(model,filled){
+  const competencies=filled?orderLivretCompetences(model.sourceCompetences):livretDisplayCompetences(model);
+  const columns=competencies.map(c=>model.sourceStudents.map(s=>{
+    const value=filled?model.originalValues[c.code]?.[s.col]:livretPresentationValue(model,c,s);
+    return cleanMastery(value)||'Sans résultat';
+  }));
+  const values=columns.flat(),count=values.filter(v=>v!=='Sans résultat').length;
+  return printableDistribution(values,'<p>Cellules évaluées : '+count+' / '+values.length+'</p>')+
+    table(['Niveau',...competencies.map(c=>c.code)],printResultBands.map(k=>[k,...columns.map(c=>c.filter(v=>v===k).length)]));
+}
+if(typeof document!=='undefined'){
+  window.addEventListener('beforeprint',()=>{
+    if(current!=='releve')return;
+    const page=document.querySelector('#studentPrintOnly .compact-student-page:last-child');
+    if(page&&!page.querySelector('.print-evaluation-dashboard'))page.insertAdjacentHTML('beforeend','<section class="print-evaluation-dashboard">'+evaluationDashboard(current)+'</section>');
+  });
+  const css=document.createElement('style');
+  css.textContent='@media print{.printed-result-stats{margin-top:2mm;break-inside:avoid;font-size:7.5pt}.printed-result-stats h3,.printed-result-stats p{margin:1mm 0}.printed-result-chart{display:flex;gap:4mm;margin:1mm 0 2mm;align-items:end}.printed-result-chart>div{display:grid;justify-items:center;gap:1px;min-width:14mm;line-height:1.05}.printed-result-track{height:10mm;width:6mm;display:flex;align-items:end;background:#e2e8f0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.printed-result-track i{display:block;width:100%;print-color-adjust:exact;-webkit-print-color-adjust:exact}.printed-result-stats .tablewrap{margin:0!important}}';
+  document.head.appendChild(css);
+}
+const ministryLogoHtml='<img class="ministry-print-logo" alt="Logo du ministère" src="data:image/png;base64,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">';
+const headerBeforeLogo=adminPrintHeader;
+adminPrintHeader=function(...args){
+  return headerBeforeLogo(...args).replace('<div class="report-header">','<div class="report-header">'+ministryLogoHtml);
+};
+const sectionsBeforeLogo=printLivretSections;
+printLivretSections=function(model,filled=false){
+  const html=sectionsBeforeLogo(model,filled);
+  return filled?html.replace('<div class="report-ministry">',ministryLogoHtml+'<div class="report-ministry">'):html;
+};
+const dashboardColors=['#1299b0','#1b6da8','#ea650f','#ad391e','#687c90','#b68d31'];
+function distributionDashboard(labels,counts,caption,colors=dashboardColors){
+  const total=counts.reduce((a,b)=>a+b,0);
+  const percent=n=>total?Math.round(n*100/total):0;
+  let cursor=0;
+  const slices=counts.flatMap((count,i)=>{
+    if(!count||!total)return [];
+    const start=cursor;cursor+=100*count/total;
+    return [colors[i]+' '+start+'% '+cursor+'%'];
+  });
+  const gradient=slices.length?'conic-gradient('+slices.join(',')+')':'#e3edf3';
+  const bars=counts.map((count,i)=>'<div class="result-dashboard-column"><b>'+count+'</b><span class="result-dashboard-track"><i style="height:'+(100*count/(Math.max(...counts)||1))+'%;background:'+colors[i]+'"></i></span><span>'+esc(labels[i])+'</span></div>').join('');
+  const legend=counts.map((count,i)=>'<li><i style="background:'+colors[i]+'"></i>'+esc(labels[i])+' <b>'+count+' · '+(total?percent(count)+' %':'—')+'</b></li>').join('');
+  return '<div class="result-dashboard-figures" aria-label="'+esc(caption)+'"><div class="result-dashboard-figure"><h4>Répartition en barres</h4><div class="result-dashboard-columns">'+bars+'</div></div><div class="result-dashboard-figure"><h4>Proportion des résultats</h4><div class="result-dashboard-share"><div class="result-dashboard-ring" style="background:'+gradient+'"><strong>'+total+'</strong></div><ul>'+legend+'</ul></div></div></div>';
+}
+printableDistribution=function(values,details=''){
+  const counts=printResultBands.map(k=>values.filter(v=>v===k).length);
+  return '<section class="printed-result-stats result-dashboard"><h3>Statistiques des résultats</h3>'+details+distributionDashboard(printResultBands,counts,'Répartition des résultats par niveau')+table(['Niveau',...printResultBands],[['Effectif',...counts],['Part',...counts.map(n=>values.length?Math.round(n*100/values.length)+' %':'—')]])+'</section>';
+};
+verticalGroup=function(g,n){
+  return '<div class="card result-dashboard"><h2>'+esc(g.title)+'</h2><div class="stat">'+fmt(g.mean)+' /20</div><p>'+g.done+' / '+n+' élèves évalués</p>'+distributionDashboard(bands,g.counts,g.title)+'</div>';
+};
+livretAnalysis=function(m){
+  return '<div class="card result-dashboard">'+printableLivretDistribution(m,true)+'</div>';
+};
+const tarlStatsBeforeDashboard=tarlPrintStats;
+tarlPrintStats=function(){
+  const s=tarlPresenceSummary();
+  const charts=distributionDashboard(['Palier 1','Palier 2','Palier 3','Palier 4'],s.counts,'Répartition des paliers attribués');
+  return tarlStatsBeforeDashboard().replace(/<div><h4>Répartition des paliers attribués<\/h4>[\s\S]*?(?=<div><h4>Compétences des élèves présents)/,'<div class="result-dashboard">'+charts+'</div>');
+};
+function refreshGradeDashboard(){
+  if(!['cc','ai','releve'].includes(current)||!roster().length)return;
+  const view=$('#view');
+  if(!view?.querySelector('table.structured-table'))return;
+  let panel=view.querySelector('.screen-results-dashboard');
+  if(!panel){panel=document.createElement('div');panel.className='card noprint screen-results-dashboard result-dashboard';view.append(panel)}
+  panel.innerHTML=evaluationDashboard(current);
+}
+const renderBeforeGradeDashboard=render;
+render=function(){renderBeforeGradeDashboard();refreshGradeDashboard()};
+if(typeof document!=='undefined'){
+  document.addEventListener('change',()=>queueMicrotask(refreshGradeDashboard));
+  const dashboardStyle=document.createElement('style');
+  dashboardStyle.textContent='.ministry-print-logo{display:block;width:min(70mm,55%);height:auto;margin:0 auto 1.5mm;object-fit:contain}.result-dashboard-figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:8px 0}.result-dashboard-figure{min-width:0;border:1px solid #c8dce5;border-radius:8px;background:#f4f9fb;padding:9px;color:#173748}.result-dashboard-figure h4{margin:0 0 6px;font-size:12px;color:#126276}.result-dashboard-columns{display:flex;justify-content:space-around;align-items:end;gap:4px}.result-dashboard-column{min-width:0;display:grid;justify-items:center;text-align:center;font-size:11px;line-height:1.1;gap:3px}.result-dashboard-track{height:48px;width:15px;border-radius:3px;background:#e1eaf0;display:flex;align-items:end;overflow:hidden}.result-dashboard-track i{width:100%;display:block}.result-dashboard-share{display:flex;align-items:center;justify-content:center;gap:9px}.result-dashboard-ring{width:66px;aspect-ratio:1;flex:none;border-radius:50%;display:grid;place-items:center}.result-dashboard-ring strong{width:59%;aspect-ratio:1;display:grid;place-items:center;background:white;border-radius:50%;color:#173748;font-size:13px}.result-dashboard-share ul{list-style:none;margin:0;padding:0;min-width:0;font-size:10px;line-height:1.3}.result-dashboard-share li{display:flex;align-items:center;gap:3px}.result-dashboard-share li i{flex:none;width:7px;height:7px;border-radius:2px}.result-dashboard-share li b{margin-left:auto;white-space:nowrap}.result-dashboard table th,.print-analytics-table th{background:#d6eef3!important;color:#124e63!important}.result-dashboard table tbody tr:nth-child(even) td{background:#f1f8fb!important}@media print{.ministry-print-logo{width:57mm;margin:0 auto 1mm}.result-dashboard-figures{grid-template-columns:1fr 1fr;gap:2mm;margin:1mm 0}.result-dashboard-figure{padding:1mm 2mm;border-radius:2px;break-inside:avoid}.result-dashboard-figure h4,.result-dashboard-column,.result-dashboard-share ul{font-size:7pt}.result-dashboard-figure h4{margin:0 0 1mm}.result-dashboard-track{width:4mm;height:8mm}.result-dashboard-ring{width:15mm}.result-dashboard-ring strong{font-size:8pt}.result-dashboard-figure,.result-dashboard-ring,.result-dashboard-track,.result-dashboard-track i,.result-dashboard-share li i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}';
+  document.head.appendChild(dashboardStyle);
+}
+const evaluationActivities=[
+  ['PD','Participation et devoirs /5'],['LF','Lecture fluence /5'],
+  ['CO','Compréhension orale /5'],['PO','Production orale /5']
+];
+const gradeBeforeEvaluationSummary=gradePage;
+gradePage=function(type){
+  const html=gradeBeforeEvaluationSummary(type);
+  if(current!=='cc'||ccView!=='total'||!cls())return html;
+  return html.replace(filters(),filters(sel('Évaluation','cc',[1,2,3])));
+};
+function evaluationSummary(id){
+  const ai=aiPeriodRow(id);
+  const cc=[1,2,3].map(n=>effectiveCC(id,2,1,n));
+  const average=ai.total===null||cc.some(v=>v==null)?null:rnd(.65*(cc[0]+cc[1]+cc[2])/3+.35*ai.total);
+  return {activities:evaluationActivities.map(([type])=>ai.a[aiTypes.indexOf(type)]),ai:ai.total,cc,average};
+}
+releve=function(){
+  if(!cls())return noClass();
+  const cells=roster().map((student,i)=>{
+    const data=evaluationSummary(student.id);
+    const notes=[...data.activities,data.ai,...data.cc,data.average];
+    return '<tr><td>'+(i+1)+'</td><td class="print-name">'+esc(String(student.latinName||student.name||'').toLocaleUpperCase('fr-FR'))+'</td>'+
+      notes.map(v=>'<td class="print-number">'+(v==null?'':esc(fmt(v)))+'</td>').join('')+'</tr>';
+  }).join('');
+  return filters()+`
+    <div class="toolbar noprint"><button onclick="exportMassar()">Exporter le fichier officiel rempli</button><button onclick="window.print()">PDF / Imprimer</button></div>
+    <section class="card evaluation-summary">
+      ${adminPrintHeader('Dispositif de dépouillement de l’évaluation')}
+      <p>Moyenne provisoire sur 20 = 65 % de la moyenne des trois EVA + 35 % du total AI de la période 2.</p>
+      <div class="tablewrap"><table class="structured-table evaluation-table">
+        <thead>
+          <tr><th rowspan="2" scope="col">N°</th><th rowspan="2" scope="col">Nom et prénom</th><th colspan="5" scope="colgroup">Activités intégrées</th><th colspan="3" scope="colgroup">Contrôle continu</th><th rowspan="2" scope="col">Moyenne provisoire /20</th></tr>
+          <tr>${[...evaluationActivities.map(([,label])=>label),'Total AI /20','EVA 1 /20','EVA 2 /20','EVA 3 /20'].map(label=>'<th scope="col">'+label+'</th>').join('')}</tr>
+        </thead>
+        <tbody>${cells}</tbody>
+      </table></div>
+    </section>`;
+};
+if(typeof document!=='undefined'){
+  const style=document.createElement('style');
+  style.textContent='.evaluation-table th,.evaluation-table td{text-align:center}.evaluation-table .print-name{text-align:left}.evaluation-table th:first-child[rowspan]{width:4%}.evaluation-table th:nth-child(2)[rowspan]{width:20%}.evaluation-table th[colspan]{background:#e9f2fa;color:#203d54}.evaluation-table td:nth-child(7),.evaluation-table td:last-child{font-weight:800}@media print{.compact-student-page .evaluation-table{width:100%;table-layout:fixed}.compact-student-page .evaluation-table th,.compact-student-page .evaluation-table td{white-space:normal;overflow-wrap:anywhere;position:static}}';
+  document.head.append(style);
+}
+const masteryChartColors=['#19865a','#235ec4','#e9b626','#cb3b44'];
+const ascendingChartColors=[...masteryChartColors].reverse();
+const gradeDashboardSelection={};
+function dashboardGradeValue(section,criterion,student,group){
+  const ccKey=[group.id,1,2,'CC',ctx.cc].join('|');
+  const activityValue=type=>total(S.marks[[group.id,1,2,type,0].join('|')]?.[student.id],S.descs[group.level+'|2|'+type]);
+  if(section==='cc'&&criterion!=='total'){
+    const rubric=S.descs[group.level+'|2|CC']?.find(item=>item.code===criterion);
+    const value=num(S.marks[ccKey]?.[student.id]?.[criterion]);
+    return {value:rubric&&value>=0&&value<=rubric.max?value:null,band:rubric?mastery(value,rubric):null};
+  }
+  let value;
+  if(section==='cc'){
+    const direct=num(S.ccDirect?.[ccKey]?.[student.id]);
+    value=direct!==null&&direct>=0&&direct<=20?direct:total(S.marks[ccKey]?.[student.id],S.descs[group.level+'|2|CC']);
+  }else if(section==='ai'&&criterion!=='total'){
+    value=activityValue(criterion);
+  }else if(section==='ai'){
+    const values=aiTypes.map(activityValue);
+    value=values.some(v=>v==null)?null:values.reduce((sum,v)=>sum+v,0);
+  }else value=evaluationSummary(student.id).average;
+  return {value,band:value==null?null:section==='ai'&&criterion!=='total'?aiLevel(value):aggregateBand(value,true)};
+}
+function dashboardCounts(values,maximum){
+  const counts=[0,0,0,0];
+  for(const value of values)counts[Math.min(3,Math.floor(4*value/maximum))]++;
+  return counts;
+}
+function dashboardStack(name,counts,colors,labels){
+  const sum=counts.reduce((a,b)=>a+b,0);
+  return '<div class="dashboard-stack-row"><b>'+esc(name)+'</b><div class="dashboard-stack">'+counts.map((n,i)=>n?'<span style="background:'+colors[i]+';flex:'+n+'" title="'+esc(labels[i]+' : '+n)+'"></span>':'').join('')+'</div><small>'+labels.map((label,i)=>esc(label)+' '+counts[i]).join(' · ')+' ('+sum+')</small></div>';
+}
+function evaluationDashboard(section){
+  const group=cls(),levels=['A','B','C','D'];
+  const rubricItems=section==='cc'?rubric('CC')||[]:[];
+  const choices=section==='cc'?[['total','Note totale /20'],...rubricItems.map(item=>[item.code,item.code+' /'+item.max])]:
+    section==='ai'?[['total','Total AI /20'],...evaluationActivities]:[['total','Moyenne provisoire /20']];
+  const preferred=gradeDashboardSelection[section]||(section==='ai'&&aiTypes.includes(aiView)?ctx.activity:'total');
+  const criterion=choices.some(([id])=>id===preferred)?preferred:'total';
+  const maximum=section==='ai'&&criterion!=='total'?5:rubricItems.find(item=>item.code===criterion)?.max||20;
+  const groups=(section==='releve'?[group]:S.classes.filter(c=>c.level===group.level)).map(c=>{
+    const entries=c.students.map(s=>dashboardGradeValue(section,criterion,s,c));
+    return {group:c,values:entries.map(e=>e.value).filter(v=>v!=null),counts:levels.map(level=>entries.filter(e=>e.value!=null&&e.band===level).length)};
+  });
+  const selected=groups.find(x=>x.group.id===group.id);
+  const {values,counts}=selected;
+  const intervals=[0,1,2,3].map(i=>fmt(i*maximum/4)+(i===3?' à ':' à < ')+fmt((i+1)*maximum/4));
+  const histogram=dashboardCounts(values,maximum);
+  const maxCount=Math.max(1,...histogram);
+  const countsText=group.students.length+' élèves · '+values.length+' notes disponibles · '+(group.students.length-values.length)+' sans note';
+  return '<div class="row"><h2>Statistiques '+(section==='cc'?'EVA '+ctx.cc:section==='ai'?'des activités intégrées':'du relevé')+'</h2><label class="noprint">Indicateur<select onchange="gradeDashboardSelection[current]=this.value;refreshGradeDashboard()">'+opt(choices,criterion)+'</select></label></div>'+
+    '<p><b>'+esc(choices.find(([id])=>id===criterion)[1])+'</b> · '+countsText+'</p><figure class="report-chart"><figcaption>Histogramme des notes /'+maximum+'</figcaption><div class="dashboard-histogram">'+histogram.map((n,i)=>'<div><b>'+n+'</b><div class="dashboard-bin"><i style="height:'+(100*n/maxCount)+'%;background:'+ascendingChartColors[i]+'"></i></div><span>'+intervals[i]+'</span></div>').join('')+'</div></figure>'+
+    '<h3>Niveaux de maîtrise</h3><p>'+counts.reduce((a,b)=>a+b,0)+' notes classées · '+(values.length-counts.reduce((a,b)=>a+b,0))+' sans seuil applicable'+((section==='ai'&&criterion!=='CO'||criterion==='total')?' · Seuils indicatifs':'')+'</p>'+
+    distributionDashboard(levels,counts,'Niveaux de maîtrise',masteryChartColors)+
+    '<figure class="report-chart"><figcaption>Répartition de la maîtrise par classe</figcaption>'+groups.map(x=>dashboardStack(x.group.name,x.counts,masteryChartColors,levels)).join('')+'</figure>';
+}
+const tarlBeforeLargeCharts=tarl;
+tarl=function(){
+  const html=tarlBeforeLargeCharts();
+  return html+(cls()&&ctx.mode!=='analyse'?'<div class="card">'+tarlPrintStats()+'</div>':'');
+};
+const tarlStatsBeforeLargeCharts=tarlPrintStats;
+tarlPrintStats=function(){
+  const result=tarlPresenceSummary();
+  const names=['Palier 1','Palier 2','Palier 3','Palier 4'];
+  const present=roster().map(s=>tarlLogic(tset()[s.id]||{})).filter(r=>!r.absent);
+  const steps=tkeys.map(k=>dashboardStack(tarlStepNames[k]||k,
+    [present.filter(r=>r.data[k]===1).length,present.filter(r=>r.data[k]===0).length],
+    [masteryChartColors[0],masteryChartColors[3]],['Validé','Non validé'])).join('');
+  const html=tarlStatsBeforeLargeCharts();
+  const start=html.indexOf('<div class="result-dashboard">');
+  const next=html.indexOf('<div><h4>Compétences des élèves présents',start);
+  if(start<0||next<0)return html;
+  return html.slice(0,start)+'<div class="result-dashboard"><h4>'+(ctx.session==='Final'?'Post-test':'Positionnement')+' · Paliers attribués</h4>'+
+    distributionDashboard(names,result.counts,'Paliers attribués',ascendingChartColors)+'</div>'+html.slice(next).replace('</section>','<figure class="report-chart"><figcaption>Réussite par étape · réponses disponibles</figcaption>'+steps+'</figure></section>');
+};
+if(typeof document!=='undefined'){
+  const style=document.createElement('style');
+  style.textContent=`
+    @media screen {
+      .screen-results-dashboard .result-dashboard-figures,.tarl-report-stats .result-dashboard-figures{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+      .result-dashboard .result-dashboard-track,.tarl-report-stats .result-dashboard-track{height:155px;width:clamp(18px,4vw,40px)}
+      .screen-results-dashboard .result-dashboard-ring,.tarl-report-stats .result-dashboard-ring{width:min(144px,34vw);height:auto}
+      .tarl-report-stats .tarl-report-grid{grid-template-columns:minmax(0,1fr)}
+    }
+    .report-chart{margin:16px 0;padding:16px;border:1px solid #c5d5e6;border-radius:12px;background:#f7faff;color:#19324c}
+    .report-chart figcaption{font-weight:800;margin-bottom:12px}
+    .dashboard-histogram{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));text-align:center}
+    .dashboard-bin{height:165px;display:flex;align-items:end;background:#ebf0f7;border-bottom:2px solid #4b6580}
+    .dashboard-bin i{display:block;width:100%}
+    .dashboard-stack-row,.dashboard-box-row{margin:9px 0 14px}
+    .dashboard-stack,.dashboard-box-axis{height:24px;display:flex;background:#e6edf6;border-radius:3px;margin:4px 0}
+    .dashboard-box-axis{position:relative;margin-inline:2px}
+    .dashboard-box-axis i,.dashboard-box-axis em,.dashboard-box-axis span{position:absolute}
+    .dashboard-box-axis i{top:11px;border-top:2px solid #235ec4}
+    .dashboard-box-axis em{top:3px;height:18px;background:#c4d9f7;border:1px solid #235ec4}
+    .dashboard-box-axis span{top:2px;height:20px;border-left:3px solid #cb3b44}
+  `;
+  document.head.append(style);
+}
+function rosterStudentRecords(classId,studentId){
+  const prefix=classId+'|';
+  return [S.marks,S.ccDirect,S.massarTotals].filter(Boolean).flatMap(store=>
+    Object.entries(store).filter(([key,rows])=>key.startsWith(prefix)&&Object.hasOwn(rows,studentId))
+      .map(([key,rows])=>({store,suffix:key.slice(prefix.length),rows,value:rows[studentId]}))
+  );
+}
+function moveRosterStudent(id){
+  const source=cls(),student=source?.students.find(s=>s.id===id);
+  if(!student)return;
+  const destinations=S.classes.filter(c=>c!==source);
+  if(!destinations.length)return note('Créez une autre classe pour déplacer cet élève.');
+  const d=dialog(`<h2>Déplacer un élève</h2><p>${esc(student.name)} · ${esc(source.name)}</p><form class="formgrid"><label>Classe de destination<select name="destination" required><option value="">Choisir une classe</option>${opt(destinations.map(c=>[c.id,c.name+' · '+c.level]),'')}</select></label><button>Déplacer</button></form>`);
+  d.querySelector('form').onsubmit=e=>{
+    e.preventDefault();
+    const target=S.classes.find(c=>c.id===new FormData(e.target).get('destination')&&c!==source);
+    if(!target||!source.students.includes(student))return;
+    const code=String(student.code??'').trim().toUpperCase();
+    if(target.students.some(s=>s.id===id||(code&&String(s.code??'').trim().toUpperCase()===code))){
+      return note('Cet élève figure déjà dans la classe de destination.');
+    }
+    const records=rosterStudentRecords(source.id,id);
+    if(records.some(({store,suffix})=>Object.hasOwn(store[target.id+'|'+suffix]||{},id))){
+      return note('Des notes existent déjà pour cet élève dans la classe de destination.');
+    }
+    if(source.level!==target.level&&records.length&&!confirm('Les deux classes ont des barèmes différents. Les notes seront transférées et les totaux seront calculés avec le barème de la classe de destination. Déplacer cet élève ?'))return;
+    for(const {store,suffix,rows,value} of records){
+      const key=target.id+'|'+suffix;
+      store[key]??={};
+      store[key][id]=value;
+      delete rows[id];
+    }
+    source.students=source.students.filter(s=>s.id!==id);
+    target.students.push(student);
+    ctx.classId=target.id;
+    save();
+    d.close();
+    render();
+  };
+}
+function removeRosterStudent(id){
+  const group=cls(),student=group?.students.find(s=>s.id===id);
+  if(!student||!confirm('Supprimer '+student.name+' de '+group.name+' et effacer ses notes dans cette classe ?'))return;
+  group.students=group.students.filter(s=>s.id!==id);
+  for(const {rows} of rosterStudentRecords(group.id,id))delete rows[id];
+  save();
+  render();
+}
+if(typeof document!=='undefined'){
+  const style=document.createElement('style');
+  style.textContent=`
+    .student-delete{color:#b62331}
+    .full-roster{width:100%;box-sizing:border-box;min-width:0}.full-roster #studentList table{width:100%}
+    @media screen {
+    }
+    @media print {
+      .compact-student-page .tablewrap{overflow:visible!important;max-height:none!important}
+      .compact-student-page .print-evaluation-dashboard,.compact-student-page .tarl-report-stats,.compact-student-page .printed-result-stats{font-size:8pt;break-inside:auto!important;margin-top:2mm}
+      .compact-student-page :is(.print-evaluation-dashboard,.tarl-report-stats,.printed-result-stats) .tablewrap>table{zoom:1.5}
+      .compact-student-page :is(.print-evaluation-dashboard,.tarl-report-stats,.printed-result-stats) :is(h2,h3,h4,p){margin:1mm 0;line-height:1.1;font-size:8pt}
+      .compact-student-page :is(.result-dashboard-figure,.report-chart){margin:1mm 0;padding:1mm;break-inside:avoid;print-color-adjust:exact}
+      .compact-student-page .report-chart figcaption{margin-bottom:1mm}
+      .compact-student-page .result-dashboard-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2mm;margin:1mm 0}
+      .compact-student-page .dashboard-bin{height:9mm}
+      .compact-student-page .dashboard-stack{height:2.5mm;margin:0}
+      .compact-student-page .dashboard-stack-row{margin:1mm 0;line-height:1.05}
+      .compact-student-page .dashboard-stack-row small{font-size:7pt}
+      .compact-student-page .tarl-report-grid{gap:2mm}
+      .compact-student-page .tarl-report-stats .report-chart{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2mm}
+      .compact-student-page .tarl-report-stats .report-chart figcaption{grid-column:1/-1}
+    }
+  `;
+  document.head.append(style);
+}
+function livretLinkedActivity(competency){
+  const labels={LF:['LF','Lecture fluence','Fluence de lecture','Lecture fluide'],CO:['CO','Compréhension orale','Compréhension de l’oral'],PO:['PO','Production orale','Production de l’oral']};
+  return Object.keys(labels).find(type=>labels[type].map(norm).some(label=>label===norm(competency.code)||label===norm(competency.label)));
+}
+function livretLinkedActivityScore(model,competency,student){
+  const activity=livretLinkedActivity(competency);
+  if(!activity)return null;
+  const linked=linkedLivretStudent(model,student);
+  return linked?total(marks(activity)[linked.id],rubric(activity)):null;
+}
+function livretNoteRubric(code){
+  const normalized=norm(code);
+  const activity=aiTypes.find(type=>norm(type)===normalized);
+  if(activity)return {max:5,a:4.5,b:3.5,c:1.75};
+  for(const type of ['CC',...aiTypes]){
+    const item=(rubric(type)||[]).find(row=>norm(row.code)===normalized);
+    if(item&&item.a!=null&&item.b!=null)return item;
+  }
+  return null;
+}
+const sourceLivretBeforeNotes=sourceLivretCell;
+sourceLivretCell=function(model,competency,student){
+  if(livretMode!=='analyse'){
+    const activityScore=livretLinkedActivityScore(model,competency,student);
+    if(activityScore!=null)return aiLevel(activityScore);
+  }
+  const score=model.numericValues?.[competency.code]?.[student.col];
+  if(livretMode!=='analyse'&&Number.isFinite(score)){
+    const scale=livretNoteRubric(competency.code);
+    if(scale&&score>=0&&score<=scale.max)return mastery(score,scale);
+  }
+  return sourceLivretBeforeNotes(model,competency,student);
+};
+const livretBeforeNumericEntry=livret;
+livret=function(){
+  const html=livretBeforeNumericEntry(),model=templateFor('LIVRET');
+  if(livretMode==='analyse'||!model?.officialLivret||!model.sourceStudents?.length)return html;
+  const competencies=livretDisplayCompetences(model);
+  const columns=competencies.map(c=>({c,activity:livretLinkedActivity(c),scale:livretNoteRubric(c.code)}));
+  const rows=model.sourceStudents.map(student=>{
+    const name=livretLatinName(model,student)||student.name;
+    return [esc(name),...columns.map(({c,scale,activity})=>{
+      if(activity){
+        const score=livretLinkedActivityScore(model,c,student);
+        return '<span title="Report automatique depuis les activités intégrées">'+(score==null?'—':esc(fmt(score)))+'</span>';
+      }
+      if(!scale)return '<span title="Barème indisponible">—</span>';
+      return `<input type="number" inputmode="decimal" min="0" max="${scale.max}" step="0.25" data-livret-note="${esc(student.col)}" data-code="${esc(c.code)}" data-student-name="${esc(name)}" aria-label="${esc(name+' · '+c.code)}" value="${esc(model.numericValues?.[c.code]?.[student.col]??'')}" title="${esc('Seuils : A ≥ '+fmt(scale.a)+' · B ≥ '+fmt(scale.b)+(scale.c==null?'':' · C ≥ '+fmt(scale.c)))}">`;
+    })];
+  });
+  const grid='<div class="card noprint livret-note-card"><h2>Saisir les notes par compétence</h2><p>Les notes de LF, CO et PO sont reportées automatiquement depuis les activités intégrées.</p>'+
+    table(['Nom et prénom',...columns.map(({c,scale,activity})=>c.code+(activity?' /5':scale?' /'+scale.max:''))],rows)+'</div>';
+  return html.replace('<div class="card livret-summary noprint">',grid+'<div class="card livret-summary noprint">');
+};
+const livretPresentationBeforeNotes=livretPresentationValue;
+livretPresentationValue=function(model,competency,student){
+  if(livretMode!=='analyse'||model.displayOnly){
+    const score=livretLinkedActivityScore(model,competency,student);
+    if(score!=null)return cleanMastery(aiLevel(score));
+  }
+  if(competency.supplemental&&Number.isFinite(model.numericValues?.[competency.code]?.[student.col])&&livretMode!=='analyse'){
+    return cleanMastery(sourceLivretCell(model,competency,student));
+  }
+  return livretPresentationBeforeNotes(model,competency,student);
+};
+const renderBeforeLivretNotes=render;
+render=function(){
+  renderBeforeLivretNotes();
+  if(current!=='livret')return;
+  const inputs=[...document.querySelectorAll('#view [data-livret-note]')];
+  if(!inputs.length)return;
+  const model=templateFor('LIVRET'),card=inputs[0].closest('.livret-note-card');
+  const panel=mountNumericKeypad(inputs);
+  const layout=document.createElement('div');
+  layout.className='grade-grid-fixed entry-focus-target';
+  card.before(layout);
+  layout.append(card,panel);
+  panel.classList.add('fixed-keypad');
+  const controls=document.createElement('div');
+  controls.className='row entry-focus-tools noprint';
+  controls.innerHTML='<button type="button" id="entryFocusButton" class="secondary" aria-pressed="false">⛶ Agrandir le tableau</button>';
+  controls.querySelector('button').onclick=toggleEntryFocus;
+  card.prepend(controls);
+  updateEntryFocus();
+  inputs.forEach((field,index)=>{
+    field.onchange=()=>{
+      const code=field.dataset.code,col=field.dataset.livretNote;
+      const score=num(field.value);
+      if(field.validity.badInput||(field.value!==''&&(score===null||score<0||score>Number(field.max)||score*4%1!==0))){
+        field.value=model.numericValues?.[code]?.[col]??'';
+        return note('Saisissez une note de 0 à '+field.max+', par pas de 0,25.');
+      }
+      model.numericValues??={};
+      model.numericValues[code]??={};
+      if(score===null)delete model.numericValues[code][col];
+      else model.numericValues[code][col]=score;
+      save();
+      const summary=$('.livret-summary .tablewrap'),print=$('.livret-inline-print');
+      if(summary)summary.outerHTML=livretResultTable(model,model.sourceStudents);
+      if(print)print.innerHTML=livretPrintPages(model);
+    };
+    field.onkeydown=e=>{
+      if(e.key!=='Enter')return;
+      e.preventDefault();
+      field.blur();
+      inputs[index+1]?.focus();
+    };
+  });
+};
+const studentCardBeforeLivret=studentCard;
+studentCard=function(){
+  const html=studentCardBeforeLivret();
+  const student=roster().find(s=>s.id===individualId);
+  if(!student)return html;
+  const model=livretDisplayModel();
+  if(!model)return html;
+  const source=model.sourceStudents.find(s=>linkedLivretStudent(model,s)?.id===student.id);
+  const rows=livretDisplayCompetences(model).map(competency=>{
+    const {code}=competency, activity=livretLinkedActivity(competency), scale=livretNoteRubric(activity||code);
+    const points=source?model.numericValues?.[code]?.[source.col]:null;
+    const ccItem=(rubric('CC')||[]).find(item=>norm(item.code)===norm(code));
+    const score=activity?total(marks(activity)[student.id],rubric(activity))??points:
+      points??(ccItem?num(marks('CC')[student.id]?.[ccItem.code]):null);
+    const level=source&&!model.displayOnly?cleanMastery(sourceLivretCell(model,competency,source)):
+      scale&&score!=null?cleanMastery(mastery(score,scale)):'';
+    return [esc(code),esc(competencyLabels[code]||typeNames[activity]||competency.label||code),
+      score==null?'—':fmt(score),scale?fmt(scale.max):'—',livretColored(level)];
+  });
+  return html+'<div class="card individual"><h3>Notes et maîtrise du livret</h3>'+table(['Code','Compétence','Note obtenue','Barème','Maîtrise'],rows)+'</div>';
+};
 // Internal verification of all seven leaf cases, plus incompleteness and the CC rubric totals.
 function selfTest(){let cases=[[{LPS:0,LM:0},1],[{LPS:0,LM:1},2],[{LPS:1,CPS:0},2],[{LPS:1,CPS:1,LPE:0},3],[{LPS:1,CPS:1,LPE:1,CPE:0},3],[{LPS:1,CPS:1,LPE:1,CPE:1,LP:0},4],[{LPS:1,CPS:1,LPE:1,CPE:1,LP:1},4],[{LPS:1,CPS:1},null],[{},null]];for(let [raw,expected] of cases)if(tarlLogic(raw).palier!==expected)throw Error('Test TaRL échoué');for(let r of [1,2,3])if(cc(r).reduce((a,b)=>a+b.max,0)!==20)throw Error('Barème CC incorrect');for(let [k,v] of Object.entries(defaults()))validateRubric(v,k.split('|')[2]);}
 $('#theme').onclick=()=>{S.settings.theme=!S.settings.theme;save();render()};(async()=>{try{selfTest();db=await openDB();let old=await readDB();if(old?.version===1)S=old;$('#status').textContent='✓ Stockage local prêt'}catch(e){$('#status').textContent='⚠ Stockage non disponible : faites une sauvegarde externe.';console.error(e)}render()})();
