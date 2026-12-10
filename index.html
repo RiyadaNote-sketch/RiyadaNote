@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RiyadaNote | Gestion pédagogique</title>
 <style>
 :root{--bg:#eef4fa;--card:#fff;--ink:#17304c;--muted:#64748b;--line:#dce6ef;--blue:#1565c0;--green:#14966c;--shadow:0 5px 20px #183b6510}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}body.dark{--bg:#101b2b;--card:#19283c;--ink:#e7f1ff;--muted:#a9b8cc;--line:#35465d;--shadow:none}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;background:var(--blue);color:white;padding:10px 15px;font-weight:700}button.secondary{background:var(--card);color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:default}input,select,textarea{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px;max-width:100%}input[type=number]{width:86px}label{display:grid;gap:4px;font-weight:650;color:var(--muted);font-size:13px}aside{position:fixed;inset:0 auto 0 0;width:245px;background:#102d4c;color:white;padding:20px 13px;overflow:auto}.brand{font-size:28px;font-weight:900;letter-spacing:-1px;padding:4px 10px}.brand small{display:block;font-size:12px;font-weight:500;letter-spacing:0;color:#a8d9ff}nav{margin-top:24px;display:grid;gap:6px}nav button{text-align:left;background:transparent;color:#d8ecff;font-size:14px}nav button.active,nav button:hover{background:#25679c;color:white}main{margin-left:245px;padding:25px;max-width:1800px}header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}h1{margin:0;font-size:28px}h2{margin:0 0 12px;font-size:19px}h3{margin:0 0 10px}p{margin:8px 0;color:var(--muted)}.card,.toolbar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.tile{display:flex;flex-direction:column;gap:12px;text-align:left;background:var(--card);color:var(--ink);min-height:145px;border:1px solid var(--line);border-top:5px solid var(--accent);box-shadow:var(--shadow);font-size:17px}.tile span{font-size:32px}.stat{font-size:32px;font-weight:900;color:var(--blue)}.muted{color:var(--muted)}.warn{background:#fff3cd;color:#674600;border:1px solid #f0d489;border-radius:9px;padding:12px;margin:10px 0}.ok{color:var(--green);font-weight:700}.tablewrap{overflow:auto;max-height:66vh;border:1px solid var(--line);border-radius:10px}table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap;font-size:14px}th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left}th{background:#dbeafe;color:#17304c;position:sticky;top:0;z-index:1}tr:nth-child(even) td{background:color-mix(in srgb,var(--card),var(--bg) 40%)}.pill{padding:4px 10px;border-radius:20px;font-weight:800;display:inline-block;background:#e2e8f0;color:#334155}.A,.P4{background:#dcfce7;color:#166534}.B,.P3{background:#cffafe;color:#155e75}.C,.P2{background:#fef3c7;color:#92400e}.D,.P1{background:#fee2e2;color:#991b1b}.NA{background:#e2e8f0;color:#64748b}.INC{background:#ede9fe;color:#6d28d9}.val1{background:#16a34a}.val0{background:#dc2626}.tarlcell{min-width:66px;padding:7px}.tarlcell:disabled{opacity:.75;background:#64748b}.barrow{display:grid;grid-template-columns:100px 1fr 70px;align-items:center;gap:10px;margin:10px 0}.bar{height:16px;border-radius:10px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent,#1565c0)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.spacer{flex:1}.small{font-size:12px}.status{font-size:12px;color:#a8d9ff;padding:18px 10px}dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;width:min(900px,94vw);max-height:90vh;overflow:auto;padding:22px}dialog::backdrop{background:#0e203a88}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.sticky{position:sticky;left:0;background:var(--card);z-index:1}th.sticky{background:#dbeafe;z-index:2}@media(max-width:850px){aside{position:static;width:auto}nav{display:flex;flex-wrap:wrap;margin-top:8px}main{margin:0;padding:14px}header{flex-wrap:wrap}}@media print{aside,header button,.toolbar,.noprint,button{display:none!important}main{margin:0;padding:0}.tablewrap{max-height:none;overflow:visible}body{background:white;color:black}.card{box-shadow:none;border:0}th{position:static}table{white-space:normal}}
-</style><style>.platform-credit{display:grid;justify-items:center;gap:5px;padding:12px 16px;margin:0 0 16px;border:1px solid #42688b;border-radius:10px;background:#173653;color:#f5f8fc;text-align:center;font-size:.96rem}.platform-credit strong{color:#ffdb91;font-weight:800}.platform-credit span{font-size:1.12rem;color:#f8e4bd;line-height:1.5}@media print{.platform-credit{display:none!important}}</style><style>#riyadaGuide{width:min(760px,calc(100% - 32px));max-height:85vh;padding:18px;overflow:auto}#riyadaGuide .guide-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}#riyadaGuide nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0}#riyadaGuide nav a{color:var(--blue);text-decoration:underline}#riyadaGuide section{margin-top:16px}#riyadaGuide li{margin-bottom:5px}</style></head><body><aside><div class="brand">📘 RiyadaNote<small>Collèges pionniers • Français</small></div><nav id="nav"></nav><div class="status" id="status">Initialisation…</div></aside><main><header><div><div class="muted small">GESTION PÉDAGOGIQUE </div><h1 id="title"></h1></div><button class="secondary" id="theme">☀ Mode clair / sombre</button></header><div class="platform-credit noprint"><div>Plateforme conçue par l’enseignant <strong>Ali Raigat</strong></div><span lang="ar" dir="rtl">(ادعو لابي بالرحمة)</span><button type="button" class="secondary" onclick="document.getElementById('riyadaGuide').showModal()">Guide d’utilisation</button></div><section id="view"></section></main><dialog id="dlg"></dialog><input type="file" id="file" hidden><script>
+</style><style>.platform-credit{display:grid;justify-items:center;gap:5px;padding:12px 16px;margin:0 0 16px;border:1px solid #42688b;border-radius:10px;background:#173653;color:#f5f8fc;text-align:center;font-size:.96rem}.platform-credit strong{color:#ffdb91;font-weight:800}.platform-credit span{font-size:1.12rem;color:#f8e4bd;line-height:1.5}@media print{.platform-credit{display:none!important}}</style><style>#riyadaGuide{width:min(760px,calc(100% - 32px));max-height:85vh;padding:18px;overflow:auto}#riyadaGuide .guide-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}#riyadaGuide nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0}#riyadaGuide nav a{color:var(--blue);text-decoration:underline}#riyadaGuide section{margin-top:16px}#riyadaGuide li{margin-bottom:5px}</style></head><body><aside><div class="brand">📘 RiyadaNote<small>Collèges pionniers • Français</small></div><nav id="nav"></nav><div class="status" id="status">Initialisation…</div></aside><main><header><div><div class="muted small">GESTION PÉDAGOGIQUE</div><h1 id="title"></h1></div><button class="secondary" id="theme">☀ Mode clair / sombre</button></header><div class="platform-credit noprint"><div>Plateforme conçue par l’enseignant <strong>Ali Raigat</strong></div><span lang="ar" dir="rtl">(ادعو لابي بالرحمة)</span><button type="button" class="secondary" onclick="document.getElementById('riyadaGuide').showModal()">Guide d’utilisation</button></div><section id="view"></section></main><dialog id="dlg"></dialog><input type="file" id="file" hidden><script>
 'use strict';
 const $=s=>document.querySelector(s), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), norm=x=>String(x??'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toUpperCase().replace(/[^A-Z0-9]/g,''), num=x=>x!==''&&x!=null&&Number.isFinite(Number(String(x).replace(',','.')))?Number(String(x).replace(',','.')):null, rnd=x=>Math.round(x*100)/100, fmt=x=>x==null?'—':String(rnd(x)).replace('.',','), uid=()=>crypto.randomUUID?.()||Date.now()+'-'+Math.random(), clone=x=>JSON.parse(JSON.stringify(x));
 const pages=[['home','🏠','Tableau de bord','#f59e0b'],['classes','👥','Élèves et classes','#1685d4'],['desc','📋','Descriptifs','#d946a5'],['cc','📝','Contrôles continus','#f97316'],['ai','🧩','Activités intégrées','#16a34a'],['livret','📚','Livrets de compétences','#8b5cf6'],['search','🔎','Recherche élève','#eab308'],['stats','📊','Statistiques','#06b6d4'],['releve','📑','Relevé général','#0891b2'],['tarl','🎯','TaRL','#6366f1'],['settings','⚙','Paramètres','#db2777']];
@@ -1623,6 +1623,167 @@ function ccMarksForGroup(group,period,control,semester,currentMarks){
   }
   return result;
 }
+function wordParagraph(value,{bold=false,size=20,align='left'}={}){
+  return '<w:p><w:pPr><w:spacing w:after="54"/><w:jc w:val="'+align+'"/></w:pPr><w:r><w:rPr>'+
+    (bold?'<w:b/>':'')+'<w:sz w:val="'+size+'"/><w:szCs w:val="'+size+'"/></w:rPr><w:t xml:space="preserve">'+esc(value)+'</w:t></w:r></w:p>';
+}
+function wordReportTable(element){
+  const rows=[...element.rows];
+  if(!rows.length)return '';
+  const columns=Math.max(...rows.map(row=>[...row.cells].reduce((n,cell)=>n+cell.colSpan,0)));
+  const first=[...rows[0].cells];
+  let position=0,nameColumn=-1;
+  for(const cell of first){
+    if(cell.classList.contains('print-name')||/nom et prénom|nom complet|^élève$/i.test(cell.textContent.trim()))nameColumn=position;
+    position+=cell.colSpan;
+  }
+  const widths=Array.from({length:columns},(_,i)=>nameColumn<0||columns===1?Math.floor(15100/columns):i===nameColumn?4500:Math.floor(10600/(columns-1)));
+  const pending=new Map();
+  const body=rows.map(row=>{
+    const header=row.parentElement.tagName==='THEAD';
+    let index=0,output='';
+    function cellXml(cell,width,span,merge){
+      const text=cell?cell.textContent.trim():'';
+      const palette={A:'D9F0E2',B:'DCEBFB',C:'FFF1C5',D:'FBE2E2'};
+      const fill=header?'E8F0F7':palette[text];
+      return '<w:tc><w:tcPr><w:tcW w:w="'+width+'" w:type="dxa"/>'+(span>1?'<w:gridSpan w:val="'+span+'"/>':'')+
+        (merge?'<w:vMerge'+(merge==='start'?' w:val="restart"':'')+'/>':'')+(fill?'<w:shd w:fill="'+fill+'"/>':'')+
+        '<w:vAlign w:val="center"/></w:tcPr>'+wordParagraph(text,{bold:header,size:18,align:'center'})+'</w:tc>';
+    }
+    function appendPending(){
+      while(pending.has(index)){
+        const p=pending.get(index);
+        output+=cellXml(null,widths.slice(index,index+p.span).reduce((a,b)=>a+b,0),p.span,'continue');
+        if(--p.remaining===0)pending.delete(index);
+        index+=p.span;
+      }
+    }
+    for(const cell of row.cells){
+      appendPending();
+      const span=cell.colSpan,width=widths.slice(index,index+span).reduce((a,b)=>a+b,0);
+      output+=cellXml(cell,width,span,cell.rowSpan>1?'start':'');
+      if(cell.rowSpan>1)pending.set(index,{span,remaining:cell.rowSpan-1});
+      index+=span;
+    }
+    appendPending();
+    return '<w:tr><w:trPr><w:cantSplit/>'+(header?'<w:tblHeader/>':'')+'</w:trPr>'+output+'</w:tr>';
+  }).join('');
+  const borders=['top','left','bottom','right','insideH','insideV'].map(edge=>'<w:'+edge+' w:val="single" w:sz="5" w:color="B8C9D8"/>').join('');
+  return '<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblLayout w:type="fixed"/><w:tblBorders>'+borders+
+    '</w:tblBorders></w:tblPr><w:tblGrid>'+widths.map(width=>'<w:gridCol w:w="'+width+'"/>').join('')+'</w:tblGrid>'+body+'</w:tbl>';
+}
+function wordDistributionImage(node){
+  const bars=[...node.querySelectorAll('.result-dashboard-column')].map(column=>({
+    count:Number(column.querySelector('b')?.textContent)||0,
+    label:column.lastElementChild?.textContent||'',
+    color:column.querySelector('i')?.style.backgroundColor||'#235ec4'
+  }));
+  if(!bars.length)return '';
+  const canvas=document.createElement('canvas');
+  canvas.width=900;canvas.height=190;
+  const g=canvas.getContext('2d');
+  if(!g)return '';
+  g.fillStyle='#f7faff';g.fillRect(0,0,900,190);
+  g.fillStyle='#18334d';g.font='bold 15px Arial';g.fillText('Répartition en barres',20,22);g.fillText('Proportion des résultats',465,22);
+  const max=Math.max(1,...bars.map(b=>b.count)),sum=bars.reduce((n,b)=>n+b.count,0),step=420/bars.length;
+  let angle=-Math.PI/2;
+  bars.forEach(({count,label,color},i)=>{
+    const x=22+i*step,height=97*count/max;
+    g.fillStyle=color;g.fillRect(x,143-height,step*.5,height);
+    g.font='14px Arial';g.fillStyle='#18334d';g.fillText(String(count),x,137-height);
+    g.fillText(label,x,166,step-4);
+    if(sum&&count){
+      const next=angle+2*Math.PI*count/sum;
+      g.beginPath();g.arc(545,100,49,angle,next);g.arc(545,100,30,next,angle,true);
+      g.closePath();g.fillStyle=color;g.fill();angle=next;
+    }
+    g.fillStyle=color;g.fillRect(620,38+i*19,11,11);
+    g.fillStyle='#18334d';g.fillText(label+' · '+count+(sum?' · '+Math.round(count*100/sum)+' %':''),639,48+i*19,240);
+  });
+  return canvas.toDataURL('image/png');
+}
+function wordReportContent(root,addImage){
+  const leaves=new Set(['H1','H2','H3','H4','P','FIGCAPTION','LI']);
+  function walk(node){
+    if(node.nodeType!==1||node.matches('.noprint,button,form,dialog,style,script,input,select,.entry-focus-tools'))return '';
+    if(node.tagName==='IMG')return node.src.startsWith('data:image/png;base64,')?addImage(node.src,240,46):'';
+    if(node.matches('.result-dashboard-figures')){
+      const image=wordDistributionImage(node);
+      if(image)return addImage(image,690,146);
+    }
+    if(node.tagName==='TABLE')return wordReportTable(node);
+    if(leaves.has(node.tagName)){
+      const title=node.matches('h1,h2,h3,h4,figcaption');
+      return wordParagraph(node.textContent.trim(),{bold:title,size:title?23:19,align:node.matches('h1,h2')?'center':'left'});
+    }
+    if(node.matches('.dashboard-stack-row,.result-dashboard-column,.report-ministry')){
+      const pieces=[...node.children].map(x=>x.textContent.trim()).filter(Boolean);
+      return wordParagraph(pieces.join(' · ')||node.textContent.trim(),{size:18});
+    }
+    if(!node.children.length&&node.textContent.trim())return wordParagraph(node.textContent.trim(),{size:18});
+    return [...node.children].map(walk).join('');
+  }
+  const pages=[...root.children].filter(node=>node.classList.contains('compact-student-page'));
+  return pages.length?pages.map(walk).join('<w:p><w:r><w:br w:type="page"/></w:r></w:p>'):walk(root);
+}
+function exportWordReport(){
+  let root;
+  try{
+    if(current==='livret'){
+      root=$('.livret-inline-print');
+    }else if(['tarl','cc','ai','releve','classes'].includes(current)){
+      window.dispatchEvent(new Event('beforeprint'));
+      root=$('#studentPrintOnly')||$('#view');
+    }else{
+      root=$('#view');
+    }
+    if(!root)return note('Ouvrez d’abord un tableau ou un rapport à exporter.');
+    const copy=root.cloneNode(true);
+    for(const input of copy.querySelectorAll('input,select'))input.replaceWith(document.createTextNode(input.value));
+    const pictures=[];
+    function addImage(src,width,height){
+      const id=pictures.length+1;
+      pictures.push(Uint8Array.from(atob(src.split(',')[1]),ch=>ch.charCodeAt(0)));
+      const cx=width*9525,cy=height*9525;
+      return '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline><wp:extent cx="'+cx+'" cy="'+cy+'"/><wp:docPr id="'+id+'" name="Illustration '+id+'"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="'+id+'" name="Illustration '+id+'"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId'+id+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
+    }
+    const content=wordReportContent(copy,addImage);
+    if(!content)return note('Aucun résultat à exporter dans cette rubrique.');
+    const files=new Map([
+      ['[Content_Types].xml','<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="png" ContentType="image/png"/><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+      ['_rels/.rels','<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+      ['word/document.xml','<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>'+content+'<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="454" w:right="567" w:bottom="454" w:left="567" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>']
+    ].map(([path,xml])=>[path,te.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+xml)]));
+    if(pictures.length){
+      files.set('word/_rels/document.xml.rels',te.encode('<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+pictures.map((_,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image'+(i+1)+'.png"/>').join('')+'</Relationships>'));
+      pictures.forEach((bytes,i)=>files.set('word/media/image'+(i+1)+'.png',bytes));
+    }
+    const name=['RiyadaNote',pagesTitleForPrint(),cls()?.name].filter(Boolean).join('_').replace(/[<>:"/\|?*]/g,'_');
+    download(name+'.docx',zip(files),'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+  }catch(error){note('Export Word impossible : '+error.message)}
+  finally{if(root?.id==='studentPrintOnly')removeStudentPrint()}
+}
+const renderBeforeWordExport=render;
+render=function(){
+  renderBeforeWordExport();
+  if(!['classes','cc','ai','livret','tarl','stats','releve','search'].includes(current))return;
+  const view=$('#view');
+  const print=[...view.querySelectorAll('button[onclick]')].find(button=>['window.print()','printLivretTwoPages()'].includes(button.getAttribute('onclick')));
+  if(!print&&!view.querySelector('.structured-table,.tarl-report-stats'))return;
+  if(current==='search'&&!individualId)return;
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='secondary noprint';
+  button.textContent='Exporter Word';
+  button.onclick=exportWordReport;
+  if(print)print.after(button);
+  else{
+    const bar=document.createElement('div');
+    bar.className='toolbar noprint';
+    bar.append(button);
+    view.prepend(bar);
+  }
+};
 // Internal verification of all seven leaf cases, plus incompleteness and the CC rubric totals.
 function selfTest(){let cases=[[{LPS:0,LM:0},1],[{LPS:0,LM:1},2],[{LPS:1,CPS:0},2],[{LPS:1,CPS:1,LPE:0},3],[{LPS:1,CPS:1,LPE:1,CPE:0},3],[{LPS:1,CPS:1,LPE:1,CPE:1,LP:0},4],[{LPS:1,CPS:1,LPE:1,CPE:1,LP:1},4],[{LPS:1,CPS:1},null],[{},null]];for(let [raw,expected] of cases)if(tarlLogic(raw).palier!==expected)throw Error('Test TaRL échoué');for(let r of [1,2,3])if(cc(r).reduce((a,b)=>a+b.max,0)!==20)throw Error('Barème CC incorrect');for(let [k,v] of Object.entries(defaults()))validateRubric(v,k.split('|')[2]);}
 $('#theme').onclick=()=>{S.settings.theme=!S.settings.theme;save();render()};(async()=>{try{selfTest();db=await openDB();let old=await readDB();if(old?.version===1)S=old;$('#status').textContent='✓ Stockage local prêt'}catch(e){$('#status').textContent='⚠ Stockage non disponible : faites une sauvegarde externe.';console.error(e)}render()})();
