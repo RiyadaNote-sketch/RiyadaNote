@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RiyadaNote | Gestion pédagogique</title>
 <style>
 :root{--bg:#eef4fa;--card:#fff;--ink:#17304c;--muted:#64748b;--line:#dce6ef;--blue:#1565c0;--green:#14966c;--shadow:0 5px 20px #183b6510}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}body.dark{--bg:#101b2b;--card:#19283c;--ink:#e7f1ff;--muted:#a9b8cc;--line:#35465d;--shadow:none}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;background:var(--blue);color:white;padding:10px 15px;font-weight:700}button.secondary{background:var(--card);color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:default}input,select,textarea{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px;max-width:100%}input[type=number]{width:86px}label{display:grid;gap:4px;font-weight:650;color:var(--muted);font-size:13px}aside{position:fixed;inset:0 auto 0 0;width:245px;background:#102d4c;color:white;padding:20px 13px;overflow:auto}.brand{font-size:28px;font-weight:900;letter-spacing:-1px;padding:4px 10px}.brand small{display:block;font-size:12px;font-weight:500;letter-spacing:0;color:#a8d9ff}nav{margin-top:24px;display:grid;gap:6px}nav button{text-align:left;background:transparent;color:#d8ecff;font-size:14px}nav button.active,nav button:hover{background:#25679c;color:white}main{margin-left:245px;padding:25px;max-width:1800px}header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}h1{margin:0;font-size:28px}h2{margin:0 0 12px;font-size:19px}h3{margin:0 0 10px}p{margin:8px 0;color:var(--muted)}.card,.toolbar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.tile{display:flex;flex-direction:column;gap:12px;text-align:left;background:var(--card);color:var(--ink);min-height:145px;border:1px solid var(--line);border-top:5px solid var(--accent);box-shadow:var(--shadow);font-size:17px}.tile span{font-size:32px}.stat{font-size:32px;font-weight:900;color:var(--blue)}.muted{color:var(--muted)}.warn{background:#fff3cd;color:#674600;border:1px solid #f0d489;border-radius:9px;padding:12px;margin:10px 0}.ok{color:var(--green);font-weight:700}.tablewrap{overflow:auto;max-height:66vh;border:1px solid var(--line);border-radius:10px}table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap;font-size:14px}th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left}th{background:#dbeafe;color:#17304c;position:sticky;top:0;z-index:1}tr:nth-child(even) td{background:color-mix(in srgb,var(--card),var(--bg) 40%)}.pill{padding:4px 10px;border-radius:20px;font-weight:800;display:inline-block;background:#e2e8f0;color:#334155}.A,.P4{background:#dcfce7;color:#166534}.B,.P3{background:#cffafe;color:#155e75}.C,.P2{background:#fef3c7;color:#92400e}.D,.P1{background:#fee2e2;color:#991b1b}.NA{background:#e2e8f0;color:#64748b}.INC{background:#ede9fe;color:#6d28d9}.val1{background:#16a34a}.val0{background:#dc2626}.tarlcell{min-width:66px;padding:7px}.tarlcell:disabled{opacity:.75;background:#64748b}.barrow{display:grid;grid-template-columns:100px 1fr 70px;align-items:center;gap:10px;margin:10px 0}.bar{height:16px;border-radius:10px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent,#1565c0)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.spacer{flex:1}.small{font-size:12px}.status{font-size:12px;color:#a8d9ff;padding:18px 10px}dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;width:min(900px,94vw);max-height:90vh;overflow:auto;padding:22px}dialog::backdrop{background:#0e203a88}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.sticky{position:sticky;left:0;background:var(--card);z-index:1}th.sticky{background:#dbeafe;z-index:2}@media(max-width:850px){aside{position:static;width:auto}nav{display:flex;flex-wrap:wrap;margin-top:8px}main{margin:0;padding:14px}header{flex-wrap:wrap}}@media print{aside,header button,.toolbar,.noprint,button{display:none!important}main{margin:0;padding:0}.tablewrap{max-height:none;overflow:visible}body{background:white;color:black}.card{box-shadow:none;border:0}th{position:static}table{white-space:normal}}
-</style><style>.platform-credit{display:grid;justify-items:center;gap:5px;padding:12px 16px;margin:0 0 16px;border:1px solid #42688b;border-radius:10px;background:#173653;color:#f5f8fc;text-align:center;font-size:.96rem}.platform-credit strong{color:#ffdb91;font-weight:800}.platform-credit span{font-size:1.12rem;color:#f8e4bd;line-height:1.5}@media print{.platform-credit{display:none!important}}</style><style>#riyadaGuide{width:min(760px,calc(100% - 32px));max-height:85vh;padding:18px;overflow:auto}#riyadaGuide .guide-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}#riyadaGuide nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0}#riyadaGuide nav a{color:var(--blue);text-decoration:underline}#riyadaGuide section{margin-top:16px}#riyadaGuide li{margin-bottom:5px}</style></head><body><aside><div class="brand">📘 RiyadaNote<small>Collèges pionniers • Français</small></div><nav id="nav"></nav><div class="status" id="status">Initialisation…</div></aside><main><header><div><div class="muted small">GESTION PÉDAGOGIQUE</div><h1 id="title"></h1></div><button class="secondary" id="theme">☀ Mode clair / sombre</button></header><div class="platform-credit noprint"><div>Plateforme conçue par l’enseignant <strong>Ali Raigat</strong></div><span lang="ar" dir="rtl">(ادعو لابي بالرحمة)</span><button type="button" class="secondary" onclick="document.getElementById('riyadaGuide').showModal()">Guide d’utilisation</button></div><section id="view"></section></main><dialog id="dlg"></dialog><input type="file" id="file" hidden><script>
+</style><style>.platform-credit{display:grid;justify-items:center;gap:5px;padding:12px 16px;margin:0 0 16px;border:1px solid #42688b;border-radius:10px;background:#173653;color:#f5f8fc;text-align:center;font-size:.96rem}.platform-credit strong{color:#ffdb91;font-weight:800}.platform-credit span{font-size:1.12rem;color:#f8e4bd;line-height:1.5}@media print{.platform-credit{display:none!important}}</style><style>#riyadaGuide{width:min(760px,calc(100% - 32px));max-height:85vh;padding:18px;overflow:auto}#riyadaGuide .guide-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}#riyadaGuide nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0}#riyadaGuide nav a{color:var(--blue);text-decoration:underline}#riyadaGuide section{margin-top:16px}#riyadaGuide li{margin-bottom:5px}</style><style>.livret-column-name{width:100%;min-width:9rem;box-sizing:border-box;text-align:center;font-weight:750}</style></head><body><aside><div class="brand">📘 RiyadaNote<small>Collèges pionniers • Français</small></div><nav id="nav"></nav><div class="status" id="status">Initialisation…</div></aside><main><header><div><div class="muted small">GESTION PÉDAGOGIQUE · HORS CONNEXION</div><h1 id="title"></h1></div><button class="secondary" id="theme">☀ Mode clair / sombre</button></header><div class="platform-credit noprint"><div>Plateforme conçue par l’enseignant <strong>Ali Raigat</strong></div><span lang="ar" dir="rtl">(ادعو لابي بالرحمة)</span><button type="button" class="secondary" onclick="document.getElementById('riyadaGuide').showModal()">Guide d’utilisation</button></div><section id="view"></section></main><dialog id="dlg"></dialog><input type="file" id="file" hidden><script>
 'use strict';
 const $=s=>document.querySelector(s), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), norm=x=>String(x??'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toUpperCase().replace(/[^A-Z0-9]/g,''), num=x=>x!==''&&x!=null&&Number.isFinite(Number(String(x).replace(',','.')))?Number(String(x).replace(',','.')):null, rnd=x=>Math.round(x*100)/100, fmt=x=>x==null?'—':String(rnd(x)).replace('.',','), uid=()=>crypto.randomUUID?.()||Date.now()+'-'+Math.random(), clone=x=>JSON.parse(JSON.stringify(x));
 const pages=[['home','🏠','Tableau de bord','#f59e0b'],['classes','👥','Élèves et classes','#1685d4'],['desc','📋','Descriptifs','#d946a5'],['cc','📝','Contrôles continus','#f97316'],['ai','🧩','Activités intégrées','#16a34a'],['livret','📚','Livrets de compétences','#8b5cf6'],['search','🔎','Recherche élève','#eab308'],['stats','📊','Statistiques','#06b6d4'],['releve','📑','Relevé général','#0891b2'],['tarl','🎯','TaRL','#6366f1'],['settings','⚙','Paramètres','#db2777']];
@@ -48,8 +48,8 @@ function configureSemester(){let plan=semesterPlan(),d=dialog('<h2>Rattachement 
 const oldReleve=releve;releve=function(){if(!cls())return noClass();let rs=roster(),rows=rs.map(s=>({s,...semesterScores(s.id)})),completed=rows.map(x=>finalScore(x.cc,x.ai)).filter(x=>x!=null);return filters()+`<div class="warn">Moyenne semestrielle provisoire : ${S.settings.weight}% CC + ${100-S.settings.weight}% AI. Trois contrôles /20 et quatre activités /5 nécessaires. ${S.settings.semesterPlans?.[ctx.sem]?'Rattachement configuré.':'Rattachement non confirmé : la période sélectionnée est utilisée par défaut.'}</div><div class="toolbar"><button onclick="configureSemester()">Configurer les périodes du semestre</button><span>${Object.entries(semesterPlan()).map(([k,p])=>k+' : P'+p).join(' · ')}</span></div><div class="grid">${statCard('Effectif',rs.length)}${statCard('Résultats complets',completed.length)}${statCard('Moyenne',completed.length?fmt(completed.reduce((a,b)=>a+b,0)/completed.length):'—')}</div><div class="toolbar"><button onclick="importWorkbook('RELEVE')">Importer modèle Excel</button><button onclick="exportTemplate('RELEVE')">Exporter modèle rempli</button><button class="secondary" onclick="window.print()">PDF / Imprimer</button></div>${table(['Code Massar','Élève','CC1 /20','CC2 /20','CC3 /20','Moy. CC','LF','CO','PO','PD','AI /20','Moyenne /20'],rows.map(x=>[esc(x.s.code),esc(x.s.name),...x.cs.map(fmt),fmt(x.cc),...x.as.map(fmt),fmt(x.ai),fmt(finalScore(x.cc,x.ai))]))}`};
 const baseExportValues=exportValues;exportValues=function(t,s){if(t==='RELEVE'){let x=semesterScores(s.id);return {CC1:x.cs[0],CC2:x.cs[1],CC3:x.cs[2],CC:x.cc,LF:x.as[0],CO:x.as[1],PO:x.as[2],PD:x.as[3],AI:x.ai,MOYENNE:finalScore(x.cc,x.ai)}}if(t==='LIVRET'){let v=baseExportValues(t,s);return Object.fromEntries(Object.entries(v).map(([k,x])=>[k,x==='N/A'?null:x]))}return baseExportValues(t,s)};
 // Official Massar NotesCC layout (Arabic headers, metadata above the roster).
-function massarRoster(rows){let h=rows.get(16)||{},sub=rows.get(17)||{},meta=rows.get(9)||{},semester=rows.get(11)||{};if(!String(h.C||'').includes('التلميذ')||!String(h.D||'').includes('التلميذ')||!String(sub.G||'').includes('النقطة'))return null;let name=String(meta.I||'').trim(),level=String(name).match(/^[123]/)?.[0];if(!level)return null;let students=[];for(let [i,r] of rows){if(i<18)continue;let code=String(r.C??'').trim().toUpperCase(),student=String(r.D??'').trim();if(!/^[A-Z][0-9]{6,12}$/.test(code)||!student)continue;students.push({row:i,code,name:student,number:r.B,totals:{CC1:num(r.G),CC2:num(r.I),CC3:num(r.K),AI:num(r.M)}})}return{className:name,level:level+'AC',sem:/deuxi|second|الثاني/i.test(String(semester.D||''))?2:1,year:String(rows.get(13)?.D||'').replace('/','-'),academy:String(rows.get(7)?.D||''),province:String(rows.get(7)?.I||'').replace(/^Province:\s*/i,''),school:String(rows.get(7)?.O||''),teacher:String(meta.O||'').trim(),subject:String(semester.O||''),students}}
-const genericImport=importWorkbook;importWorkbook=async function(t){if(t!=='classes')return genericImport(t);let f=await pick('.xlsx,.csv');if(!f)return;try{if(f.name.toLowerCase().endsWith('.xlsx')){let bytes=new Uint8Array(await f.arrayBuffer()),book=await openBook(bytes),sheet=book.sheets.find(s=>norm(s.name)==='NOTESCC');if(sheet){let a=massarRoster(readSheet(book,sheet.path).rows);if(a&&a.students.length){let d=dialog(`<h2>Fichier officiel Massar reconnu</h2><div class="grid">${statCard('Classe',a.className)}${statCard('Niveau',a.level)}${statCard('Élèves détectés',a.students.length)}</div><p>Semestre ${a.sem} · ${esc(a.year)} · ${esc(a.school)}</p><p>Les codes Massar et noms seront importés sans doublons. Les notes CC et AI déjà présentes seront conservées, sans inventer les scores par compétence.</p><button id="importMassar">Importer ${a.students.length} élèves</button>`);d.querySelector('#importMassar').onclick=()=>{let c=S.classes.find(x=>x.name===a.className&&x.level===a.level);if(!c){c={id:uid(),name:a.className,level:a.level,students:[]};S.classes.push(c)}ctx.classId=c.id;ctx.sem=a.sem;let added=0,refs={};S.massarTotals??={};let totals=S.massarTotals[c.id+'|'+a.sem]??={};for(let x of a.students){let s=c.students.find(y=>y.code===x.code);if(!s){let match=c.students.filter(y=>y.provisional&&(String(y.internal)===String(x.number)||cleanName(y.name)===cleanName(x.name)));if(match.length===1){s=match[0];rekeyProvisional(s,x.code)}}if(!s){s={id:uid(),code:x.code,name:x.name};c.students.push(s);added++}s.internal=String(x.number??'');refs[x.code]=x.row;let dest=totals[s.id]??={};for(let [k,v] of Object.entries(x.totals))if(v!==null&&v>=0&&v<=20&&dest[k]==null)dest[k]=v}S.templates[c.id+'|MASSAR|'+a.sem]={name:f.name,bytes:b64(bytes),sheet:sheet.path,refs};for(let k of ['academy','province','school','year','teacher','subject'])if(!S.settings[k]&&a[k])S.settings[k]=a[k];save();d.close();render();note(`${a.students.length} élèves reconnus, ${added} nouveaux. Aucun doublon ajouté.`)};return}}}let originalPick=pick;pick=async()=>f;try{await genericImport(t)}finally{pick=originalPick}}catch(e){note('Import impossible : '+e.message)}};
+function massarRoster(rows){let h=rows.get(16)||{},sub=rows.get(17)||{},meta=rows.get(9)||{},semester=rows.get(11)||{};if(!isMassarRosterHeader(h.C,h.D))return null;let noteColumns;try{noteColumns=massarTargetColumns(rows)}catch{return null}let name=String(meta.I||'').trim(),level=String(name).match(/^[123]/)?.[0];if(!level)return null;let students=[];for(let [i,r] of rows){if(i<18)continue;let code=String(r.C??'').trim().toUpperCase(),student=String(r.D??'').trim();if(!/^[A-Z][0-9]{6,12}$/.test(code)||!student)continue;students.push({row:i,code,name:student,number:r.B,totals:Object.fromEntries(['CC1','CC2','CC3','AI'].map((key,index)=>[key,num(r[noteColumns[index]])]))})}return{className:name,level:level+'AC',sem:/deuxi|second|الثاني/i.test(String(semester.D||''))?2:1,year:String(rows.get(13)?.D||'').replace('/','-'),academy:String(rows.get(7)?.D||''),province:String(rows.get(7)?.I||'').replace(/^Province:\s*/i,''),school:String(rows.get(7)?.O||''),teacher:String(meta.O||'').trim(),subject:String(semester.O||''),students}}
+const genericImport=importWorkbook;importWorkbook=async function(t){if(t!=='classes')return genericImport(t);let f=await pick('.xlsx,.csv');if(!f)return;try{if(f.name.toLowerCase().endsWith('.xlsx')){let bytes=new Uint8Array(await f.arrayBuffer()),book=await openBook(bytes),sheet=book.sheets.find(s=>norm(s.name)==='NOTESCC');if(sheet){let a=massarRoster(readSheet(book,sheet.path).rows);if(a&&a.students.length){let d=dialog(`<h2>Fichier officiel Massar reconnu</h2><div class="grid">${statCard('Classe',a.className)}${statCard('Niveau',a.level)}${statCard('Élèves détectés',a.students.length)}</div><p>Semestre ${a.sem} · ${esc(a.year)} · ${esc(a.school)}</p><p>Les codes Massar et noms seront importés sans doublons. Les notes CC et AI déjà présentes seront conservées, sans inventer les scores par compétence.</p><button id="importMassar">Importer ${a.students.length} élèves</button>`);d.querySelector('#importMassar').onclick=()=>{let c=S.classes.find(x=>x.name===a.className&&x.level===a.level);if(!c){c={id:uid(),name:a.className,level:a.level,students:[]};S.classes.push(c)}ctx.classId=c.id;ctx.sem=a.sem;let added=0,refs={};S.massarTotals??={};let totals=S.massarTotals[c.id+'|'+a.sem]??={};for(let x of a.students){let s=c.students.find(y=>y.code===x.code);if(!s){let match=c.students.filter(y=>y.provisional&&(String(y.internal)===String(x.number)||cleanName(y.name)===cleanName(x.name)));if(match.length===1){s=match[0];rekeyProvisional(s,x.code)}}if(!s){s={id:uid(),code:x.code,name:x.name};c.students.push(s);added++}s.internal=String(x.number??'');if(x.name){if(isLatinStudentName(x.name))s.latinName=x.name;s.name=x.name}refs[x.code]=x.row;let dest=totals[s.id]??={};for(let [k,v] of Object.entries(x.totals))if(v!==null&&v>=0&&v<=20&&dest[k]==null)dest[k]=v}S.templates[c.id+'|MASSAR|'+a.sem]={name:f.name,bytes:b64(bytes),sheet:sheet.path,refs};for(let k of ['academy','province','school','year','teacher','subject'])if(!S.settings[k]&&a[k])S.settings[k]=a[k];save();d.close();render();note(`${a.students.length} élèves reconnus, ${added} nouveaux. Aucun doublon ajouté.`)};return}}}let originalPick=pick;pick=async()=>f;try{await genericImport(t)}finally{pick=originalPick}}catch(e){note('Import impossible : '+e.message)}};
 const calculatedSemester=semesterScores;semesterScores=function(id){let x=calculatedSemester(id),official=S.massarTotals?.[cls()?.id+'|'+ctx.sem]?.[id]||{};x.cs=x.cs.map((v,i)=>v??official['CC'+(i+1)]??null);x.cc=x.cs.every(v=>v!==null)?rnd(x.cs.reduce((a,b)=>a+b,0)/3):null;x.ai=x.ai??official.AI??null;return x};
 async function exportMassar(){let m=S.templates[cls()?.id+'|MASSAR|'+ctx.sem];if(!m)return note('Importez le classeur officiel Massar de ce semestre.');try{let book=await openBook(un64(m.bytes)),{doc}=readSheet(book,m.sheet),count=0;for(let s of roster()){let row=m.refs[s.code];if(!row)continue;let x=semesterScores(s.id);for(let [col,v] of [['G',x.cs[0]],['I',x.cs[1]],['K',x.cs[2]],['M',x.ai]])if(v!==null&&patchCell(doc,row,col,v))count++}book.files.set(m.sheet,te.encode(new XMLSerializer().serializeToString(doc)));let blob=zip(book.files);download(m.name.replace(/\.xlsx$/i,'')+'_rempli.xlsx',blob,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');note(count+' notes reportées dans le modèle original. Les colonnes absence restent intactes.')}catch(e){note(e.message)}}
 const baseReleveOfficial=releve;releve=function(){let html=baseReleveOfficial();return cls()?`<div class="toolbar"><button onclick="exportMassar()">📤 Exporter fichier officiel Massar NotesCC</button><span class="muted">${esc(S.templates[cls().id+'|MASSAR|'+ctx.sem]?.name||'Importez le modèle officiel depuis Élèves et classes')}</span></div>`+html:html};
@@ -61,10 +61,10 @@ function restoreClass(id){let a=S.archivedClasses||[],c=a.find(x=>x.id===id);if(
 const classesV2=classes;classes=function(){return classesV2()+`<div class="card"><h2>Gestion des classes</h2>${table(['Classe','Niveau','Effectif','Actions'],S.classes.map(c=>[esc(c.name),c.level,c.students.length,`<button class="secondary" onclick="renameClass('${c.id}')">Modifier</button> <button style="background:#dc2626" onclick="archiveClass('${c.id}')">Supprimer</button>`]))}${(S.archivedClasses||[]).length?'<h3 style="margin-top:16px">Classes archivées</h3>'+table(['Classe','Action'],S.archivedClasses.map(c=>[esc(c.name),`<button onclick="restoreClass('${c.id}')">Restaurer</button>`])):''}</div>`};
 function renameClass(id){let c=S.classes.find(x=>x.id===id);if(!c)return;let d=dialog(`<h2>Modifier la classe</h2><form class="formgrid"><label>Nom<input required name="name" value="${esc(c.name)}"></label><label>Niveau<select name="level">${opt(levels,c.level)}</select></label><button>Enregistrer</button></form>`);d.querySelector('form').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),name=String(f.get('name')).trim(),level=f.get('level');if(!name||S.classes.some(x=>x.id!==id&&x.name===name&&x.level===level))return note('Cette classe existe déjà.');if(level!==c.level&&c.students.length&&!confirm('Changer le niveau modifie les barèmes associés. Continuer ?'))return;c.name=name;c.level=level;save();d.close();render()}}
 const baseNewClass=newClass;newClass=function(){let d=dialog(`<h2>Ajouter une classe</h2><form class="formgrid"><label>Nom de la classe<input required name="name" placeholder="3APIC-2"></label><label>Niveau<select name="level">${opt(levels,'3AC')}</select></label><button>Ajouter</button></form>`);d.querySelector('form').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),name=String(f.get('name')).trim(),level=f.get('level');if(!name)return;if(S.classes.some(x=>x.name===name&&x.level===level))return note('Cette classe existe déjà.');ctx.classId=getOrCreateClass(name,level).id;save();d.close();render()}};
-function officialTarl(rows){let h=rows.get(22)||{},meta=rows.get(16)||{};if(!/LPS/i.test(String(h.F))||!/CPS/i.test(String(h.H))||!/LP\)/i.test(String(h.K)))return null;let name=String(meta.D||'').trim(),level=name.match(/^[123]/)?.[0];if(!level)return null;let label=String(meta.H||'').trim(),session=/بعدي|بعدية|post/i.test(label)?'Final':/قبلي|موضعة|positionnement|initial/i.test(label)?'Initial':null;let records=[];for(let [i,r] of rows){if(i<23)continue;let code=String(r.C??'').trim().toUpperCase(),name=String(r.D??'').trim();if(!/^[A-Z][0-9]{6,12}$/.test(code)||!name)continue;let raw={};tkeys.forEach((k,j)=>{let v=num(r[colName(j+6)]);if(v===0||v===1)raw[k]=v});let result=baseTarlLogic(raw);records.push({row:i,code,name,raw:Object.fromEntries(tkeys.filter(k=>result.data[k]===0||result.data[k]===1).map(k=>[k,raw[k]])),palier:result.palier})}return {name,level:level+'AC',session,label,records,year:String(rows.get(14)?.D||'').replace('/','-'),school:String(rows.get(8)?.J||''),academy:String(rows.get(12)?.D||''),province:String(rows.get(12)?.H||''),subject:String(rows.get(14)?.H||'')}}
-function officialLivret(rows){let h=rows.get(11)||{},m=rows.get(4)||{},p=rows.get(5)||{};if(!String(h.C||'').includes('الرمز')||!String(h.D||'').includes('الكفايات'))return null;let name=String(m.H||'').trim(),n=name.match(/^[123]/)?.[0],period=Number(String(p.C||'').match(/[1-5]/)?.[0]);if(!n||!period)return null;let students=Object.keys(h).filter(c=>colNum(c)>=5&&String(h[c]||'').trim()&&rows.get(10)?.[c]!=null).map(c=>({col:c,name:String(h[c]).trim(),internal:String(rows.get(10)[c])})),competences=[];for(let [i,r] of rows)if(i>=12&&r.C&&r.D)competences.push({row:i,code:String(r.C).trim(),label:String(r.D).trim()});return {name,level:n+'AC',period,students,competences}}
+function officialTarl(rows){let h=rows.get(22)||{},meta=rows.get(16)||{};if(!/LPS/i.test(String(h.F))||!/CP[SR]|compréhension.*phrases simples/i.test(String(h.H))||!/LP\)/i.test(String(h.K)))return null;let name=String(meta.D||'').trim(),level=name.match(/^[123]/)?.[0];if(!level)return null;let label=String(meta.H||'').trim(),session=/بعدي|بعدية|post/i.test(label)?'Final':/قبلي|موضعة|positionnement|initial/i.test(label)?'Initial':null;let records=[];for(let [i,r] of rows){if(i<23)continue;let code=String(r.C??'').trim().toUpperCase(),name=String(r.D??'').trim();if(!/^[A-Z][0-9]{6,12}$/.test(code)||!name)continue;let raw={};tkeys.forEach((k,j)=>{let v=num(r[colName(j+6)]);if(v===0||v===1)raw[k]=v});let result=baseTarlLogic(raw);records.push({row:i,code,name,raw:Object.fromEntries(tkeys.filter(k=>result.data[k]===0||result.data[k]===1).map(k=>[k,raw[k]])),palier:result.palier})}return {name,level:level+'AC',session,label,records,year:String(rows.get(14)?.D||'').replace('/','-'),school:String(rows.get(12)?.L||rows.get(8)?.J||''),academy:String(rows.get(12)?.D||''),province:String(rows.get(12)?.H||''),subject:String(rows.get(14)?.H||'')}}
+function officialLivret(rows){let h=rows.get(11)||{},m=rows.get(4)||{},p=rows.get(5)||{};if(!isOfficialLivretHeader(h.C,h.D))return null;let name=String(m.H||'').trim(),n=name.match(/^[123]/)?.[0],period=Number(String(p.C||'').match(/[1-5]/)?.[0]);if(!n||!period)return null;let students=Object.keys(h).filter(c=>colNum(c)>=5&&String(h[c]||'').trim()&&rows.get(10)?.[c]!=null).map(c=>({col:c,name:String(h[c]).trim(),internal:String(rows.get(10)[c])})),competences=[];for(let [i,r] of rows)if(i>=12&&r.C&&r.D)competences.push({row:i,code:String(r.C).trim(),label:String(r.D).trim()});return {name,level:n+'AC',period,students,competences}}
 const cleanName=x=>String(x??'').normalize('NFKC').replace(/[\u064b-\u065f\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ').trim().toLowerCase();
-const previousImport=importWorkbook;importWorkbook=async function(t){if(!['TARL','LIVRET'].includes(t))return previousImport(t);let f=await pick('.xlsx');if(!f)return;try{let bytes=new Uint8Array(await f.arrayBuffer()),book=await openBook(bytes),sheet=book.sheets.find(s=>norm(s.name)===(t==='TARL'?'LISTRESULTSOUTIEN':'LIVRETSDECOMPETENCES'));if(sheet){let rows=readSheet(book,sheet.path).rows;if(t==='TARL'){let a=officialTarl(rows);if(a&&a.records.length){let session=a.session;if(!session){session=confirm('Type de test non reconnu. OK = Post-test ; Annuler = Test de positionnement')?'Final':'Initial'}let c=getOrCreateClass(a.name,a.level);ctx.classId=c.id;ctx.session=session;let set=tset(),refs={},conflicts=0;for(let r of a.records){let s=c.students.find(x=>x.code===r.code);if(!s){let matches=c.students.filter(x=>x.provisional&&cleanName(x.name)===cleanName(r.name));if(matches.length===1){s=matches[0];rekeyProvisional(s,r.code)}}if(!s){s={id:uid(),code:r.code,name:r.name};c.students.push(s)}refs[r.code]=r.row;let dest=set[s.id]??={};for(let [k,v] of Object.entries(r.raw)){if(dest[k]!=null&&dest[k]!==v)conflicts++;else dest[k]=v}}S.templates[templateKey('TARL')]={name:f.name,bytes:b64(bytes),sheet:sheet.path,refs,mapping:Object.fromEntries(tkeys.map((k,i)=>[k,colName(i+6)])),officialTarl:true};for(let k of ['year','school','academy','province'])if(!S.settings[k]&&a[k])S.settings[k]=a[k];ctx.mode='saisie';save();switchTo('tarl');note(`${a.records.length} élèves importés · ${session==='Final'?'Post-test':'Test de positionnement'} · ${conflicts} conflits conservés sans écrasement.`);return}}else{let a=officialLivret(rows);if(a&&a.students.length){let c=getOrCreateClass(a.name,a.level);if(!c.students.length){for(const st of a.students)c.students.push({id:uid(),code:'ID-'+st.internal,internal:st.internal,name:st.name,provisional:true})}ctx.classId=c.id;ctx.sem=a.period<=2?1:2;ctx.period=a.period;let map={},missing=[];for(let st of a.students){let exact=c.students.filter(s=>String(s.internal??'')===st.internal),matches=exact.length?exact:c.students.filter(s=>cleanName(s.name)===cleanName(st.name));if(matches.length===1)map[matches[0].code]=st.col;else missing.push(st.name)}let existing={};for(let [code,col] of Object.entries(map)){existing[code]={};for(let comp of a.competences){let value=String(rows.get(comp.row)?.[col]??'').trim();if(value)existing[code][comp.code]=value}}S.templates[templateKey('LIVRET')]={name:f.name,bytes:b64(bytes),sheet:sheet.path,officialLivret:true,columns:map,competences:a.competences,existing};save();switchTo('livret');note(`${Object.keys(map).length}/${a.students.length} élèves associés par nom unique. ${missing.length} non associés : leurs cellules resteront intactes.`);return}}}let old=pick;pick=async()=>f;try{await previousImport(t)}finally{pick=old}}catch(e){note('Import impossible : '+e.message)}};
+const previousImport=importWorkbook;importWorkbook=async function(t){if(!['TARL','LIVRET'].includes(t))return previousImport(t);let f=await pick('.xlsx');if(!f)return;try{let bytes=new Uint8Array(await f.arrayBuffer()),book=await openBook(bytes),sheet=book.sheets.find(s=>norm(s.name)===(t==='TARL'?'LISTRESULTSOUTIEN':'LIVRETSDECOMPETENCES'));if(sheet){let rows=readSheet(book,sheet.path).rows;if(t==='TARL'){let a=officialTarl(rows);if(a&&a.records.length){let session=a.session;if(!session){session=confirm('Type de test non reconnu. OK = Post-test ; Annuler = Test de positionnement')?'Final':'Initial'}let c=getOrCreateClass(a.name,a.level);ctx.classId=c.id;ctx.session=session;let set=tset(),refs={},conflicts=0;for(let r of a.records){let s=c.students.find(x=>x.code===r.code);if(!s){let matches=c.students.filter(x=>x.provisional&&cleanName(x.name)===cleanName(r.name));if(matches.length===1){s=matches[0];rekeyProvisional(s,r.code)}}if(!s){s={id:uid(),code:r.code,name:r.name};c.students.push(s)}refs[r.code]=r.row;let dest=set[s.id]??={};for(let [k,v] of Object.entries(r.raw)){if(dest[k]!=null&&dest[k]!==v)conflicts++;else dest[k]=v}}S.templates[templateKey('TARL')]={name:f.name,bytes:b64(bytes),sheet:sheet.path,refs,mapping:Object.fromEntries(tkeys.map((k,i)=>[k,colName(i+6)])),officialTarl:true};for(let k of ['year','school','academy','province'])if(!S.settings[k]&&a[k])S.settings[k]=a[k];ctx.mode='saisie';save();switchTo('tarl');note(`${a.records.length} élèves importés · ${session==='Final'?'Post-test':'Test de positionnement'} · ${conflicts} conflits conservés sans écrasement.`);return}}else{let a=officialLivret(rows);if(a&&a.students.length){let c=getOrCreateClass(a.name,a.level);if(!c.students.length){for(const st of a.students)c.students.push({id:uid(),code:'ID-'+st.internal,internal:st.internal,name:st.name,provisional:true})}ctx.classId=c.id;ctx.sem=a.period<=2?1:2;ctx.period=a.period;let map={},missing=[];for(let st of a.students){let exact=c.students.filter(s=>st.internal&&String(s.internal??'').trim()===String(st.internal).trim()),matches=exact.length?exact:c.students.filter(s=>cleanName(s.name)===cleanName(st.name));if(matches.length===1)map[matches[0].code]=st.col;else missing.push(st.name)}let existing={};for(let [code,col] of Object.entries(map)){existing[code]={};for(let comp of a.competences){let value=String(rows.get(comp.row)?.[col]??'').trim();if(value)existing[code][comp.code]=value}}S.templates[templateKey('LIVRET')]={name:f.name,bytes:b64(bytes),sheet:sheet.path,officialLivret:true,columns:map,competences:a.competences,existing};save();switchTo('livret');note(`${Object.keys(map).length}/${a.students.length} élèves associés par nom unique. ${missing.length} non associés : leurs cellules resteront intactes.`);return}}}let old=pick;pick=async()=>f;try{await previousImport(t)}finally{pick=old}}catch(e){note('Import impossible : '+e.message)}};
 function livretValue(s,code){let v=baseExportValues('LIVRET',s)[code];return ['A','B','C','D'].includes(v)?v:null}
 const previousExport=exportTemplate;exportTemplate=async function(t){let m=templateFor(t);if(!m?.officialLivret&&!m?.officialTarl)return previousExport(t);try{let book=await openBook(un64(m.bytes)),{doc}=readSheet(book,m.sheet),count=0;if(m.officialLivret){for(let s of roster()){let col=m.columns[s.code];if(!col)continue;for(let comp of m.competences){let v=livretValue(s,comp.code);if(v&&patchCell(doc,comp.row,col,v))count++}}}else{for(let s of roster()){let row=m.refs[s.code];if(!row)continue;let v=tarlLogic(tset()[s.id]||{});for(let k of tkeys)if((v.data[k]===0||v.data[k]===1)&&patchCell(doc,row,m.mapping[k],v.data[k]))count++}}book.files.set(m.sheet,te.encode(new XMLSerializer().serializeToString(doc)));download(m.name.replace(/\.xlsx$/i,'')+'_rempli.xlsx',zip(book.files),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');note(count+' cellules complétées. Les autres cellules et feuilles ont été conservées.')}catch(e){note(e.message)}};
 function generatedWorkbook(rows,name){let x=s=>esc(s).replace(/&#39;/g,'&apos;'),sheet=`<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="${XNS}"><sheetData>${rows.map((r,i)=>`<row r="${i+1}">${r.map((v,j)=>v==null?'':typeof v==='number'?`<c r="${colName(j+1)}${i+1}"><v>${v}</v></c>`:`<c r="${colName(j+1)}${i+1}" t="inlineStr"><is><t>${x(v)}</t></is></c>`).join('')}</row>`).join('')}</sheetData></worksheet>`,parts={'[Content_Types].xml':'<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>','_rels/.rels':'<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>','xl/workbook.xml':`<?xml version="1.0"?><workbook xmlns="${XNS}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Résultats" sheetId="1" r:id="rId1"/></sheets></workbook>`,'xl/_rels/workbook.xml.rels':'<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>','xl/worksheets/sheet1.xml':sheet};download(name,zip(new Map(Object.entries(parts).map(([k,v])=>[k,te.encode(v)]))),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')}
@@ -107,7 +107,7 @@ function linkDescriptorDoc(id){let d=S.descriptorDocs?.[id];if(!d)return;let a=d
 function removeDescriptorDocument(id){if(!S.descriptorDocs?.[id]||!confirm('Retirer ce document de la bibliothèque ? Les barèmes et notes restent conservés.'))return;S.archivedDescriptorDocs??={};S.archivedDescriptorDocs[id]=S.descriptorDocs[id];delete S.descriptorDocs[id];save();render()}
 function restoreDescriptorDocument(id){if(!S.archivedDescriptorDocs?.[id])return;S.descriptorDocs??={};S.descriptorDocs[id]=S.archivedDescriptorDocs[id];delete S.archivedDescriptorDocs[id];save();render()}
 const descV4=desc;desc=function(){return `<div class="card"><h2>Bibliothèque des descriptifs DP</h2><p>Importez plusieurs PDF ou Word. Le niveau et la période sont proposés d'après le nom du fichier ou le texte Word. Validez ensuite le tableau des compétences.</p><button onclick="importDescriptorDocs()">📥 Importer des descriptifs PDF / Word</button>${table(['Document','Niveau','Période','État','Action'],Object.entries(S.descriptorDocs||{}).map(([id,d])=>[esc(d.name),esc(d.meta.level||'À vérifier'),d.meta.period||'À vérifier',d.linked&&S.descs[d.linked]?'Grille associée':'À vérifier',`<button class="secondary" onclick="viewDescriptorDoc('${id}')">Ouvrir</button> <button onclick="linkDescriptorDoc('${id}')">Associer</button> <button style="background:#dc2626" onclick="removeDescriptorDocument('${id}')">Supprimer</button>`]))}${Object.keys(S.archivedDescriptorDocs||{}).length?'<h3>Documents archivés</h3>'+table(['Document','Action'],Object.entries(S.archivedDescriptorDocs).map(([id,d])=>[esc(d.name),`<button onclick="restoreDescriptorDocument('${id}')">Restaurer</button> <button style="background:#c64e60" onclick="deleteArchivedDocument('${id}')">Supprimer définitivement</button>`])):''}</div>`+descV4()};
-let aiView='menu';const aiTypes=['PD','CO','LF','PO'];function aiPeriodRow(id){let a=aiTypes.map(t=>total(marks(t)[id],rubric(t)));return {a,total:a.every(x=>x!==null)?rnd(a.reduce((s,v)=>s+v,0)):null}}function aiStatus(a){return a.every(x=>x===null)?'N/A':a.some(x=>x===null)?'INC':'Complet'}
+let aiView='menu';const aiTypes=['PD','CO','LF','PO'];function aiPeriodRow(id){let a=aiTypes.map(t=>total(marks(t)[id],rubric(t)));return {a,total:a.every(x=>x!==null)?rnd(a.reduce((s,v)=>s+v,0)):ctx.period===2&&ctx.sem===1&&!aiTypes.some(t=>Object.keys(marks(t)[id]||{}).length)?storedMassarScore(cls()?.id,id,'AI'):null}}function aiStatus(a){return a.every(x=>x===null)?'N/A':a.some(x=>x===null)?'INC':'Complet'}
 function setAIView(v){aiView=v;if(aiTypes.includes(v))ctx.activity=v;render()}
 function aiOverview(){if(!cls())return noClass();let rows=roster().map(s=>({s,...aiPeriodRow(s.id)})),complete=rows.filter(r=>r.total!==null).length;return filters()+`<div class="card"><div class="row"><h2>Bilan des activités intégrées</h2><span class="spacer"></span><button onclick="setAIView('bilan')">Voir le bilan →</button></div><p>Quatre activités sur 5 · total sur 20.</p></div><div class="grid">${[['CO','👂','#0891b2'],['LF','📖','#8b5cf6'],['PO','🎙️','#f97316'],['PD','✋','#16a34a']].map(([t,i,c])=>`<button class="tile" style="--accent:${c}" onclick="setAIView('${t}')"><span>${i}</span>${typeNames[t]}<small>${rubric(t)?'Ouvrir la grille':'Descriptif à configurer'}</small></button>`).join('')}</div><div class="grid">${statCard('Effectif',rows.length)}${statCard('Bilans complets',complete)}${statCard('Progression',rows.length?Math.round(100*complete/rows.length)+' %':'0 %')}</div>`}
 function aiBilan(){let rows=roster().map(s=>({s,...aiPeriodRow(s.id)})),complete=rows.filter(r=>r.total!==null).length;return filters()+`<div class="toolbar"><button class="secondary" onclick="setAIView('menu')">← Activités intégrées</button><button onclick="exportAIBilan()">Excel</button><button onclick="window.print()">PDF / Imprimer</button></div><div class="grid">${statCard('Élèves',rows.length)}${statCard('Bilans complets',complete)}${statCard('Progression',rows.length?Math.round(100*complete/rows.length)+' %':'0 %')}</div><div class="card"><h2>Bilan des activités intégrées · /20</h2>${table(['Code Massar','Élève','PD /5','CO /5','LF /5','PO /5','Total /20','État'],rows.map(r=>[esc(r.s.code),esc(r.s.name),...r.a.map(fmt),fmt(r.total),badge(aiStatus(r.a))]))}<p>Un total est calculé uniquement après saisie des quatre activités.</p></div>`}
@@ -328,7 +328,7 @@ const oldLivretPresentation=livret;livret=function(){let h=oldLivretPresentation
 function tintLivretCell(e){const selected=e.options[e.selectedIndex];const v=cleanMastery(e.value||selected?.textContent);e.classList.remove('livret-edit-A','livret-edit-B','livret-edit-C','livret-edit-D');if(v)e.classList.add('livret-edit-'+v)}
 const renderBeforeLivretPrint=render;render=function(){renderBeforeLivretPrint();document.body.classList.toggle('livret-screen',current==='livret');if(current==='livret'){for(const e of document.querySelectorAll('select[onchange^="editLivretCell"]')){tintLivretCell(e);e.addEventListener('change',()=>{tintLivretCell(e);const m=livretDisplayModel(),summary=document.querySelector('.livret-summary .tablewrap'),inline=document.querySelector('.livret-inline-print');if(m&&summary)summary.outerHTML=livretResultTable(m,m.sourceStudents);if(m&&inline)inline.innerHTML=livretPrintPages(m)})}}};
 // Les classeurs officiels gardent leurs colonnes et styles ; les NA automatiques ne sont plus écrits.
-const exportBeforeBlankLivret=exportTemplate;exportTemplate=async function(t){const m=templateFor(t);if(t!=='LIVRET'||!m?.officialLivret)return exportBeforeBlankLivret(t);try{const book=await openBook(un64(m.bytes)),{doc,rows}=readSheet(book,m.sheet),source=officialLivret(rows);if(!source)throw Error('Structure du livret officiel non reconnue.');let n=0;for(const comp of source.competences)for(const st of source.students){const val=cleanMastery(sourceLivretCell(m,comp,st));if(val){if(patchCell(doc,comp.row,st.col,val))n++;}else if(/^(NA|N\/A)$/i.test(String(rows.get(comp.row)?.[st.col]??'').trim())||m.manualValues?.[comp.code]?.[st.col]==='NA'){const cell=els(doc,'c').find(c=>c.getAttribute('r')===st.col+comp.row);if(cell&&!direct(cell,'f')){for(const ch of [...cell.children])if(['v','is'].includes(ch.localName))cell.removeChild(ch);cell.removeAttribute('t')}}}book.files.set(m.sheet,te.encode(new XMLSerializer().serializeToString(doc)));download(m.name,zip(book.files),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');note(`${n} niveaux A–D renseignés. Les cases non évaluées sont laissées vides ; la structure originale est conservée.`)}catch(e){note('Export impossible : '+e.message)}};
+const exportBeforeBlankLivret=exportTemplate;exportTemplate=async function(t){const m=templateFor(t);if(t!=='LIVRET'||!m?.officialLivret)return exportBeforeBlankLivret(t);try{const book=await openBook(un64(m.bytes)),{doc,rows}=readSheet(book,m.sheet),source=officialLivret(rows);if(!source)throw Error('Structure du livret officiel non reconnue.');writeLivretRosterChanges(doc,m,source.competences);let n=0;for(const comp of source.competences)for(const st of m.sourceStudents||source.students){const val=cleanMastery(sourceLivretCell(m,comp,st));if(val){if(patchCell(doc,comp.row,st.col,val))n++;}else if(/^(NA|N\/A)$/i.test(String(rows.get(comp.row)?.[st.col]??'').trim())||m.manualValues?.[comp.code]?.[st.col]==='NA'){const cell=els(doc,'c').find(c=>c.getAttribute('r')===st.col+comp.row);if(cell&&!direct(cell,'f')){for(const ch of [...cell.children])if(['v','is'].includes(ch.localName))cell.removeChild(ch);cell.removeAttribute('t')}}}book.files.set(m.sheet,te.encode(new XMLSerializer().serializeToString(doc)));download(m.name,zip(book.files),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');note(`${n} niveaux A–D renseignés. Les cases non évaluées sont laissées vides ; la structure originale est conservée.`)}catch(e){note('Export impossible : '+e.message)}};
 if(typeof document!=='undefined'){let s=document.createElement('style');s.textContent=`.livret-inline-print{display:none}.livret-grade{display:inline-grid;place-items:center;min-width:22px;padding:3px 7px;border-radius:5px;font-weight:800;text-align:center}.livret-grade-A,.livret-edit-A{background:#d6efdc!important;color:#176230!important}.livret-grade-B,.livret-edit-B{background:#d9eaf9!important;color:#194c7d!important}.livret-grade-C,.livret-edit-C{background:#fff2cc!important;color:#805a0b!important}.livret-grade-D,.livret-edit-D{background:#f9dce0!important;color:#972e38!important}.livret-summary td:has(.livret-grade){text-align:center}.livret-summary td:nth-child(n+3){text-align:center}@media print{body.livret-screen:not(.print-livret) #view>*:not(.livret-inline-print){display:none!important}body.livret-screen:not(.print-livret) .livret-inline-print{display:block!important}.livret-print-page .structured-table td:has(.livret-grade){padding:0!important}.livret-print-page .structured-table td .livret-grade{display:block;width:100%;border-radius:0;padding:4px 0!important;font-size:9pt}.livret-print-page .structured-table td:has(.livret-grade-A){background:#d6efdc!important}.livret-print-page .structured-table td:has(.livret-grade-B){background:#d9eaf9!important}.livret-print-page .structured-table td:has(.livret-grade-C){background:#fff2cc!important}.livret-print-page .structured-table td:has(.livret-grade-D){background:#f9dce0!important}.livret-print-page .report-title h2{font-size:14pt!important}.livret-print-footer .livret-grade{padding:1px 4px!important;min-width:0}.livret-print-page .report-top{padding:5px 4px!important}}`;document.head.appendChild(s)}
 const livretBlankDisplay=livret;livret=function(){return livretBlankDisplay().replace(/<span class="pill NA">(?:N\/A|NA)<\/span>/g,'')};
 // Interface lisible dans l'esprit de Massar Note ; les éditions PDF restent inchangées.
@@ -403,9 +403,9 @@ function editLatinNames(){
 
 // Saisie directe indépendante des résultats par compétence ; priorité au total explicitement saisi.
 function directCC(id,p=ctx.period,sem=ctx.sem,ccn=ctx.cc){const v=num(S.ccDirect?.[key('CC',p,ccn,sem)]?.[id]);return v!==null&&v>=0&&v<=20?v:null}
-function effectiveCC(id,p=ctx.period,sem=ctx.sem,ccn=ctx.cc){return directCC(id,p,sem,ccn)??total(marks('CC',p,ccn,sem)[id],rubric('CC',p))}
+function effectiveCC(id,p=ctx.period,sem=ctx.sem,ccn=ctx.cc){const row=marks('CC',p,ccn,sem)[id],value=directCC(id,p,sem,ccn)??total(row,rubric('CC',p));return value??(p===2&&sem===1&&!Object.keys(row||{}).length?storedMassarScore(cls()?.id,id,'CC'+ccn):null)}
 function saveDirectCC(e){const v=num(e.value),id=e.dataset.ccDirect;if(e.value!==''&&(v===null||v<0||v>20||Math.abs(v*4-Math.round(v*4))>1e-8)){e.value=effectiveCC(id)??'';return note('Saisissez une note comprise entre 0 et 20, par pas de 0,25.')}const k=key('CC');S.ccDirect??={};S.ccDirect[k]??={};if(v===null)delete S.ccDirect[k][id];else S.ccDirect[k][id]=v;e.value=effectiveCC(id)??'';const out=e.parentElement.querySelector('.cc-print-value');if(out)out.textContent=fmt(effectiveCC(id));save()}
-const periodRecordBeforeDirect=periodRecord;periodRecord=function(s){const r=periodRecordBeforeDirect(s),v=directCC(s.id);if(v!==null){r.cc=v;r.ccStarted=true;r.bilan=finalScore(v,r.ai)}return r};
+const periodRecordBeforeDirect=periodRecord;periodRecord=function(s){const r=periodRecordBeforeDirect(s),v=effectiveCC(s.id);if(v!==null){r.cc=v;r.ccStarted=true;r.bilan=finalScore(v,r.ai)}return r};
 const exportValuesBeforeDirect=exportValues;exportValues=function(t,s){const v=exportValuesBeforeDirect(t,s);if(t==='CC'&&directCC(s.id)!==null)v.TOTAL=directCC(s.id);return v};
 const gradeBeforeDirect=gradePage;gradePage=function(t){if(current!=='cc')return gradeBeforeDirect(t);if(ccView==='menu')return gradeBeforeDirect(t).replace('</div>`','</div>`').replace(/(<div class="grid">)/,'$1<button class="tile" style="--accent:#f59e0b" onclick="setCCView(\'total\')"><span>💯</span>Note totale CC /20<small>Saisie directe</small></button>');if(ccView!=='total')return gradeBeforeDirect(t);if(!cls())return noClass();return filters()+`<div class="toolbar"><button class="secondary" onclick="setCCView('menu')">← Contrôles continus</button><button onclick="window.print()">Imprimer / PDF</button><button onclick="exportMassar()">Exporter Excel officiel</button></div><div class="card cc-direct-card"><h2>Contrôle continu — note totale /20</h2><p>Une note saisie ici prime sur le total calculé. Les compétences restent intactes. Effacer la note directe rétablit le calcul par compétence.</p>${table(['N°','Code Massar','Nom et prénom','Note totale /20'],roster().map((s,i)=>[i+1,esc(s.code),esc((s.latinName||s.name).toLocaleUpperCase('fr-FR')),`<input data-cc-direct="${esc(s.id)}" type="number" min="0" max="20" step="0.25" value="${esc(effectiveCC(s.id)??'')}" onchange="saveDirectCC(this)"><span class="cc-print-value">${esc(fmt(effectiveCC(s.id)))}</span>`]))}</div>`};
 // Tableau administratif uniforme sur toutes les impressions.
@@ -496,7 +496,8 @@ officialTarl=function(rows){
 const tarlImportBeforeValidation=importWorkbook;
 importWorkbook=async function(type){
   if(type!=='TARL')return tarlImportBeforeValidation(type);
-  const expected=ctx.session==='Final'?'Final':'Initial';
+  let expected=ctx.session==='Final'?'Final':'Initial';
+  const automatic=tarlWorkflowImport;
   const label=session=>session==='Final'?'post-test':'test de positionnement';
   const file=await pick('.xlsx');
   if(!file)return;
@@ -504,6 +505,8 @@ importWorkbook=async function(type){
     const bytes=new Uint8Array(await file.arrayBuffer()),book=await openBook(bytes);
     const sheet=book.sheets.find(s=>norm(s.name)==='LISTRESULTSOUTIEN');
     const model=sheet&&officialTarl(readSheet(book,sheet.path).rows);
+    if(model?.records.length&&!model.session)model.session=tarlFilenameSession(file.name);
+    if(automatic&&model?.session)expected=model.session;
     if(!model?.records.length||!model.session)throw Error('Type de test non reconnu. Importez le fichier officiel de '+label(expected)+' avec son en-tête.');
     if(model.session!==expected)throw Error('Ce fichier correspond au '+label(model.session)+'. Importez le fichier de '+label(expected)+'.');
     const lists=S.tarlClasses??={};
@@ -515,9 +518,10 @@ importWorkbook=async function(type){
     c.students=records.map(r=>({id:existing.get(r.code)||uid(),code:r.code,name:r.name}));
     ctx.classId=c.id;
     ctx.session=expected;
-    const results={},refs={};
+    const previous=S.tarl[c.id+'|'+expected]||{},results={...previous},refs={};
     for(const [i,record] of records.entries()){
-      results[c.students[i].id]=record.raw;
+      const id=c.students[i].id;
+      results[id]=ctx.mode==='saisie'&&previous[id]?{...record.raw,...previous[id],_sourceName:record.name}:record.raw;
       refs[record.code]=record.row;
     }
     const testKey=c.id+'|TARL|'+expected;
@@ -525,6 +529,8 @@ importWorkbook=async function(type){
     S.templates[testKey]={name:file.name,bytes:b64(bytes),sheet:sheet.path,refs,mapping:Object.fromEntries(tkeys.map((k,i)=>[k,colName(i+6)])),officialTarl:true};
     for(const k of ['year','school','academy','province'])if(!S.settings[k]&&model[k])S.settings[k]=model[k];
     tarlActive=null;
+    individualTarlId='';
+    tarlWorkflow=ctx.mode;
     save();
     switchTo('tarl');
   }catch(e){note('Import impossible. '+e.message)}
@@ -565,7 +571,7 @@ async function importFilledLivrets(multiple=false){
       const before=models.length;
       for(const sheet of book.sheets){
         const rows=readSheet(book,sheet.path).rows,h=rows.get(11)||{};
-        if(!/الرمز|code/i.test(String(h.C||''))||!(/الكفايات|الكفاية/.test(String(h.D||''))||['COMPETENCE','COMPETENCES'].includes(norm(h.D))))continue;
+        if(!isOfficialLivretHeader(h.C,h.D))continue;
         const sourceStudents=Object.keys(h).filter(c=>colNum(c)>=5&&String(h[c]??'').trim()).sort((a,b)=>colNum(a)-colNum(b)).map(col=>({col,name:String(h[col]).trim(),internal:String(rows.get(10)?.[col]??'').trim()}));
         const sourceCompetences=[...rows].filter(([i,r])=>i>=12&&r.C&&r.D).map(([row,r])=>({row,code:String(r.C).trim(),label:String(r.D).trim()}));
         if(!sourceStudents.length||!sourceCompetences.length)continue;
@@ -616,10 +622,19 @@ function removeStudentPrint(){
   document.getElementById('studentPrintOnly')?.remove();
   document.body.classList.remove('student-print');
 }
+function aiPrintSummaryTable(students,start=0){
+  const order=['LF','CO','PO','PD'];
+  return table(['N°','Nom et prénom',...order.map(type=>type+' /5'),'Total AI /20'],students.map((student,index)=>{
+    const report=aiPeriodRow(student.id);
+    const values=order.map(type=>report.a[aiTypes.indexOf(type)]);
+    return [start+index+1,esc(student.name),...values.map(value=>value==null?'':fmt(value)),report.total==null?'':fmt(report.total)];
+  }));
+}
 function prepareStudentPrint(){
+  if(current==='tarl'&&!tarlWorkflow)return;
   if(!['tarl','cc','ai','releve','classes'].includes(current)||!roster().length)return;
   const source=current==='classes'?$('#studentList table'):[...document.querySelectorAll('#view table.structured-table')].find(t=>t.tBodies[0]?.rows.length===roster().length&&[...t.tHead?.rows[0]?.cells||[]].some(c=>/Code Massar|Nom et prénom|Nom complet/i.test(c.textContent)));
-  if(!source&&current!=='tarl')return;
+  if(!source&&!['tarl','ai'].includes(current))return;
   removeStudentPrint();
   const root=document.createElement('div');
   root.id='studentPrintOnly';
@@ -629,9 +644,11 @@ function prepareStudentPrint(){
     const page=document.createElement('section');
     page.className='compact-student-page two-page-print';
     page.style.setProperty('--student-row-height',printStudentRowHeight(i,pages[i].length));
-    const title=current==='tarl'?(ctx.session==='Final'?'Post-test TaRL':'Test de positionnement TaRL'):pagesTitleForPrint();
+    const title=current==='tarl'?(ctx.session==='Final'?'Post-test TaRL':'Test de positionnement TaRL'):current==='ai'?'Activités intégrées — relevé récapitulatif':pagesTitleForPrint();
     page.innerHTML=i===0?adminPrintHeader(title,{},'1 / '+pages.length):continuationPrintHeader(title,i+1,pages.length);
-    if(current==='tarl'){
+    if(current==='ai'){
+      if(pages[i].length)page.insertAdjacentHTML('beforeend',aiPrintSummaryTable(pages[i],i*20));
+    }else if(current==='tarl'){
       if(pages[i].length)page.insertAdjacentHTML('beforeend',table(['N°','Code Massar','Nom et prénom','Présence',...tkeys,'Palier'],pages[i].map((s,j)=>{
         const raw=tset()[s.id]||{},r=tarlLogic(raw);
         return [i*20+j+1,esc(s.code),esc(raw._sourceName||s.name),tarlTint(r.absent?'Absent':'Présent',r.absent?'red':'green'),...tkeys.map(k=>tarlValueCell(r.data[k])),r.palier?tarlTint(r.palier,'p'+r.palier):'—'];
@@ -678,7 +695,7 @@ sel=function(label,key,choices){
 let classIdBeforeTarl='';
 const switchBeforeTarlIsolation=switchTo;
 switchTo=function(page){
-  if(current!=='tarl'&&page==='tarl')classIdBeforeTarl=ctx.classId;
+  if(current!=='tarl'&&page==='tarl'){classIdBeforeTarl=ctx.classId;if(!tarlWorkflowImport)tarlWorkflow=null}
   if(current==='tarl'&&page!=='tarl')ctx.classId=classIdBeforeTarl;
   return switchBeforeTarlIsolation(page);
 };
@@ -820,15 +837,18 @@ function printableGradeDistribution(section){
   const levels=numbers.map(n=>n==null?'Sans résultat':activity?aiLevel(n):aggregateBand(n,true));
   return printableDistribution(levels,'<p>Évalués : '+evaluated.length+' / '+numbers.length+' · Moyenne : '+mean+' /'+maximum+(activity?' · '+esc(typeNames[activity]):' · Seuils indicatifs du relevé général')+'</p>');
 }
-function printableLivretDistribution(model,filled){
+function livretCompetencyDistribution(model,filled){
   const competencies=filled?orderLivretCompetences(model.sourceCompetences):livretDisplayCompetences(model);
   const columns=competencies.map(c=>model.sourceStudents.map(s=>{
     const value=filled?model.originalValues[c.code]?.[s.col]:livretPresentationValue(model,c,s);
     return cleanMastery(value)||'Sans résultat';
   }));
+  return {competencies,columns,grid:table(['Niveau',...competencies.map(c=>c.code)],printResultBands.map(k=>[k,...columns.map(c=>c.filter(v=>v===k).length)]))};
+}
+function printableLivretDistribution(model,filled){
+  const {columns,grid}=livretCompetencyDistribution(model,filled);
   const values=columns.flat(),count=values.filter(v=>v!=='Sans résultat').length;
-  return printableDistribution(values,'<p>Cellules évaluées : '+count+' / '+values.length+'</p>')+
-    table(['Niveau',...competencies.map(c=>c.code)],printResultBands.map(k=>[k,...columns.map(c=>c.filter(v=>v===k).length)]));
+  return printableDistribution(values,'<p>Cellules évaluées : '+count+' / '+values.length+'</p>')+grid;
 }
 if(typeof document!=='undefined'){
   window.addEventListener('beforeprint',()=>{
@@ -955,12 +975,12 @@ function dashboardGradeValue(section,criterion,student,group){
   let value;
   if(section==='cc'){
     const direct=num(S.ccDirect?.[ccKey]?.[student.id]);
-    value=direct!==null&&direct>=0&&direct<=20?direct:total(ccRow,S.descs[group.level+'|2|CC']);
+    value=direct!==null&&direct>=0&&direct<=20?direct:total(ccRow,S.descs[group.level+'|2|CC'])??(!Object.keys(ccRow||{}).length?storedMassarScore(group.id,student.id,'CC'+ctx.cc):null);
   }else if(section==='ai'&&criterion!=='total'){
     value=activityValue(criterion);
   }else if(section==='ai'){
     const values=aiTypes.map(activityValue);
-    value=values.some(v=>v==null)?null:values.reduce((sum,v)=>sum+v,0);
+    value=values.some(v=>v==null)?(!aiTypes.some(type=>Object.keys(S.marks[[group.id,1,2,type,0].join('|')]?.[student.id]||{}).length)?storedMassarScore(group.id,student.id,'AI'):null):values.reduce((sum,v)=>sum+v,0);
   }else value=evaluationSummary(student.id).average;
   return {value,band:value==null?null:section==='ai'&&criterion!=='total'?aiLevel(value):aggregateBand(value,true)};
 }
@@ -1073,6 +1093,7 @@ function moveRosterStudent(id){
       store[key][id]=value;
       delete rows[id];
     }
+    transferRosterLivret(source,target,student);
     source.students=source.students.filter(s=>s.id!==id);
     target.students.push(student);
     ctx.classId=target.id;
@@ -1084,6 +1105,7 @@ function moveRosterStudent(id){
 function removeRosterStudent(id){
   const group=cls(),student=group?.students.find(s=>s.id===id);
   if(!student||!confirm('Supprimer '+student.name+' de '+group.name+' et effacer ses notes dans cette classe ?'))return;
+  transferRosterLivret(group,null,student);
   group.students=group.students.filter(s=>s.id!==id);
   for(const {rows} of rosterStudentRecords(group.id,id))delete rows[id];
   save();
@@ -1135,7 +1157,8 @@ function livretNumericScore(model,competency,source){
   const item=livretCCItem(competency.code),student=linkedLivretStudent(model,source);
   const row=student&&item?marks('CC')[student.id]:null;
   if(row&&Object.hasOwn(row,item.code))return num(row[item.code]);
-  return !item||ctx.cc===1?model.numericValues?.[competency.code]?.[source.col]:null;
+  const suffix=cls()?templateKey('LIVRET').slice(cls().id.length+1):'';
+  return !item||ctx.cc===1?(model.numericValues?.[competency.code]?.[source.col]??student?.livretTransfer?.[suffix]?.values.numericValues?.[competency.code]):null;
 }
 function writeLivretCCNote(student,code,score,previousScores){
   const item=livretCCItem(code);
@@ -1156,8 +1179,8 @@ function formatLivretCCTotal(student){
 function filledLivretLinkedStudent(model,source,group=cls()){
   const students=group?.students||[];
   const code=String(source.internal||'').trim().toUpperCase();
-  const exact=code&&students.find(student=>String(student.code||'').trim().toUpperCase()===code);
-  if(exact)return exact;
+  const exact=code?students.filter(student=>[student.code,student.internal].some(value=>String(value||'').trim().toUpperCase()===code)):[];
+  if(exact.length===1)return exact[0];
   if(!model.meta?.className||norm(model.meta.className)!==norm(group?.name))return null;
   const name=String(source.name||'').normalize('NFC').trim().toLocaleLowerCase('fr');
   const matches=students.filter(student=>[student.name,student.latinName,student.nameFr]
@@ -1195,7 +1218,8 @@ livret=function(){
   const columns=competencies.map(c=>({c,activity:livretLinkedActivity(c),scale:livretNoteRubric(c.code)}));
   const rows=model.sourceStudents.map(student=>{
     const name=livretLatinName(model,student)||student.name;
-    return [esc(name),...columns.map(({c,scale,activity})=>{
+    const linked=linkedLivretStudent(model,student);
+    return [esc(name)+(linked?'<br><button class="secondary student-delete" data-remove-livret="'+esc(linked.id)+'">Supprimer</button>':'<br><button class="secondary" data-reassociate-livret="'+esc(student.col)+'">Réassocier</button> <button class="secondary student-delete" data-detach-livret="'+esc(student.col)+'">Supprimer</button>'),...columns.map(({c,scale,activity})=>{
       if(activity){
         const score=livretLinkedActivityScore(model,c,student);
         return '<span title="Report automatique depuis les activités intégrées">'+(score==null?'—':esc(fmt(score)))+'</span>';
@@ -1343,14 +1367,42 @@ function filledLivretColumns(model,filled){
   const competencies=filled?orderLivretCompetences(model.sourceCompetences):livretDisplayCompetences(model);
   const grid=table(['Code','Compétence',...model.sourceStudents.map(s=>s.name)],
     competencies.map(c=>[esc(c.code),esc(c.label),...model.sourceStudents.map(s=>filled?filledLivretCellInput(c,s,'level',cleanMastery(model.originalValues[c.code]?.[s.col])):livretColored(livretPresentationValue(model,c,s)))]));
-  return filled?'<div class="card"><h2>Tableau original — élèves en colonnes</h2>'+grid+'</div>':grid;
+  const heading='<thead><tr><th>Code</th><th>Compétence</th>'+model.sourceStudents.map(s=>
+    '<th><input class="livret-column-name" type="text" dir="auto" aria-label="Modifier le nom de '+esc(s.name)+'" data-livret-name="'+esc(s.col)+'" data-filled="'+(filled?'1':'0')+'" value="'+esc(s.name)+'" onchange="renameLivretColumnStudent(this)"></th>').join('')+'</tr></thead>';
+  const editable=grid.replace(/<thead>[\s\S]*?<\/thead>/,()=>heading);
+  return filled?'<div class="card"><h2>Tableau original — élèves en colonnes</h2>'+editable+'</div>':editable;
+}
+function renameLivretColumnStudent(field){
+  const filled=field.dataset.filled==='1';
+  const model=filled?analyzedLivrets[analyzedLivretIndex]:livretDisplayModel();
+  const source=model?.sourceStudents.find(s=>s.col===field.dataset.livretName);
+  if(!source)return;
+  const name=field.value.trim();
+  if(!name){field.value=source.name;return note('Le nom de l’élève ne peut pas être vide.')}
+  if(name===source.name)return;
+  const linked=filled?filledLivretLinkedStudent(model,source):linkedLivretStudent(model,source);
+  source.name=name;
+  if(linked){
+    linked.name=name;
+    if(isLatinStudentName(name))linked.latinName=name;
+  }
+  if(!model.displayOnly){
+    model.editedStudents??={};
+    model.editedStudents[source.col]=name;
+  }
+  save();
+  render();
+}
+function livretDisplayedNumericScore(model,competency,source,filled){
+  if(!filled)return livretLinkedActivityScore(model,competency,source)??livretNumericScore(model,competency,source);
+  const edited=model.editedScores?.[competency.code];
+  return edited&&Object.hasOwn(edited,source.col)?edited[source.col]:num(model.originalValues[competency.code]?.[source.col]);
 }
 function filledLivretNotesTable(model,filled=true){
   const items=filled?orderLivretCompetences(model.sourceCompetences):livretDisplayCompetences(model);
   return '<div class="card livret-numeric-results noprint"><h2>Notes par compétence</h2>'+table(['Nom et prénom',...items.map(c=>c.code),'CC '+ctx.cc+' /20'],model.sourceStudents.map(s=>[esc(s.name),...items.map(c=>{
     const scale=filled?filledLivretScale(model,c):livretNoteRubric(livretLinkedActivity(c)||c.code);
-    const edited=model.editedScores?.[c.code];
-    const value=filled?(edited&&Object.hasOwn(edited,s.col)?edited[s.col]:num(model.originalValues[c.code]?.[s.col])):livretLinkedActivityScore(model,c,s)??model.numericValues?.[c.code]?.[s.col];
+    const value=livretDisplayedNumericScore(model,c,s,filled);
     if(filled)return filledLivretCellInput(c,s,'score',value,scale);
     return value==null?'':esc(fmt(value)+(scale?' / '+fmt(scale.max):''));
   }),filled?filledLivretControlTotal(model,s):formatLivretCCTotal(linkedLivretStudent(model,s))]))+'</div>';
@@ -1370,19 +1422,15 @@ function filledLivretControlTotal(model,student){
 }
 function filledLivretPrintCounts(model,filled){
   const keys=['A','B','C','D'];
-  const items=filled?orderLivretCompetences(model.sourceCompetences):livretDisplayCompetences(model);
-  const values=items.flatMap(c=>model.sourceStudents.map(s=>filled?cleanMastery(model.originalValues[c.code]?.[s.col]):livretPresentationValue(model,c,s)));
+  const {competencies:items,columns,grid}=livretCompetencyDistribution(model,filled);
+  const values=columns.flat();
   const counts=keys.map(k=>values.filter(v=>v===k).length);
-  const scores=items.map(c=>model.sourceStudents.map(s=>{
-    if(!filled)return livretLinkedActivityScore(model,c,s)??model.numericValues?.[c.code]?.[s.col];
-    const edited=model.editedScores?.[c.code];
-    return edited&&Object.hasOwn(edited,s.col)?edited[s.col]:num(model.originalValues[c.code]?.[s.col]);
-  }).filter(Number.isFinite));
+  const scores=items.map(c=>model.sourceStudents.map(s=>livretDisplayedNumericScore(model,c,s,filled)).filter(Number.isFinite));
   const numeric=table(['Notes chiffrées',...items.map(c=>c.code)],[
     ['Notes saisies',...scores.map(column=>column.length)],
     ['Moyenne',...scores.map(column=>column.length?fmt(column.reduce((sum,value)=>sum+value,0)/column.length):'—')]
   ]);
-  return '<section class="livret-print-statistics"><h3>Statistiques du livret</h3>'+distributionDashboard(keys,counts,'Répartition par niveau',masteryChartColors)+table([...keys,'Sans niveau'],[[...counts,values.filter(v=>!v).length]])+numeric+'</section>';
+  return '<section class="livret-print-statistics"><h3>Statistiques du livret</h3>'+distributionDashboard(keys,counts,'Répartition par niveau',masteryChartColors)+grid+numeric+'</section>';
 }
 function filledLivretScale(model,c){
   const activity=livretLinkedActivity(c);
@@ -1397,7 +1445,8 @@ async function exportEditedFilledLivret(){
   try{
     const book=await openBook(model.bytes);
     const {doc}=readSheet(book,model.sheetPath);
-    for(const [col,name] of Object.entries(model.editedStudents||{}))patchCell(doc,11,col,name);
+    writeLivretRosterChanges(doc,model,model.sourceCompetences);
+    for(const [col,name] of Object.entries(model.editedStudents||{}))if(!(model.removedStudentCols||[]).includes(col))patchCell(doc,11,col,name);
     for(const c of model.sourceCompetences)for(const [col,value] of Object.entries(model.editedCells?.[c.code]||{})){
       if(value)patchCell(doc,c.row,col,value);
       else{
@@ -1513,7 +1562,7 @@ function filledLivretEditor(model){
   const items=orderLivretCompetences(model.sourceCompetences);
   const kind=filledLivretEditKind;
   const rows=model.sourceStudents.map(student=>[
-    '<input class="filled-editor-name" dir="auto" aria-label="Nom et prénom" data-student-column="'+esc(student.col)+'" value="'+esc(student.name)+'">',
+    '<input class="filled-editor-name" dir="auto" aria-label="Nom et prénom" data-student-column="'+esc(student.col)+'" value="'+esc(student.name)+'"><br><button class="secondary student-delete" data-remove-filled="'+esc(student.col)+'">Supprimer</button>',
     ...items.map(c=>{
       const value=model.originalValues[c.code]?.[student.col], edited=model.editedScores?.[c.code];
       const score=edited&&Object.hasOwn(edited,student.col)?edited[student.col]:num(value);
@@ -1613,6 +1662,10 @@ function ccMarksForGroup(group,period,control,semester,currentMarks){
       if(col)merge(student,code=>official.numericValues[code]?.[col]);
     }
   }
+  for(const student of group.students){
+    const stored=student.livretTransfer?.[[semester,period,'LIVRET',0].join('|')];
+    if(stored)merge(student,code=>stored.values.numericValues?.[code]);
+  }
   const imported=analyzedLivrets[analyzedLivretIndex];
   if(imported&&Number(String(imported.meta?.period||'').match(/[1-5]/)?.[0])===period){
     const codes=new Map(imported.sourceCompetences.map(c=>[norm(c.code),c.code]));
@@ -1637,7 +1690,7 @@ function wordReportTable(element){
     if(cell.classList.contains('print-name')||/nom et prénom|nom complet|^élève$/i.test(cell.textContent.trim()))nameColumn=position;
     position+=cell.colSpan;
   }
-  const widths=Array.from({length:columns},(_,i)=>nameColumn<0||columns===1?Math.floor(15100/columns):i===nameColumn?4500:Math.floor(10600/(columns-1)));
+  const widths=current==='tarl'&&columns===11?[1104,2020,3782,1105,1105,1105,1105,1105,1105,1105,1105]:Array.from({length:columns},(_,i)=>nameColumn<0||columns===1?Math.floor(15100/columns):i===nameColumn?4500:Math.floor(10600/(columns-1)));
   const pending=new Map();
   const body=rows.map(row=>{
     const header=row.parentElement.tagName==='THEAD';
@@ -1645,7 +1698,8 @@ function wordReportTable(element){
     function cellXml(cell,width,span,merge){
       const text=cell?cell.textContent.trim():'';
       const palette={A:'D9F0E2',B:'DCEBFB',C:'FFF1C5',D:'FBE2E2'};
-      const fill=header?'E8F0F7':palette[text];
+      const tarlColors={Absent:'FBE2E2','Présent':'D9F0E2','0':'FBE2E2','1':'D9F0E2'};
+      const fill=header?'E8F0F7':current==='tarl'&&cell?.querySelector?.('.tarl-tint')?tarlColors[text]||palette[text]:palette[text];
       return '<w:tc><w:tcPr><w:tcW w:w="'+width+'" w:type="dxa"/>'+(span>1?'<w:gridSpan w:val="'+span+'"/>':'')+
         (merge?'<w:vMerge'+(merge==='start'?' w:val="restart"':'')+'/>':'')+(fill?'<w:shd w:fill="'+fill+'"/>':'')+
         '<w:vAlign w:val="center"/></w:tcPr>'+wordParagraph(text,{bold:header,size:18,align:'center'})+'</w:tc>';
@@ -1729,7 +1783,9 @@ function wordReportContent(root,addImage){
 function exportWordReport(){
   let root;
   try{
-    if(current==='livret'){
+    if(current==='tarl'&&tarlWorkflow){
+      root=tarlWordReportRoot();
+    }else if(current==='livret'){
       root=$('.livret-inline-print');
     }else if(['tarl','cc','ai','releve','classes'].includes(current)){
       window.dispatchEvent(new Event('beforeprint'));
@@ -1766,10 +1822,10 @@ function exportWordReport(){
 const renderBeforeWordExport=render;
 render=function(){
   renderBeforeWordExport();
-  if(!['classes','cc','ai','livret','tarl','stats','releve','search'].includes(current))return;
+  if(!['classes','cc','ai','livret','tarl','stats','releve','search'].includes(current)||current==='tarl'&&!tarlWorkflow)return;
   const view=$('#view');
   const print=[...view.querySelectorAll('button[onclick]')].find(button=>['window.print()','printLivretTwoPages()'].includes(button.getAttribute('onclick')));
-  if(!print&&!view.querySelector('.structured-table,.tarl-report-stats'))return;
+  if(!print&&!view.querySelector('.structured-table,.tarl-report-stats')&&!(current==='ai'&&roster().length))return;
   if(current==='search'&&!individualId)return;
   const button=document.createElement('button');
   button.type='button';
@@ -1780,12 +1836,369 @@ render=function(){
   else{
     const bar=document.createElement('div');
     bar.className='toolbar noprint';
+    if(current==='ai'){
+      const printButton=document.createElement('button');
+      printButton.type='button';
+      printButton.className='secondary';
+      printButton.textContent='Imprimer / PDF';
+      printButton.onclick=()=>window.print();
+      bar.append(printButton);
+    }
     bar.append(button);
     view.prepend(bar);
   }
 };
+function detachLivretStudent(model,source,code){
+  const result={source:{...source},values:{},existing:clone(model.existing?.[code]||{})};
+  for(const field of ['numericValues','manualValues','originalValues','editedScores','editedCells']){
+    result.values[field]={};
+    for(const [competency,columns] of Object.entries(model[field]||{})){
+      if(Object.hasOwn(columns,source.col)){
+        result.values[field][competency]=columns[source.col];
+        delete columns[source.col];
+      }
+    }
+  }
+  model.sourceStudents=model.sourceStudents.filter(s=>s.col!==source.col);
+  if(code){delete model.columns?.[code];delete model.existing?.[code]}
+  model.removedStudentCols??=[];
+  if(!model.removedStudentCols.includes(source.col))model.removedStudentCols.push(source.col);
+  return result;
+}
+function attachLivretStudent(model,student,record){
+  model.columns??={};
+  const existingCol=model.columns[student.code];
+  let source=model.sourceStudents.find(s=>s.col===existingCol);
+  if(!source){
+    const matches=model.sourceStudents.filter(row=>!livretRosterCode(model,row)&&findLivretRosterOwner(model,row)?.student.id===student.id);
+    if(matches.length===1){source=matches[0];model.columns[student.code]=source.col}
+  }
+  if(!source){
+    const used=[...model.sourceStudents.map(s=>s.col),...(model.removedStudentCols||[])];
+    const col=colName(Math.max(4,...used.map(colNum))+1);
+    source={...record.source,col,name:student.name,internal:record.source.internal||student.code};
+    model.sourceStudents.push(source);
+    model.columns[student.code]=col;
+    model.addedStudentCols??=[];
+    model.addedStudentCols.push(col);
+  }
+  for(const [field,values] of Object.entries(record.values)){
+    model[field]??={};
+    for(const [competency,value] of Object.entries(values)){
+      model[field][competency]??={};
+      if(!Object.hasOwn(model[field][competency],source.col))model[field][competency][source.col]=value;
+    }
+  }
+  model.existing??={};
+  model.existing[student.code]={...record.existing,...model.existing[student.code]};
+}
+function transferRosterLivret(source,target,student){
+  const prefix=source.id+'|';
+  const saved=student.livretTransfer||{};
+  for(const [key,model] of Object.entries(S.templates||{})){
+    if(!key.startsWith(prefix)||!model.officialLivret||!model.sourceStudents)continue;
+    const col=model.columns?.[student.code],row=model.sourceStudents.find(s=>s.col===col);
+    if(!row)continue;
+    const suffix=key.slice(prefix.length);
+    saved[suffix]=detachLivretStudent(model,row,student.code);
+  }
+  if(!target){delete student.livretTransfer;return}
+  for(const [key,model] of Object.entries(S.templates||{})){
+    if(key.startsWith(target.id+'|')&&model.officialLivret){
+      const suffix=key.slice(target.id.length+1);
+      saved[suffix]??={source:{name:student.name,internal:student.code},values:{},existing:{}};
+    }
+  }
+  const currentSuffix=[ctx.sem,ctx.period,'LIVRET',0].join('|');
+  saved[currentSuffix]??={source:{name:student.name,internal:student.code},values:{},existing:{}};
+  student.livretTransfer=saved;
+  for(const [suffix,record] of Object.entries(saved)){
+    const model=S.templates[target.id+'|'+suffix];
+    if(model?.officialLivret&&model.sourceStudents)attachLivretStudent(model,student,record);
+  }
+}
+function syncTransferredLivrets(){
+  const group=cls(),model=templateFor('LIVRET');
+  if(!group||!model?.officialLivret||!model.sourceStudents)return;
+  const suffix=templateKey('LIVRET').slice(group.id.length+1);
+  let changed=false;
+  for(const student of group.students){
+    const record=student.livretTransfer?.[suffix];
+    if(record&&!model.columns?.[student.code]){
+      attachLivretStudent(model,student,record);
+      changed=true;
+    }
+  }
+  if(changed)save();
+}
+function livretRosterCode(model,row){
+  return Object.keys(model.columns||{}).find(code=>model.columns[code]===row.col);
+}
+function findLivretRosterOwner(model,row){
+  const code=livretRosterCode(model,row);
+  const rosterOwners=S.classes.flatMap(group=>group.students.map(student=>({group,student})));
+  const normalizeCode=value=>String(value??'').trim().toUpperCase();
+  const exact=code?rosterOwners.filter(({student})=>normalizeCode(student.code)===normalizeCode(code)):[];
+  if(exact.length===1)return exact[0];
+  if(code)return null;
+  const internal=String(row.internal||'').trim();
+  if(internal){const matches=rosterOwners.filter(({student})=>String(student.internal||'').trim()===internal);if(matches.length===1)return matches[0]}
+  const name=String(row.name||'').normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase();
+  if(!name)return null;
+  const matches=rosterOwners.filter(({student})=>[student.name,student.latinName,student.nameFr].some(value=>
+    String(value||'').normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase()===name));
+  return matches.length===1?matches[0]:null;
+}
+function placeDetachedLivret(record,suffix,group,student){
+  student.livretTransfer??={};
+  const previous=student.livretTransfer[suffix];
+  if(previous){
+    student.livretTransferHistory??=[];
+    student.livretTransferHistory.push({suffix,record:previous});
+  }
+  student.livretTransfer[suffix]=record;
+  const destination=S.templates[group.id+'|'+suffix];
+  if(destination?.officialLivret&&destination.sourceStudents)attachLivretStudent(destination,student,record);
+}
+function reconcileAllLivrets(){
+  let changed=false;
+  for(const [key,model] of Object.entries(S.templates||{})){
+    if(!model.officialLivret||!model.sourceStudents)continue;
+    const separator=key.indexOf('|'),classId=key.slice(0,separator),suffix=key.slice(separator+1);
+    if(!S.classes.some(group=>group.id===classId))continue;
+    for(const row of [...model.sourceStudents]){
+      const owner=findLivretRosterOwner(model,row);
+      if(!owner)continue;
+      const code=livretRosterCode(model,row);
+      if(owner.group.id===classId){
+        if(code!==owner.student.code&&!model.columns?.[owner.student.code]){
+          model.columns??={};
+          model.columns[owner.student.code]=row.col;
+          if(code){
+            delete model.columns[code];
+            if(model.existing?.[code]){
+              model.existing[owner.student.code]=model.existing[code];
+              delete model.existing[code];
+            }
+          }
+          changed=true;
+        }
+        continue;
+      }
+      const record=detachLivretStudent(model,row,code);
+      placeDetachedLivret(record,suffix,owner.group,owner.student);
+      changed=true;
+    }
+  }
+  if(changed)save();
+}
+function archiveOrphanLivret(model,row){
+  if(!confirm('Retirer '+row.name+' du livret ? Ses résultats seront conservés dans les lignes à réassocier.'))return;
+  const group=cls(),suffix=templateKey('LIVRET').slice(group.id.length+1);
+  S.livretDetached??=[];
+  S.livretDetached.push({suffix,record:detachLivretStudent(model,row,livretRosterCode(model,row))});
+  save();render();
+}
+function reassociateLivretRow(model,row,archiveIndex=null){
+  const archive=archiveIndex===null?null:S.livretDetached?.[archiveIndex];
+  const source=archive?.record.source||row;
+  if(!source)return;
+  const options=S.classes.flatMap(group=>group.students.map(student=>[student.id,group.name+' · '+student.name+' · '+student.code]));
+  const d=dialog('<h2>Réassocier les résultats — '+esc(source.name)+'</h2><form class="formgrid"><label>Élève dans la classe correcte<select name="student" required><option value="">Choisir un élève</option>'+opt(options,'')+'</select></label><button>Transférer les résultats</button></form>');
+  d.querySelector('form').onsubmit=event=>{
+    event.preventDefault();
+    const id=new FormData(event.target).get('student');
+    const group=S.classes.find(c=>c.students.some(s=>s.id===id)),student=group?.students.find(s=>s.id===id);
+    if(!student)return;
+    const suffix=archive?.suffix||templateKey('LIVRET').slice(cls().id.length+1);
+    const record=archive?.record||detachLivretStudent(model,row,livretRosterCode(model,row));
+    placeDetachedLivret(record,suffix,group,student);
+    if(archive)S.livretDetached.splice(archiveIndex,1);
+    ctx.classId=group.id;save();d.close();render();
+  };
+}
+const presentationBeforeTransferredLivret=livretPresentationValue;
+livretPresentationValue=function(model,competency,source){
+  const student=linkedLivretStudent(model,source);
+  const suffix=cls()?templateKey('LIVRET').slice(cls().id.length+1):'';
+  const record=student?.livretTransfer?.[suffix];
+  const value=presentationBeforeTransferredLivret(model,competency,source);
+  if(value||!model.displayOnly||!record)return value;
+  const code=competency.code;
+  const numeric=record.values.numericValues?.[code],scale=livretNoteRubric(code);
+  if(Number.isFinite(numeric)&&scale&&numeric<=scale.max)return cleanMastery(mastery(numeric,scale));
+  return cleanMastery(record.values.manualValues?.[code]||record.values.originalValues?.[code]||record.existing?.[code]);
+};
+function clearLivretWorkbookCell(doc,row,col){
+  const cell=els(doc,'c').find(c=>c.getAttribute('r')===col+row);
+  if(!cell||direct(cell,'f'))return;
+  for(const child of [...cell.children])if(['v','is'].includes(child.localName))child.remove();
+  cell.removeAttribute('t');
+}
+function writeLivretRosterChanges(doc,model,competencies){
+  for(const col of model.removedStudentCols||[]){
+    for(const row of [10,11,...competencies.map(c=>c.row)])clearLivretWorkbookCell(doc,row,col);
+  }
+  for(const source of model.sourceStudents||[]){
+    if(Object.hasOwn(model.editedStudents||{},source.col))patchCell(doc,11,source.col,source.name);
+    if(!(model.addedStudentCols||[]).includes(source.col))continue;
+    patchCell(doc,10,source.col,source.internal||source.name);
+    patchCell(doc,11,source.col,source.name);
+    const dimension=els(doc,'dimension')[0];
+    if(dimension){
+      const range=dimension.getAttribute('ref')?.split(':');
+      if(range?.length===2&&colNum(colOf(range[1]))<colNum(source.col))dimension.setAttribute('ref',range[0]+':'+source.col+range[1].match(/[0-9]+$/)[0]);
+    }
+  }
+}
+const renderBeforeLivretRosterSync=render;
+render=function(){
+  if(current==='livret'&&livretMode!=='analyse'){reconcileAllLivrets();syncTransferredLivrets()}
+  renderBeforeLivretRosterSync();
+  if(current!=='livret')return;
+  for(const button of document.querySelectorAll('[data-remove-livret]'))button.onclick=()=>removeRosterStudent(button.dataset.removeLivret);
+  for(const button of document.querySelectorAll('[data-reassociate-livret],[data-detach-livret]'))button.onclick=()=>{
+    const model=templateFor('LIVRET'),row=model?.sourceStudents.find(s=>s.col===(button.dataset.reassociateLivret||button.dataset.detachLivret));
+    if(!row)return;
+    if(button.dataset.reassociateLivret)reassociateLivretRow(model,row);
+    else archiveOrphanLivret(model,row);
+  };
+  if(livretMode!=='analyse'&&S.livretDetached?.length){
+    const panel=document.createElement('div');
+    panel.className='card noprint';
+    panel.innerHTML='<h2>Lignes à réassocier</h2>'+table(['Élève','Action'],S.livretDetached.map((item,i)=>[esc(item.record.source.name),'<button class="secondary" data-restore-livret="'+i+'">Réassocier</button>']));
+    $('#view').append(panel);
+    for(const button of panel.querySelectorAll('[data-restore-livret]'))button.onclick=()=>reassociateLivretRow(null,null,Number(button.dataset.restoreLivret));
+  }
+  for(const button of document.querySelectorAll('[data-remove-filled]'))button.onclick=()=>{
+    const model=analyzedLivrets[analyzedLivretIndex],source=model?.sourceStudents.find(s=>s.col===button.dataset.removeFilled);
+    if(!source||!confirm('Supprimer '+source.name+' du livret importé ?'))return;
+    detachLivretStudent(model,source,null);
+    render();
+  };
+};
+let tarlWorkflow=null,tarlWorkflowImport=false;
+function tarlFilenameSession(name){
+  const file=String(name||'').trim().toLowerCase();
+  if(file==='resultats_20261210 (1).xlsx')return 'Initial';
+  if(file==='resultats_20261210.xlsx')return 'Final';
+  return null;
+}
+async function startTarlWorkflow(mode){
+  if(tarlWorkflowImport)return;
+  ctx.mode=mode;
+  tarlWorkflowImport=true;
+  try{await importWorkbook('TARL')}finally{tarlWorkflowImport=false}
+}
+function returnToTarlMenu(){
+  tarlWorkflow=null;
+  entryFocus=false;
+  render();
+}
+function reopenTarlFile(session,groupId,mode){
+  const group=S.tarlClasses?.[session]?.find(item=>item.id===groupId);
+  if(!group)return;
+  ctx.session=session;
+  ctx.classId=groupId;
+  ctx.mode=mode;
+  tarlWorkflow=mode;
+  individualTarlId='';
+  tarlActive=null;
+  render();
+}
+function deleteSavedTarlFile(session,groupId){
+  const groups=S.tarlClasses?.[session]||[];
+  const group=groups.find(item=>item.id===groupId);
+  if(!group||!confirm('Supprimer le fichier TaRL de '+group.name+' et ses résultats pour ce test ?'))return;
+  delete S.templates[groupId+'|TARL|'+session];
+  delete S.tarl[groupId+'|'+session];
+  S.tarlClasses[session]=groups.filter(item=>item.id!==groupId);
+  if(ctx.classId===groupId)ctx.classId=S.tarlClasses[session][0]?.id||'';
+  individualTarlId='';
+  tarlActive=null;
+  save();
+  render();
+}
+function savedTarlFiles(){
+  const rows=['Initial','Final'].flatMap(session=>(S.tarlClasses?.[session]||[]).map(group=>{
+    const template=S.templates?.[group.id+'|TARL|'+session];
+    if(!template)return null;
+    const test=session==='Initial'?'Positionnement':'Post-test';
+    return [esc(template.name),test,esc(group.name),group.students.length,
+      '<button class="secondary" onclick="reopenTarlFile(\''+session+'\',\''+esc(group.id)+'\',\'saisie\')">Reprendre le test</button> <button onclick="reopenTarlFile(\''+session+'\',\''+esc(group.id)+'\',\'analyse\')">Analyser</button> <button class="secondary student-delete" onclick="deleteSavedTarlFile(\''+session+'\',\''+esc(group.id)+'\')">Supprimer</button>'];
+  }).filter(Boolean));
+  return rows.length?'<div class="card noprint"><h2>Fichiers TaRL importés</h2>'+table(['Fichier','Type de test','Classe','Effectif','Actions'],rows)+'</div>':'';
+}
+const tarlBeforeWorkflowMenu=tarl;
+tarl=function(){
+  if(!tarlWorkflow)return '<div class="grid">'+
+    '<button class="tile" style="--accent:#1685d4" onclick="startTarlWorkflow(\'saisie\')"><span>📝</span>Passer le test<small>Importer le fichier Excel vierge ou reprendre une saisie</small></button>'+
+    '<button class="tile" style="--accent:#16a34a" onclick="startTarlWorkflow(\'analyse\')"><span>📊</span>Analyser les résultats<small>Importer le fichier Excel rempli</small></button></div>'+savedTarlFiles();
+  ctx.mode=tarlWorkflow;
+  return tarlBeforeWorkflowMenu().replace(/<div class="toolbar">[\s\S]*?<\/div>/,
+    '<div class="toolbar"><button class="secondary" onclick="returnToTarlMenu()">← Retour TaRL</button><strong>'+
+    (ctx.session==='Final'?'Post-test':'Test de positionnement')+' · '+(tarlWorkflow==='analyse'?'Analyse des résultats':'Passation individuelle')+'</strong></div>');
+};
+function tarlWordReportRoot(){
+  if(!roster().length)return null;
+  const root=document.createElement('div');
+  const title=ctx.session==='Final'?'Post-test TaRL':'Test de positionnement TaRL';
+  const results=table(['N°','Code Massar','Nom et prénom','Présence',...tkeys,'Palier'],roster().map((student,i)=>{
+    const raw=tset()[student.id]||{},result=tarlLogic(raw);
+    return [i+1,esc(student.code),esc(raw._sourceName||student.name),tarlTint(result.absent?'Absent':'Présent',result.absent?'red':'green'),...tkeys.map(k=>tarlValueCell(result.data[k])),result.palier?tarlTint(result.palier,'p'+result.palier):'—'];
+  }));
+  root.innerHTML=adminPrintHeader(title)+results+tarlPrintStats();
+  return root;
+}
+if(typeof document!=='undefined'){
+  window.addEventListener('beforeprint',()=>{
+    if(current!=='livret'||$('#livretPrintOnly'))return;
+    const printed=$('.livret-inline-print'),filled=analyzedLivrets[analyzedLivretIndex];
+    const model=filled||livretDisplayModel();
+    if(printed&&model)printed.innerHTML=printLivretSections(model,Boolean(filled));
+  });
+}
+const renderBeforeCreditVisibility=render;
+render=function(){
+  renderBeforeCreditVisibility();
+  const credit=$('.platform-credit');
+  if(credit)credit.style.display=current==='home'?'':'none';
+};
+function storedMassarScore(groupId,studentId,field){
+  const value=num(S.massarTotals?.[groupId+'|1']?.[studentId]?.[field]);
+  return value!==null&&value>=0&&value<=20?value:null;
+}
+function isMassarRosterHeader(code,name){
+  return (String(code||'').includes('التلميذ')||['CODEMASSAR','MASSAR','CODE','CODEELEVE','NUMEROELEVE','IDENTIFIANT'].includes(norm(code)))&&
+    (String(name||'').includes('التلميذ')||['NOM','NOMCOMPLET','NOMPRENOM','NOMETPRENOM','NOMDELELEVE','NOMETPRENOMDELELEVE','NOMPRENOMDELELEVE','NOMELEVE','ELEVE','PRENOMETNOM'].includes(norm(name)));
+}
+function isOfficialLivretHeader(code,competency){
+  return (/الرمز|رمز/.test(String(code||''))||['CODE','CODECOMPETENCE'].includes(norm(code)))&&
+    (/الكفايات|الكفاية/.test(String(competency||''))||['COMPETENCE','COMPETENCES'].includes(norm(competency)));
+}
 // Internal verification of all seven leaf cases, plus incompleteness and the CC rubric totals.
 function selfTest(){let cases=[[{LPS:0,LM:0},1],[{LPS:0,LM:1},2],[{LPS:1,CPS:0},2],[{LPS:1,CPS:1,LPE:0},3],[{LPS:1,CPS:1,LPE:1,CPE:0},3],[{LPS:1,CPS:1,LPE:1,CPE:1,LP:0},4],[{LPS:1,CPS:1,LPE:1,CPE:1,LP:1},4],[{LPS:1,CPS:1},null],[{},null]];for(let [raw,expected] of cases)if(tarlLogic(raw).palier!==expected)throw Error('Test TaRL échoué');for(let r of [1,2,3])if(cc(r).reduce((a,b)=>a+b.max,0)!==20)throw Error('Barème CC incorrect');for(let [k,v] of Object.entries(defaults()))validateRubric(v,k.split('|')[2]);}
+const cloudURL='https://singidqvplabzsupvrcf.supabase.co',cloudKey='sb_publishable_9MLY0YZVqt1mcT0XVslMbw_cakYD3F7';
+const cloudNorm=v=>String(v??'').normalize('NFKD').replace(/\p{M}/gu,'').toUpperCase().replace(/[^\p{L}\p{N}]/gu,'');
+const cloudHex=a=>Array.from(new Uint8Array(a),x=>x.toString(16).padStart(2,'0')).join('');
+const cloudToken=()=>cloudHex(crypto.getRandomValues(new Uint8Array(16)));
+async function cloudCall(path,body,token){const r=await fetch(cloudURL+path,{method:'POST',headers:{apikey:cloudKey,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});if(!r.ok)throw Error('Connexion ou accès refusé ('+r.status+').');return r.json()}
+let cloudSession=null,cloudEnabled=false,cloudTimer,cloudBusy=false,cloudPending=false;
+function cloudStatus(t){const e=document.getElementById('cloud-status');if(e)e.textContent=t}
+function cloudSettings(){return '<div class="card noprint"><h2>Consultation élève · connexion facultative</h2><p>La saisie locale reste indépendante. Activez uniquement après autorisation de votre établissement et vérification de la confidentialité.</p><button onclick="cloudLogin()">'+(cloudEnabled?'Compte connecté':'Connecter le compte enseignant')+'</button> <button class="secondary" onclick="cloudCodes()">Codes individuels (CSV)</button> <button class="secondary" onclick="cloudDisable()">Arrêter / retirer les résultats</button> <a target="_blank" rel="noopener" href="eleve.html">Ouvrir espace élève</a><p id="cloud-status">'+(cloudEnabled?'Synchronisation activée':'Mode local : aucune donnée envoyée')+'</p></div>'}
+async function cloudLogin(){dialog('<h2>Connexion enseignant</h2><form id="cloud-auth"><label>Email<input type="email" name="email" required></label><label>Mot de passe<input type="password" name="password" required></label><label><input type="checkbox" required> Je suis autorisé à transmettre ces résultats et à activer la consultation.</label><button>Activer la synchronisation</button><p id="cloud-login-msg"></p></form>');document.getElementById('cloud-auth').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),m=document.getElementById('cloud-login-msg');try{cloudSession=await cloudCall('/auth/v1/token?grant_type=password',{email:f.get('email'),password:f.get('password')});cloudEnabled=true;document.getElementById('dlg').close();render();cloudSchedule()}catch(err){m.textContent=err.message}}}
+function cloudIdentity(){let source=localStorage.getItem('riyada-cloud-source');if(!source){source=crypto.randomUUID();localStorage.setItem('riyada-cloud-source',source)}S.cloudAccess??={source,tokens:{}};S.cloudAccess.source=source;return S.cloudAccess}
+function cloudStudents(){const by=new Map();for(const c of S.classes)for(const s of c.students||[]){const code=cloudNorm(s.code);if(!code||!s.name)continue;if(by.has(code))throw Error('Code Massar en double : '+code);by.set(code,{c,s,code})}return [...by.values()]}
+async function cloudRows(){let items=[],secret=cloudIdentity(),old={...ctx};try{for(const {c,s,code} of cloudStudents()){secret.tokens[code]??=cloudToken();ctx.classId=c.id;const periods={};for(let p=1;p<=5;p++){ctx.sem=p<=2?1:2;ctx.period=p;ctx.cc=1;let ai=aiPeriodRow(s.id);periods[p]={cc:effectiveCC(s.id,p,ctx.sem,1),PD:ai.a[0],CO:ai.a[1],LF:ai.a[2],PO:ai.a[3],AI:ai.total}}const payload={name:s.name,code,classe:c.name,academy:S.settings.academy,province:S.settings.province,school:S.settings.school,year:S.settings.year,subject:S.settings.subject,teacher:S.settings.teacher,periods};items.push({massar:code,full_name:cloudNorm(s.name),token_hash:secret.tokens[code],payload})}}finally{Object.assign(ctx,old)}for(const item of items)item.token_hash=cloudHex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(item.token_hash)));return items}
+async function cloudRefresh(){if(!cloudSession)throw Error('Connectez-vous.');if(cloudSession.expires_at&&Date.now()/1000>cloudSession.expires_at-60)cloudSession=await cloudCall('/auth/v1/token?grant_type=refresh_token',{refresh_token:cloudSession.refresh_token});return cloudSession.access_token}
+function cloudSchedule(){if(!cloudEnabled)return;clearTimeout(cloudTimer);cloudTimer=setTimeout(cloudSync,1500)}
+async function cloudSync(){if(!cloudEnabled)return;if(cloudBusy){cloudPending=true;return}cloudBusy=true;try{const rows=await cloudRows();cloudLocalSave();await saveQueue;await cloudCall('/rest/v1/rpc/riyada_sync',{p_source:cloudIdentity().source,p_rows:rows},await cloudRefresh());cloudStatus('Résultats synchronisés · '+rows.length+' élèves')}catch(err){cloudStatus('Synchronisation non confirmée : '+err.message)}finally{cloudBusy=false;if(cloudPending){cloudPending=false;cloudSchedule()}}}
+async function cloudDisable(){clearTimeout(cloudTimer);if(!cloudEnabled||!cloudSession)return note('Connectez-vous au compte enseignant pour retirer les résultats.');if(!confirm('Retirer les résultats en ligne de cet appareil ? Les notes locales seront conservées.'))return;cloudEnabled=false;while(cloudBusy)await new Promise(r=>setTimeout(r,100));try{await cloudCall('/rest/v1/rpc/riyada_sync',{p_source:cloudIdentity().source,p_rows:[]},await cloudRefresh());cloudSession=null;render();cloudStatus('Résultats retirés.')}catch(err){cloudEnabled=true;cloudStatus('Retrait non confirmé : '+err.message)}}
+function cloudCodes(){if(!cloudEnabled)return note('Connectez le compte enseignant.');try{const a=cloudIdentity();const csv=v=>'"'+String(v??'').replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"';let rows=cloudStudents().map(({c,s,code})=>[s.name,c.name,code,a.tokens[code]??=cloudToken()].map(csv).join(';'));cloudLocalSave();cloudSchedule();download('RiyadaNote-acces-confidentiels.csv','\ufeffNom;Classe;Massar;Code confidentiel\n'+rows.join('\n'),'text/csv;charset=utf-8')}catch(err){note(err.message)}}
+const cloudLocalSave=save;save=function(){cloudLocalSave();cloudSchedule()};
+const cloudOldSettings=settings;settings=function(){return cloudOldSettings()+cloudSettings()};
+
+
 $('#theme').onclick=()=>{S.settings.theme=!S.settings.theme;save();render()};(async()=>{try{selfTest();db=await openDB();let old=await readDB();if(old?.version===1)S=old;$('#status').textContent='✓ Stockage local prêt'}catch(e){$('#status').textContent='⚠ Stockage non disponible : faites une sauvegarde externe.';console.error(e)}render()})();
 </script><dialog id="riyadaGuide" class="noprint" aria-labelledby="riyadaGuideTitle">
 <div class="guide-heading"><h2 id="riyadaGuideTitle">Guide d’utilisation de RiyadaNote</h2><form method="dialog"><button type="submit" class="secondary">Fermer</button></form></div>
@@ -1797,12 +2210,12 @@ $('#theme').onclick=()=>{S.settings.theme=!S.settings.theme;save();render()};(as
 <tr><td>Classeur officiel Massar NotesCC avec la liste de la classe</td><td><code>export_notesCC_</code></td><td><code>export_notesCC_3APIC-1_0013.xlsx</code></td><td>Élèves et classes → Importer une classe</td></tr>
 <tr><td>Liste simple d’élèves</td><td><code>export_notesCC_</code></td><td><code>export_notesCC_3APIC-1_0012.xlsx</code></td><td>Élèves et classes → Importer une classe</td></tr>
 <tr><td>Livret officiel à compléter ou déjà rempli</td><td><code>LivretsDeCompetences_</code></td><td><code>LivretsDeCompetences_2A33101110.xlsx</code></td><td>Livret de compétences → choisissez l’import adapté</td></tr>
-<tr><td>TaRL · test de positionnement</td><td><code>Resultats_</code></td><td><code>Resultats_20261210.xlsx</code></td><td>TaRL → Test de positionnement</td></tr>
+<tr><td>TaRL · test de positionnement</td><td><code>Resultats_</code></td><td><code>Resultats_20261210 (1).xlsx</code></td><td>TaRL → Test de positionnement</td></tr>
 <tr><td>TaRL · post-test</td><td><code>Resultats_</code></td><td><code>Resultats_20261210.xlsx</code></td><td>TaRL → Post-test</td></tr>
 
 </tbody></table></div><p>Ces préfixes servent à vous repérer. RiyadaNote vérifie la structure du classeur. Gardez les feuilles et les en-têtes du modèle. Pour TaRL, la mention dans le fichier doit correspondre au test choisi, même si vous avez renommé le fichier.</p></section><section id="guide-cc"><h3>Saisir les contrôles et les activités intégrées</h3><ul><li>Dans <b>Contrôles continus → Tableau des notes CC</b>, choisissez <b>EVA 1, EVA 2 ou EVA 3</b> et saisissez les notes par compétence. Une fois la saisie complète, la somme sur 20 apparaît dans <b>Note totale CC /20</b>.</li><li>Une note saisie directement dans <b>Note totale CC /20</b> prime sur le total calculé tant qu’elle est enregistrée.</li><li>Dans <b>Activités intégrées</b>, sélectionnez LF, CO, PO ou Participation et devoirs. Chaque activité est sur 5 et leur total sur 20.</li><li>Utilisez le <b>clavier de saisie rapide</b> et, si besoin, <b>Agrandir le tableau</b>. Une note de 0 compte. Laissez vide une compétence non évaluée.</li><li>Pour consulter les résultats d’un élève, cliquez sur <b>Voir fiche</b> dans la liste des élèves.</li></ul></section>
 <section id="guide-book"><h3>Compléter ou corriger le livret</h3><ul><li><b>Importer le livret de compétences</b> ouvre le modèle officiel. Choisissez l’EVA dans <b>Notes par compétence</b>, puis saisissez les notes. Les niveaux A à D sont calculés selon les barèmes disponibles. LF, CO et PO sont repris depuis les AI.</li><li><b>Importer un livret déjà rempli</b> permet de consulter les résultats sans importer de classe. <b>Modifier les noms et résultats</b> ouvre la grille de la classe, avec saisie en niveaux ou en chiffres.</li><li>Pour reporter les notes vers les CC, vérifiez l’association entre la classe et l’élève. Exportez le livret corrigé avant de quitter le mode analyse.</li></ul></section>
-<section id="guide-tarl"><h3>Faire passer ou analyser un test TaRL</h3><ol><li>Sélectionnez <b>Test de positionnement</b> ou <b>Post-test</b>.</li><li>Choisissez <b>Faire passer le test</b> pour saisir la présence et les réponses, ou <b>Analyser un fichier rempli</b> pour importer les résultats du test sélectionné.</li><li>Consultez les paliers, les absences et les résultats par étape. Utilisez <b>Imprimer / PDF</b> ou <b>Exporter Excel</b>.</li></ol></section>
+<section id="guide-tarl"><h3>Faire passer ou analyser un test TaRL</h3><ol><li>Choisissez <b>Passer le test</b> pour importer le fichier vierge ou reprendre une saisie, ou <b>Analyser les résultats</b> pour importer le fichier déjà rempli.</li><li>Le type de test (positionnement ou post-test) est reconnu dans le classeur.</li><li>Consultez les paliers, les absences et les résultats par étape. Utilisez <b>Imprimer / PDF</b> ou <b>Exporter Excel</b>.</li></ol></section>
 <section id="guide-print"><h3>Consulter le relevé, imprimer et exporter</h3><p>Ouvrez <b>Analyse et suivi → Relevé des résultats</b>. Pour le semestre 1, période 2, la moyenne provisoire est calculée avec <b>65 % de la moyenne des trois EVA et 35 % du total AI</b>. Elle reste vide si une note nécessaire manque.</p><p>Utilisez <b>Exporter le fichier officiel rempli</b> pour reporter les notes dans le classeur NotesCC de la classe. Dans <b>Imprimer / PDF</b>, vérifiez l’aperçu et la pagination avant d’enregistrer.</p></section>
 <section id="guide-backup"><h3>Sauvegarder et restaurer les saisies</h3><p>Pour retrouver vos saisies locales, ouvrez la même adresse dans le même profil de navigateur, sur le même appareil. Après chaque séance et avant une mise à jour, ouvrez <b>Paramètres → Sauvegarde et restauration</b> et téléchargez une sauvegarde. Conservez-la dans un dossier sécurisé.</p><p>Sur un autre ordinateur ou après un effacement du navigateur, utilisez <b>Restaurer</b> et choisissez votre fichier de sauvegarde. L’export Excel sert à conserver ou transmettre un classeur rempli.</p></section>
 </dialog></body></html>
