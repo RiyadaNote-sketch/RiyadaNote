@@ -2,16 +2,404 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RiyadaNote | Gestion pédagogique</title>
 <style>
 :root{--bg:#eef4fa;--card:#fff;--ink:#17304c;--muted:#64748b;--line:#dce6ef;--blue:#1565c0;--green:#14966c;--shadow:0 5px 20px #183b6510}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}body.dark{--bg:#101b2b;--card:#19283c;--ink:#e7f1ff;--muted:#a9b8cc;--line:#35465d;--shadow:none}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;background:var(--blue);color:white;padding:10px 15px;font-weight:700}button.secondary{background:var(--card);color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:default}input,select,textarea{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px;max-width:100%}input[type=number]{width:86px}label{display:grid;gap:4px;font-weight:650;color:var(--muted);font-size:13px}aside{position:fixed;inset:0 auto 0 0;width:245px;background:#102d4c;color:white;padding:20px 13px;overflow:auto}.brand{font-size:28px;font-weight:900;letter-spacing:-1px;padding:4px 10px}.brand small{display:block;font-size:12px;font-weight:500;letter-spacing:0;color:#a8d9ff}nav{margin-top:24px;display:grid;gap:6px}nav button{text-align:left;background:transparent;color:#d8ecff;font-size:14px}nav button.active,nav button:hover{background:#25679c;color:white}main{margin-left:245px;padding:25px;max-width:1800px}header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}h1{margin:0;font-size:28px}h2{margin:0 0 12px;font-size:19px}h3{margin:0 0 10px}p{margin:8px 0;color:var(--muted)}.card,.toolbar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.tile{display:flex;flex-direction:column;gap:12px;text-align:left;background:var(--card);color:var(--ink);min-height:145px;border:1px solid var(--line);border-top:5px solid var(--accent);box-shadow:var(--shadow);font-size:17px}.tile span{font-size:32px}.stat{font-size:32px;font-weight:900;color:var(--blue)}.muted{color:var(--muted)}.warn{background:#fff3cd;color:#674600;border:1px solid #f0d489;border-radius:9px;padding:12px;margin:10px 0}.ok{color:var(--green);font-weight:700}.tablewrap{overflow:auto;max-height:66vh;border:1px solid var(--line);border-radius:10px}table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap;font-size:14px}th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left}th{background:#dbeafe;color:#17304c;position:sticky;top:0;z-index:1}tr:nth-child(even) td{background:color-mix(in srgb,var(--card),var(--bg) 40%)}.pill{padding:4px 10px;border-radius:20px;font-weight:800;display:inline-block;background:#e2e8f0;color:#334155}.A,.P4{background:#dcfce7;color:#166534}.B,.P3{background:#cffafe;color:#155e75}.C,.P2{background:#fef3c7;color:#92400e}.D,.P1{background:#fee2e2;color:#991b1b}.NA{background:#e2e8f0;color:#64748b}.INC{background:#ede9fe;color:#6d28d9}.val1{background:#16a34a}.val0{background:#dc2626}.tarlcell{min-width:66px;padding:7px}.tarlcell:disabled{opacity:.75;background:#64748b}.barrow{display:grid;grid-template-columns:100px 1fr 70px;align-items:center;gap:10px;margin:10px 0}.bar{height:16px;border-radius:10px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent,#1565c0)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.spacer{flex:1}.small{font-size:12px}.status{font-size:12px;color:#a8d9ff;padding:18px 10px}dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;width:min(900px,94vw);max-height:90vh;overflow:auto;padding:22px}dialog::backdrop{background:#0e203a88}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.sticky{position:sticky;left:0;background:var(--card);z-index:1}th.sticky{background:#dbeafe;z-index:2}@media(max-width:850px){aside{position:static;width:auto}nav{display:flex;flex-wrap:wrap;margin-top:8px}main{margin:0;padding:14px}header{flex-wrap:wrap}}@media print{aside,header button,.toolbar,.noprint,button{display:none!important}main{margin:0;padding:0}.tablewrap{max-height:none;overflow:visible}body{background:white;color:black}.card{box-shadow:none;border:0}th{position:static}table{white-space:normal}}
-</style><style>.platform-credit{display:grid;justify-items:center;gap:5px;padding:12px 16px;margin:0 0 16px;border:1px solid #42688b;border-radius:10px;background:#173653;color:#f5f8fc;text-align:center;font-size:.96rem}.platform-credit strong{color:#ffdb91;font-weight:800}.platform-credit span{font-size:1.12rem;color:#f8e4bd;line-height:1.5}@media print{.platform-credit{display:none!important}}</style><style>#riyadaGuide{width:min(760px,calc(100% - 32px));max-height:85vh;padding:18px;overflow:auto}#riyadaGuide .guide-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}#riyadaGuide nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0}#riyadaGuide nav a{color:var(--blue);text-decoration:underline}#riyadaGuide section{margin-top:16px}#riyadaGuide li{margin-bottom:5px}</style><style>.livret-column-name{width:100%;min-width:9rem;box-sizing:border-box;text-align:center;font-weight:750}</style></head><body><aside><div class="brand">📘 RiyadaNote<small>Collèges pionniers • Français</small></div><nav id="nav"></nav><div class="status" id="status">Initialisation…</div></aside><main><header><div><div class="muted small">GESTION PÉDAGOGIQUE · HORS CONNEXION</div><h1 id="title"></h1></div><div class="row noprint"><button class="secondary" onclick="openFichesCompetences()">Fiches de compétences</button><button class="secondary" id="theme">☀ Mode clair / sombre</button></div></header><div class="platform-credit noprint"><div>Plateforme conçue par l’enseignant <strong>Ali Raigat</strong></div><span lang="ar" dir="rtl">(ادعو لابي بالرحمة)</span><button type="button" class="secondary" onclick="document.getElementById('riyadaGuide').showModal()">Guide d’utilisation</button></div><section id="view"></section></main><dialog id="dlg"></dialog><input type="file" id="file" hidden><script>
+</style><style>.platform-credit{display:grid;justify-items:center;gap:5px;padding:12px 16px;margin:0 0 16px;border:1px solid #42688b;border-radius:10px;background:#173653;color:#f5f8fc;text-align:center;font-size:.96rem}.platform-credit strong{color:#ffdb91;font-weight:800}.platform-credit span{font-size:1.12rem;color:#f8e4bd;line-height:1.5}@media print{.platform-credit{display:none!important}}</style><style>#riyadaGuide{width:min(760px,calc(100% - 32px));max-height:85vh;padding:18px;overflow:auto}#riyadaGuide .guide-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}#riyadaGuide nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0}#riyadaGuide nav a{color:var(--blue);text-decoration:underline}#riyadaGuide section{margin-top:16px}#riyadaGuide li{margin-bottom:5px}</style><style>.livret-column-name{width:100%;min-width:9rem;box-sizing:border-box;text-align:center;font-weight:750}</style><style>@media screen{
+body{--portal-accent:#007f79;--portal-sidebar:#102238}
+body.dark{--portal-accent:#48c9bd;--portal-sidebar:#101c2a}
+body>aside{background:var(--portal-sidebar);color:#fff;box-shadow:none}
+body>aside .brand{color:white}body>aside .brand small{color:#c4d2e4}
+#nav .nav-link,#nav summary{display:flex;align-items:center;gap:12px;box-sizing:border-box;width:100%;min-height:46px;border:0;border-radius:9px;color:#f4f8ff;background:transparent;text-align:left;padding:8px 12px;font-size:15px;font-weight:750}
+#nav summary{cursor:pointer;list-style:none}#nav summary::-webkit-details-marker{display:none}
+#nav summary::after{content:'›';margin-left:auto}#nav details[open] summary::after{transform:rotate(90deg)}
+#nav .nav-link svg,#nav summary svg{flex:none;width:25px;height:25px;padding:0;margin:0;color:currentColor;background:none}
+#nav details .nav-link{padding-left:24px;min-height:38px;font-size:13px}
+#nav .nav-link:hover,#nav summary:hover{background:#233d55}#nav .nav-link.active{background:#087b75;color:white;border:0}
+.portal-top{position:sticky;top:0;z-index:12;display:flex;gap:10px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:16px}
+#portal-selectors{display:flex;gap:10px 18px;flex-wrap:wrap}
+#portal-selectors label{display:flex;align-items:center;gap:8px}#portal-selectors select{min-height:36px;padding:5px 8px;max-width:220px}
+.portal-top button{min-height:36px;padding:6px 12px}
+main>header .header-context{display:none}
+.portal-context{color:var(--muted);font-size:16px;margin:0 0 18px}
+.portal-home h2{margin:0 0 9px}.portal-home .portal-grid+h2{margin-top:18px}
+.portal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.portal-kpi,.portal-action,.portal-progress{background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+.portal-kpi{display:flex;gap:12px;align-items:center;padding:15px}
+.portal-kpi strong{display:block;font-size:34px;line-height:1.05;margin-bottom:4px}
+.portal-symbol{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:10px;color:var(--portal-accent);background:color-mix(in srgb,var(--portal-accent) 13%,var(--card))}
+.portal-symbol svg,.portal-action svg{width:26px;height:26px;flex:none}
+.portal-action{display:flex;align-items:center;gap:11px;text-align:left;padding:14px;min-height:70px;border-color:var(--portal-accent)}
+.portal-action:hover{background:color-mix(in srgb,var(--portal-accent) 9%,var(--card))}
+.portal-action svg{color:var(--portal-accent)}.portal-action span:last-child{margin-left:auto}
+.portal-hint{font-size:12px;color:var(--muted);margin:8px 0 16px}
+.portal-progress{margin-top:16px;padding:16px}
+.portal-progress-row{display:grid;grid-template-columns:minmax(125px,225px) 1fr 46px;gap:10px;align-items:center;margin-top:10px}
+.portal-progress-row progress{width:100%;accent-color:var(--portal-accent)}.portal-progress-row b{text-align:right}
+.portal-utility{margin-top:14px;flex-wrap:wrap}.portal-utility form{flex-wrap:wrap}
+body:has(.portal-home) .platform-credit{margin:8px 0;padding:6px;font-size:12px}
+body:has(.portal-home) main{display:flex;flex-direction:column}
+body:has(.portal-home) .platform-credit{order:4;margin-top:16px}
+@media(max-width:900px){.portal-grid{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}}
+@media(max-width:600px){.portal-kpi,.portal-action{padding:9px}.portal-progress-row{grid-template-columns:minmax(105px,1fr) 1fr 40px;font-size:12px}.portal-top{position:static}}
+}
+</style><style>@media screen{
+:root{--module-color:#087c83}
+[data-portal-module="classes"],[data-module="classes"]{--module-color:#2860be}
+[data-portal-module="search"],[data-module="search"]{--module-color:#117887}
+[data-portal-module="cc"],[data-module="cc"],[data-tone="orange"]{--module-color:#b74b20}
+[data-portal-module="ai"],[data-module="ai"],[data-tone="green"]{--module-color:#087b58}
+[data-portal-module="desc"],[data-module="desc"]{--module-color:#ad3777}
+[data-portal-module="livret"],[data-module="livret"],[data-tone="violet"]{--module-color:#7546bd}
+[data-portal-module="releve"],[data-module="releve"]{--module-color:#176eaa}
+[data-portal-module="stats"],[data-module="stats"]{--module-color:#99720b}
+[data-portal-module="tarl"],[data-module="tarl"]{--module-color:#535bc8}
+[data-portal-module="settings"],[data-module="settings"]{--module-color:#69569b}
+#title{display:flex;align-items:center;gap:12px}
+#portal-section-icon{color:var(--module-color);background:color-mix(in srgb,var(--module-color) 14%,white)}
+#nav [data-module].nav-link svg{color:color-mix(in srgb,var(--module-color) 37%,white)}
+#nav [data-module].nav-link.active{background:color-mix(in srgb,var(--module-color) 77%,#102238)}
+#view>.card,#view>.grid>.card{border-top:3px solid var(--module-color)}
+#view>.toolbar{background:color-mix(in srgb,var(--module-color) 7%,var(--card));border:1px solid var(--line);border-radius:10px;padding:8px}
+#view thead th{background:color-mix(in srgb,var(--module-color) 14%,var(--card));color:var(--ink)}
+.portal-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.portal-kpi{border-top:3px solid var(--module-color)}
+.portal-kpi .portal-symbol{color:var(--module-color);background:color-mix(in srgb,var(--module-color) 15%,white)}
+.portal-action{border-color:var(--module-color)}.portal-action svg{color:var(--module-color)}
+.portal-period-progress progress{accent-color:var(--module-color)}
+.portal-checks{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.portal-checks span{border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--bg);font-size:12px}
+.portal-checks b{margin-left:4px}
+@media(max-width:1100px){.portal-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+}
+</style><style>
+.entry-status-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px;margin:0 0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.entry-status-bar span{padding:5px 9px;border-radius:8px;font-size:13px;font-weight:650}
+.entry-status-bar b{margin-left:4px}.entry-done{background:#d1fae5;color:#065f46}.entry-partial{background:#fef3c7;color:#793c02}.entry-waiting{background:#ede9fe;color:#4c1d95}
+.entry-status-bar .entry-state{margin-left:auto;color:var(--muted)}
+@media screen{.print-evaluation-dashboard.print-only{display:none}}@media print{.print-evaluation-dashboard.print-only{display:block!important}.print-evaluation-dashboard,.portal-period-progress{break-inside:avoid}.print-evaluation-dashboard *, .printed-result-stats *, .portal-period-progress progress{print-color-adjust:exact;-webkit-print-color-adjust:exact}.print-evaluation-dashboard .noprint{display:none!important}}
+</style><style>
+.period-overview{--figure-line:#bed0da;--figure-text:#142d43;margin:12px 0;color:var(--ink)}
+.period-overview h2{margin:0 0 10px;font-size:1.17rem}
+.period-indicators,.period-rings,.period-figures{display:grid;gap:9px;margin:9px 0}
+.period-indicators{grid-template-columns:repeat(4,minmax(0,1fr))}
+.period-figures,.period-rings{grid-template-columns:repeat(3,minmax(0,1fr))}
+.period-indicators>div,.period-rings>div,.period-figure{margin:0;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.period-indicators span,.period-indicators b,.period-figure figcaption>*{display:block}
+.period-indicators b{font-size:1.25rem}
+.period-rings>div{display:grid;grid-template-columns:auto 1fr;gap:1px 9px;align-items:center}
+.period-rings small{grid-column:2}
+.period-ring{grid-row:span 2;display:grid;place-items:center;width:48px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--ring) var(--share),#d9e4eb 0);color:var(--figure-text)}
+.period-ring b{display:grid;place-items:center;width:78%;aspect-ratio:1;background:#fff;border-radius:50%;font-size:.76rem}
+.period-figure figcaption{text-align:center;min-height:58px;line-height:1.3}
+.period-figure figcaption small{color:var(--muted)}
+.period-bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin-top:4px}
+.period-bars>div{display:grid;justify-items:center;gap:3px;font-variant-numeric:tabular-nums;font-size:.78rem}
+.period-track{height:78px;width:min(62%,23px);border:1px solid #aebfc9;background:#edf3f6;border-radius:5px;overflow:hidden;display:flex;align-items:end}
+.period-track i{display:block;width:100%}
+.period-legend{font-size:.74rem;margin:5px 0}
+.portal-all-modules{margin-top:16px}.portal-all-modules h2{margin-bottom:8px}
+.grade-grid-fixed.period-keypad-hidden{grid-template-columns:minmax(0,1fr)!important}
+.period-keypad-hidden>.fixed-keypad{display:none!important}
+@media screen and (max-width:760px){.period-figures{grid-template-columns:1fr}.period-indicators{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{
+ .period-overview,.period-figure{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .period-overview h2{font-size:10pt;margin:2mm 0}.period-figure figcaption{min-height:0}
+ .period-indicators,.period-rings,.period-figures{gap:2mm;margin:2mm 0}
+ .period-indicators>div,.period-rings>div,.period-figure{padding:1mm 2mm;background:white}
+ .period-ring{width:9mm}.period-ring b,.period-legend,.period-bars>div{font-size:7pt}
+ .period-indicators b{font-size:10pt}.period-track{height:13mm;width:4mm}
+}
+</style><style>
+@media screen {
+  body[data-portal-module]:not([data-portal-module="home"]) main>header{padding:12px 16px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--module-color);border-radius:12px}
+  body[data-portal-module]:not([data-portal-module="home"]) #view>.toolbar{position:relative;margin-top:10px}
+  body[data-portal-module]:not([data-portal-module="home"]) #view .structured-table thead th{background:color-mix(in srgb,var(--module-color) 23%,var(--card));font-weight:800}
+  body[data-portal-module]:not([data-portal-module="home"]) #view .structured-table tbody tr:nth-child(even){background:color-mix(in srgb,var(--module-color) 5%,var(--card))}
+  body[data-portal-module]:not([data-portal-module="home"]) #view :is(input,select):focus-visible{outline:2px solid var(--module-color);outline-offset:1px}
+  body[data-portal-module]:not([data-portal-module="home"]) .period-overview{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+  body[data-portal-module]:not([data-portal-module="home"]) .period-indicators>div:nth-child(1){border-top:3px solid #1679a0}
+  body[data-portal-module]:not([data-portal-module="home"]) .period-indicators>div:nth-child(2){border-top:3px solid #18774f}
+  body[data-portal-module]:not([data-portal-module="home"]) .period-indicators>div:nth-child(3){border-top:3px solid #7546bd}
+  body[data-portal-module]:not([data-portal-module="home"]) .period-indicators>div:nth-child(4){border-top:3px solid #ba7714}
+  body[data-portal-module]:not([data-portal-module="home"]) .period-figure figcaption{border-bottom:1px solid var(--line);margin-bottom:7px;padding-bottom:6px}
+  body[data-portal-module]:not([data-portal-module="home"]) .entry-status-bar{border-left:4px solid var(--module-color)}
+}
+@media print {
+  .period-overview{break-inside:auto}
+  .period-indicators,.period-rings,.period-figures{break-inside:avoid}
+  .period-figures{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+</style><style>@media screen {
+body{--studio-rail:250px;--studio-bg:#edf1f7;--studio-panel:#fff;--studio-grid:#e2e8f1;--studio-text:#17263d;--studio-muted:#53657e;--studio-navy:#161d35;--studio-rail-border:#37445f;background:var(--studio-bg)}
+body.dark{--studio-bg:#10162a;--studio-panel:#1a243c;--studio-grid:#364660;--studio-text:#edf3ff;--studio-muted:#bdcce5;--studio-navy:#11192d;--studio-rail-border:#344461}
+body>aside{background:var(--studio-navy);width:var(--studio-rail);border-right:1px solid var(--studio-rail-border);padding:16px 12px}
+body>main{margin-left:var(--studio-rail);padding:16px 20px 28px;color:var(--studio-text)}
+body>aside .brand{padding:0 4px 12px;border-bottom:1px solid var(--studio-rail-border);margin-bottom:10px}
+body>aside .brand-mark{background:#403c73;border:1px solid #655b9a;color:#f1eaff}
+#nav{display:grid;gap:4px}
+#nav .nav-link{min-height:38px;padding:5px 8px;gap:9px;border:1px solid transparent;border-radius:8px;color:#ecf1ff;font-size:14px}
+#nav .nav-link:hover{border-color:#536480;background:#25324e}
+#nav .nav-link.active{border-color:color-mix(in srgb,var(--module-color) 68%,white);background:color-mix(in srgb,var(--module-color) 34%,#19233a);box-shadow:inset 3px 0 color-mix(in srgb,var(--module-color) 65%,white)}
+#nav .nav-glyph{display:grid;place-items:center;width:28px;height:28px;flex:none;background:color-mix(in srgb,var(--module-color) 42%,#202b46);border-radius:6px}
+#nav .nav-glyph svg{width:19px;height:19px;color:white}
+.portal-top{padding:8px 10px;background:var(--studio-panel);border:1px solid var(--studio-grid);border-radius:10px;margin-bottom:10px}
+#portal-selectors select{color:var(--studio-text);background:var(--studio-bg);border-color:var(--studio-grid)}
+body[data-portal-module] main>header{background:var(--studio-panel);padding:10px 14px;border:1px solid var(--studio-grid);border-left:4px solid var(--module-color);border-radius:10px;margin-bottom:12px}
+#title{margin:2px 0;font-size:clamp(21px,2.3vw,30px)}
+.studio-eyebrow{font-size:10px;letter-spacing:.12em;color:var(--studio-muted)}
+body[data-portal-module] #portal-section-icon{background:color-mix(in srgb,var(--module-color) 18%,var(--studio-panel));color:var(--module-color)}
+body.dark[data-portal-module] #portal-section-icon{color:color-mix(in srgb,var(--module-color) 43%,white)}
+.studio-launcher{margin:0 0 17px}
+.studio-module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.studio-module{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;text-align:left;min-width:0;min-height:75px;padding:9px;color:var(--studio-text);background:color-mix(in srgb,var(--module-color) 7%,var(--studio-panel));border:1px solid var(--studio-grid);border-bottom:3px solid var(--module-color);border-radius:10px;box-shadow:none}
+.studio-module:hover{border-color:var(--module-color);background:color-mix(in srgb,var(--module-color) 13%,var(--studio-panel))}
+.studio-module-copy{display:grid;gap:3px;min-width:0}
+.studio-module-copy strong{font-size:14px;line-height:1.2}
+.studio-module-copy small{font-size:11px;line-height:1.25;color:var(--studio-muted);font-weight:500}
+.studio-module-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:9px;background:var(--module-color);color:#fff}
+.studio-module-icon svg{width:23px;height:23px}
+.studio-module-arrow{font-size:20px;color:var(--studio-muted)}
+#view .card,#view .period-overview,#view .portal-progress{color:var(--studio-text);background:var(--studio-panel);border-color:var(--studio-grid);border-radius:10px}
+#view>.toolbar,#view .evaluation-summary{border:1px solid var(--studio-grid);border-radius:10px}
+#view .toolbar{gap:7px}#view .toolbar label,#view .formgrid label{font-size:13px}
+#view .formgrid{gap:10px}
+#view .tile{min-height:100px;background:color-mix(in srgb,var(--accent,var(--module-color)) 11%,var(--studio-panel));border:1px solid var(--studio-grid);border-bottom:3px solid var(--accent,var(--module-color));color:var(--studio-text)}
+#view .tablewrap{border:1px solid var(--studio-grid);border-radius:9px}
+#view .structured-table{font-size:13px}
+#view .structured-table thead th{background:color-mix(in srgb,var(--module-color) 26%,var(--studio-panel));color:var(--studio-text);padding:7px}
+#view .structured-table td{padding:5px 7px}
+#view .structured-table tbody tr:nth-child(even){background:color-mix(in srgb,var(--module-color) 6%,var(--studio-panel))}
+#view .structured-table tbody tr:focus-within{background:color-mix(in srgb,var(--module-color) 17%,var(--studio-panel))}
+#view .structured-table :is(input,select):focus{outline:2px solid var(--module-color);outline-offset:1px}
+#view .entry-status-bar{background:var(--studio-panel);border-color:var(--studio-grid);border-left:4px solid var(--module-color)}
+#view .grade-grid-fixed{gap:9px}
+#view .fixed-keypad{box-shadow:none;border-top:3px solid var(--module-color)}
+#dlg{color:var(--studio-text);background:var(--studio-panel);border:1px solid var(--studio-grid);border-radius:13px}
+#dlg::backdrop{background:#101830a8}
+:focus-visible{outline:2px solid #3286ea;outline-offset:2px}
+@media(max-width:1050px){.studio-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){
+  body>aside{width:auto;padding:10px;position:static}
+  body>main{margin-left:0;padding:12px}
+  #nav{display:flex;flex-wrap:wrap}
+  #nav .nav-link{width:auto}
+}
+@media(max-width:520px){.studio-module-grid{grid-template-columns:1fr}#nav .nav-link{font-size:12px;min-height:32px}}
+}
+</style><style>.local-means{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.local-means>div{display:grid;padding:10px;border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:9px;gap:5px;font-size:12px}
+.local-means b{font-size:22px}.local-means progress{width:100%;height:7px;accent-color:var(--accent)}
+@media screen{
+body #view .workspace-strip{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:10px 0 14px}
+.workspace-strip strong{letter-spacing:.08em;text-transform:uppercase;font-size:11px;margin-right:8px}
+.workspace-strip button{display:inline-flex;align-items:center;gap:6px;font-size:13px;border-radius:22px;padding:8px 13px}
+.workspace-strip svg{width:18px;height:18px}
+body #view .workspace-strip button.here{background:var(--module-color);color:white}
+body #view>.card,body #view .grid>.card,body dialog{border-radius:15px;border:1px solid var(--studio-grid);box-shadow:0 5px 15px #1629510a}
+body #view .tile,body #view .studio-module{border-radius:14px;min-height:112px;box-shadow:0 4px 12px #14285112}
+body #view .tile:hover,body #view .studio-module:hover{transform:translateY(-2px)}
+body #view .structured-table th{background:#213758!important;color:white!important;padding:11px 6px}
+body #view .structured-table tbody tr:focus-within td{background-color:color-mix(in srgb,var(--module-color) 12%,var(--studio-panel))}
+body #view .result-dashboard-ring{width:110px}
+body #view .result-dashboard-track{width:30px;height:94px}
+body #view .result-dashboard-figure{padding:16px;border-radius:14px}
+body #view .result-dashboard-share ul,body #view .result-dashboard-column{font-size:12px}
+body #view .result-dashboard-figure h4{font-size:15px;margin-bottom:14px}
+body #view .entry-status-bar{box-shadow:0 4px 12px #1232}
+body #view .toolbar{gap:8px;flex-wrap:wrap}
+body #view .period-figure,body #view .period-ring{border-radius:14px}
+@media(max-width:650px){.workspace-strip strong,.workspace-strip .spacer{display:none}.workspace-strip button{font-size:11px;padding:6px}body #view .result-dashboard-ring{width:72px}}
+}
+@media print{.workspace-strip{display:none!important}.local-means{grid-template-columns:repeat(auto-fit,minmax(18mm,1fr));gap:1mm}.local-means>div,.local-means b{padding:0;font-size:7pt;gap:0}.local-means progress{display:none}.local-report p,.local-report h3{margin:1mm 0;font-size:8pt}}
+</style><style>@media screen{
+body.rn-desk{--rail:clamp(234px,21vw,312px);--bg:#eaf1fb;--card:#fff;--text:#142842;--muted:#48637f;--line:#bfd1e5;--pane:#f6faff;--studio-panel:var(--card);--studio-bg:var(--bg);--studio-text:var(--text);--studio-grid:var(--line);--studio-muted:var(--muted);background:var(--bg);color:var(--text);font:550 15px/1.4 "Segoe UI",Arial,sans-serif}
+body.rn-desk.dark{--bg:#071323;--card:#0c1c30;--pane:#142b43;--text:#f6f9ff;--muted:#b9cce3;--line:#395571;--blue:#52c8ff;color-scheme:dark}
+body.rn-desk>aside{width:var(--rail);position:fixed;inset:12px auto 12px 12px;height:calc(100dvh - 24px);background:var(--card);border:1px solid var(--line);border-radius:21px;padding:12px;color:var(--text);display:flex;flex-direction:column;overflow:auto;gap:9px}
+body.rn-desk>main{margin:12px 12px 12px calc(var(--rail) + 24px);padding:12px;border:1px solid var(--line);border-radius:21px;min-height:calc(100dvh - 24px);width:auto;max-width:none;min-width:0}
+.rn-desk>aside .brand,.rn-desk main>header,.rn-desk .desk-hidden,.rn-desk #nav:before,.rn-desk .workspace-strip,.rn-desk #toggleK{display:none!important}
+.rn-desk #nav{display:grid;grid-template-columns:1fr;gap:6px;flex:1;grid-template-rows:1.25fr repeat(9,1fr);overflow:visible;padding:0;margin:0}
+.rn-desk #nav .nav-link{display:flex;align-items:center;justify-content:flex-start;text-align:left;gap:13px;margin:0;min-height:44px;border-radius:13px;border:1px solid var(--line);padding:5px 12px;background:var(--card);color:var(--text);font-weight:780;font-size:clamp(13px,1.08vw,17px);width:100%;white-space:normal;box-shadow:none}
+.rn-desk #nav .nav-link:first-child{font-size:clamp(15px,1.25vw,20px)}
+.rn-desk #nav .nav-link:is(.active,:hover){background:color-mix(in srgb,var(--ink) 30%,var(--card));border-color:var(--ink);box-shadow:inset 4px 0 var(--ink)}
+.rn-desk #status{margin:0;color:var(--muted);font-size:11px;padding:3px;text-align:center}
+.rn-desk .desk-icon{flex:none;width:2.1em;height:2.1em;display:inline-grid;place-items:center;position:relative;border-radius:25%;background:linear-gradient(145deg,color-mix(in srgb,var(--ink) 47%,white),var(--ink) 43%,color-mix(in srgb,var(--ink) 55%,#321050));box-shadow:inset 1px 2px 2px #ffffffa0,inset -2px -3px 3px #0003,0 3px 0 color-mix(in srgb,var(--ink),#031123),0 5px 8px #0003;transform:rotate(-4deg);color:#fff}
+.rn-desk .desk-icon svg{width:72%;height:72%;filter:drop-shadow(0 2px 1px #13213b66);color:white;stroke-width:2.1}
+.rn-desk .portal-top{position:relative;display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:space-between;padding:12px 16px;border:1px solid var(--line);background:var(--card);border-radius:17px;box-shadow:none;z-index:2}
+.rn-desk #title{font-size:clamp(20px,2vw,30px);font-weight:850;gap:16px;line-height:1.12;color:var(--text)}
+.rn-desk #title small,.desk-context small,.desk-desc small,.desk-hit small{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:4px}
+.rn-desk #title .desk-icon{width:1.65em;height:1.65em}
+.rn-desk #portal-selectors{margin-left:auto}
+.rn-desk .platform-credit{display:flex;align-items:center;justify-content:center;gap:12px;padding:4px 8px;margin:0 0 8px;flex-wrap:wrap;background:none;color:var(--muted);font-size:13px;border:0}
+.rn-desk .platform-credit button{padding:4px 10px;font-size:12px;min-height:0}
+.rn-desk button,.rn-desk dialog button{font-family:inherit;font-weight:720;border-radius:9px}
+.rn-desk button:not(.secondary,.tile,.nav-link,.desk-module,.desk-hit,[style],.tarlcell){background:linear-gradient(#229afd,#0863c6);color:white}
+.rn-desk button.secondary,.rn-desk :is(input,select,textarea){color:var(--text);background:var(--pane);border:1px solid var(--line)}
+.rn-desk #desk-tarl{display:inline-flex;align-items:center;gap:8px;padding:7px 19px}
+.rn-desk #desk-tarl .desk-icon{font-size:11px}
+.rn-desk #theme{display:inline-flex;align-items:center;gap:9px;border-radius:25px}
+.rn-desk #theme i{display:block;border-radius:12px;background:#8aa0b5;width:33px;padding:3px}
+.rn-desk #theme i:after{content:'';width:13px;height:13px;border-radius:100%;background:white;display:block}
+.rn-desk.dark #theme i{background:#009ef4}.rn-desk.dark #theme i:after{margin-left:auto}
+.rn-desk .portal-top [onclick="openFichesCompetences()"]{background:linear-gradient(110deg,#7535c6,#cb1766);color:white;border:0}
+.desk-nine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+body.rn-desk #view .desk-module,body.rn-desk #view button.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;gap:12px;padding:14px 6px;min-height:clamp(154px,calc((100dvh - 220px)/3),250px);color:var(--text);border-radius:18px;border:1px solid color-mix(in srgb,var(--ink,var(--accent)) 38%,var(--line));background:radial-gradient(ellipse at top,color-mix(in srgb,var(--ink,var(--accent)) 18%,var(--card)),color-mix(in srgb,var(--ink,var(--accent)) 6%,var(--card)));font-size:clamp(15px,1.25vw,20px);text-align:center;box-shadow:inset 0 1px #ffffff12}
+.rn-desk .desk-module .desk-icon{width:clamp(54px,7.4vh,84px);height:clamp(54px,7.4vh,84px);margin-bottom:3px;transition:transform .15s}
+.rn-desk .desk-module:hover .desk-icon{transform:translateY(-3px) rotate(3deg)}
+.rn-desk #view .desk-module:hover{border-color:var(--ink)}
+.desk-open{display:block;width:45%;min-width:93px;border-radius:25px;font-size:14px;padding:5px;background:color-mix(in srgb,var(--ink) 77%,#001328);color:white;box-shadow:inset 0 1px 1px #fff6}
+.rn-desk #view button.tile>span{font-size:clamp(38px,5vw,77px);line-height:1.15}
+.rn-desk #view button.tile small{color:var(--muted);font-size:13px}
+.desk-more{margin:10px 0}.desk-more summary{cursor:pointer;color:var(--muted);padding:10px;text-align:center;font-weight:700}
+.rn-desk #view .card,.rn-desk dialog,.desk-list,.desk-student,.desk-find,.desk-filters,.desk-tabs,.rn-desk #view .toolbar{color:var(--text);background:var(--card);border:1px solid var(--line);padding:14px;border-radius:15px;box-shadow:none;margin:0 0 11px}
+.rn-desk #view .toolbar:has(select[data-ctx]){display:flex;gap:10px}
+.rn-desk #view .toolbar label:has(select[data-ctx]),.desk-meta{flex:1;min-width:110px;text-align:center;background:var(--pane);border:1px solid var(--line);border-radius:10px;display:grid;align-items:center;padding:5px;gap:2px;color:var(--muted);font-size:12px}
+.rn-desk #view select[data-ctx]{border:0;background:transparent;text-align:center;color:var(--text);font-size:15px;font-weight:bold;min-width:0;width:100%;padding:4px}
+.rn-desk option{background:var(--card);color:var(--text)}
+.desk-meta{font-size:15px;font-weight:bold;color:var(--text)}.desk-meta small{font-weight:600;color:var(--muted)}
+.rn-desk #view .structured-table thead th,.rn-desk dialog th{background:linear-gradient(#226799,#103356)!important;color:white!important;font-size:13px}
+.rn-desk #view .structured-table thead th:last-child{background:linear-gradient(#744795,#412560)!important}
+.rn-desk #view .structured-table thead th:nth-last-child(2){background:linear-gradient(#147c86,#0d4358)!important}
+.rn-desk.dark #view table:not(.print-analytics-table) tbody td:not([style]):not([class*="level-"]){background-color:var(--card);color:var(--text);border-color:var(--line)}
+.rn-desk.dark #view table tbody tr:nth-child(even) td:not([style]){background-color:#11263c}
+.rn-desk #view .structured-table tbody tr:focus-within td:not([style]){background-color:color-mix(in srgb,var(--card) 68%,#3484b9)!important}
+.rn-desk #view td input:focus{outline:2px solid #21c5f8;outline-offset:1px}
+.rn-desk #view .toolbar:empty{display:none}
+.desk-find,.desk-filters>div,.desk-tabs{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.desk-find svg{width:24px;color:#e19625}.desk-find input{flex:1;min-width:130px}
+.desk-columns{display:grid;grid-template-columns:minmax(210px,29%) minmax(0,1fr);gap:12px}
+.desk-list,.desk-student{border-color:#aa7829;min-height:48vh;min-width:0}
+.desk-list h2{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:17px}
+.desk-list h2 small{background:#ffbb44;color:#291d08;border-radius:15px;padding:5px 8px;font-size:12px}
+.desk-empty{text-align:center;padding:13vh 1em;color:var(--muted)}
+.rn-desk #results{display:grid;gap:7px;max-height:63vh;overflow:auto}
+.rn-desk .desk-hit{text-align:left;color:var(--text);background:var(--pane);border:1px solid var(--line)}
+.rn-desk .desk-hit:is(.chosen,:hover){border-color:#eb9f24}
+.desk-filters>div+div{margin-top:8px}.desk-filters strong{min-width:135px}.desk-filters button,.desk-tabs button{flex:1}
+.desk-desc>.tablewrap,.desk-desc>.ok{display:none}.rn-desk #view .desk-desc{border-left:4px solid #ed388e}
+.rn-desk dialog{position:fixed;margin:auto;max-width:min(95vw,1100px);max-height:90vh;padding:20px;box-shadow:0 28px 75px #0006}
+.rn-desk dialog::backdrop{background:#031023ba;backdrop-filter:blur(4px)}
+.rn-desk dialog h2:first-child{border-bottom:1px solid var(--line);padding-bottom:14px}
+.desk-detail{min-width:min(60vw,740px)}
+.rn-desk #view .period-overview{display:grid;grid-template-columns:1.9fr 1fr;gap:10px;padding:0;border:none;background:transparent}
+.rn-desk .period-overview>:not(.period-indicators,.period-rings){grid-column:1/-1}
+.rn-desk .period-indicators,.rn-desk .period-rings,.rn-desk .period-figures{gap:8px;margin:0}
+.rn-desk #view .period-indicators>div,.rn-desk #view .period-rings,.rn-desk #view .period-figure{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:15px;text-align:center;padding:12px 6px;display:grid;align-content:center}
+.rn-desk #view .period-indicators b{font-size:clamp(16px,1.5vw,25px);color:var(--text)}
+.rn-desk #view .period-figure{display:block;overflow:hidden;padding:0 0 14px}
+.rn-desk #view .period-figure figcaption{background:var(--pane);padding:10px;display:grid;gap:4px}
+.rn-desk #view .period-figure figcaption b{color:#12b9cd;font-size:18px}
+.rn-desk #view .period-figure:nth-child(odd) figcaption b{color:#ec4498}
+.rn-desk #view .period-track{height:clamp(95px,17vh,185px);border-radius:18px;border:1px solid var(--line);background:var(--pane);box-shadow:inset 1px 0 4px #0002;width:72%}
+.rn-desk .period-track i{border-radius:13px;box-shadow:inset 2px 1px 4px #fff6}
+.rn-desk #view .period-ring b{background:var(--card);color:var(--text)}
+.rn-desk #view .period-rings>div{background:transparent;color:var(--text);border:none}
+.rn-desk #view .period-legend{color:var(--muted);font-size:13px}
+body.rn-desk.desk-writing>aside,body.desk-writing .portal-top{display:none!important}
+body.rn-desk.desk-writing>main{margin:6px;padding:8px;min-height:calc(100dvh - 12px)}
+.rn-desk #entry-status-bar{display:flex;position:sticky;top:0;z-index:30;gap:7px;align-items:center;flex-wrap:wrap;background:var(--card);padding:9px}
+.rn-desk #entry-status-bar>span:not(.entry-state,.desk-context){flex:1;min-width:110px;text-align:center;border:1px solid currentColor;padding:8px 4px}
+.rn-desk #entry-status-bar .entry-done{background:#123c39;color:#89edbd}
+.rn-desk #entry-status-bar .entry-partial{background:#463523;color:#ffd588}
+.rn-desk #entry-status-bar .entry-waiting{background:#183a60;color:#cae8ff}
+.rn-desk #entry-status-bar .entry-state{font-size:12px}
+.rn-desk #entry-status-bar button:last-child{background:#19c7b4;color:#052c35}
+.rn-desk #entry-status-bar button.secondary{background:#bb2144;color:white}
+.rn-desk #view .grade-grid-fixed:not(.period-keypad-hidden){display:grid;grid-template-columns:minmax(0,1fr) clamp(255px,22vw,360px);align-items:start;gap:10px}
+.rn-desk #view .grade-grid-fixed>.card{min-width:0;padding:10px}
+.rn-desk #view .grade-grid-fixed .tablewrap{overflow:auto;max-height:70vh}
+.rn-desk #view .grade-grid-fixed th{position:sticky;top:0;z-index:4}
+.rn-desk #view .grade-grid-fixed td{padding:6px 4px;text-align:center}
+.rn-desk #view .grade-grid-fixed input[type=number]{min-width:48px;width:100%;max-width:90px;text-align:center;padding:7px 3px;font-weight:700;font-size:14px;appearance:textfield}
+.rn-desk #view .grade-grid-fixed input::-webkit-inner-spin-button{appearance:none}
+.rn-desk #view .fixed-keypad{position:sticky;top:85px;background:var(--pane);max-height:calc(100vh - 100px);overflow:auto}
+.rn-desk #view #keybody p{padding:12px;text-align:center;border:1px solid #24bfdd;border-radius:12px;color:var(--text);margin:7px 0}
+#keybody .row:has([data-kval]){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;overflow:auto;max-height:40vh}
+.rn-desk #view #keybody [data-kval]{background:linear-gradient(140deg,#1189aa,#075680);color:white;padding:8px 1px;min-width:0!important;font-size:13px}
+.rn-desk #view #keybody [data-kval]:hover{background:#0a947a}
+.rn-desk #view #keybody #kprev{background:#ffc44c;color:#291d08}
+.rn-desk #view #keybody #knext{background:#04865a}
+@media(max-width:1100px){.rn-desk #view .period-overview{grid-template-columns:1fr}.rn-desk #view .period-figures{grid-template-columns:repeat(3,minmax(0,1fr))}.rn-desk #portal-selectors{order:4}}
+@media(max-width:890px){
+body.rn-desk>aside{position:relative;inset:auto;margin:6px;padding:6px;width:calc(100% - 12px);height:auto;display:block}
+.rn-desk #nav{display:flex;overflow-x:auto;gap:6px}.rn-desk #nav .nav-link{width:auto;flex:none;font-size:13px}
+body.rn-desk>main{margin:6px;padding:7px}.rn-desk #status{display:none}
+.rn-desk #view .grade-grid-fixed:not(.period-keypad-hidden){grid-template-columns:minmax(0,1fr)}
+.rn-desk #view .fixed-keypad{position:sticky;bottom:0;top:auto;max-height:38vh;z-index:8}
+.rn-desk #view .fixed-keypad h2{display:none}.rn-desk #view #keybody .row:has([data-kval]){max-height:16vh}
+.desk-columns{grid-template-columns:1fr}.desk-list,.desk-student{min-height:auto}.rn-desk #results{max-height:27vh}
+}
+@media(max-width:640px){
+.desk-nine{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.rn-desk #view .period-figures{grid-template-columns:1fr}.rn-desk #view .period-indicators{grid-template-columns:1fr 1fr}
+.rn-desk .portal-top{padding:9px}.rn-desk #entry-status-bar{position:relative}
+.rn-desk .portal-top button{font-size:12px;padding:6px}.rn-desk #title{font-size:20px}
+.rn-desk #view .desk-module .desk-icon{width:45px;height:45px}
+.rn-desk #view .desk-module{font-size:13px;min-height:143px}
+}}
+@media print{.desk-nine,.desk-more,.desk-find,.desk-list,.desk-jump,.desk-icon,.desk-tabs,.desk-filters{display:none!important}.desk-student{width:100%}}
+@media screen{
+.rn-desk #view .period-rings>div{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1px;gap:6px}
+.rn-desk #view .period-rings strong{font-size:12px}
+.rn-desk #view .period-indicators>div{min-width:0}
+.rn-desk #view .period-indicators>div span{font-size:13px;overflow-wrap:anywhere}
+.rn-desk #view .period-indicators>div:nth-child(1){border-top:3px solid #0bc8c7}
+.rn-desk #view .period-indicators>div:nth-child(2){border-top:3px solid #ef3775}
+.rn-desk #view .period-indicators>div:nth-child(3){border-top:3px solid #9d54ea}
+.rn-desk #view .period-indicators>div:nth-child(4){border-top:3px solid #86c82c}
+.rn-desk #filledEditorKeys [data-kval="A"]{background:#098758;color:white}
+.rn-desk #filledEditorKeys [data-kval="B"]{background:#207add;color:white}
+.rn-desk #filledEditorKeys [data-kval="C"]{background:#f9bc32;color:#311a05}
+.rn-desk #filledEditorKeys [data-kval="D"]{background:#c31c4a;color:white}
+.rn-desk #view .desk-books{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+.rn-desk #view .desk-books button{border-top:4px solid var(--accent)}
+.rn-desk #view .desk-books button span{font-size:68px}
+.rn-desk #view .desk-desc .row{display:flex;align-items:center;flex-wrap:wrap}
+.rn-desk .desk-jump{margin-left:auto}
+.rn-desk.dark .result-dashboard .tablewrap table tbody tr:nth-child(even) td{color:#18314a!important}
+.rn-desk.dark #view .result-dashboard .tablewrap table tbody tr:nth-child(even) td{background:#162c43!important;color:#eff6ff!important}
+.rn-desk #view .period-indicators,.rn-desk #view .period-rings,.rn-desk #view .period-figures{min-width:0}
+.rn-desk .portal-top #title{margin-right:auto}
+.rn-desk .portal-top #portal-selectors{gap:8px}
+.rn-desk #view button:focus-visible,.rn-desk #nav button:focus-visible{outline:3px solid #38aafd;outline-offset:2px}
+@media(max-width:890px){.rn-desk #nav{flex-wrap:nowrap}.rn-desk #view .grade-grid-fixed.period-keypad-hidden{display:grid}}
+}
+@media screen{
+.rn-desk #view [data-band="A"]{--band:#0a9255}
+.rn-desk #view [data-band="B"]{--band:#197cd0}
+.rn-desk #view [data-band="C"]{--band:#ffa914;color:#251800}
+.rn-desk #view [data-band="D"]{--band:#ce1e4b}
+.rn-desk #view [data-band="INC"]{--band:#8335b4}
+.rn-desk #view .desk-band{display:block;color:white;font-size:12px;line-height:1.15;white-space:normal;font-weight:750;padding:7px 4px;min-width:84px;border-radius:7px;background:var(--band,#51677f)}
+.rn-desk #view .desk-band[data-band="C"]{color:#2c1800}
+.rn-desk #view input[data-band]:not([data-band=""]){border-bottom:3px solid var(--band,var(--line));background:color-mix(in srgb,var(--band,var(--line)) 22%,var(--card));color:var(--text)}
+.rn-desk #view .grade-grid-fixed .structured-table th{padding:10px 5px;font-size:12px}
+.rn-desk #view .grade-grid-fixed .structured-table td{font-size:13px}
+.rn-desk #view .grade-grid-fixed .structured-table td.print-name{min-width:130px;white-space:normal}
+.rn-desk #view .grade-grid-fixed .structured-table{min-width:100%;width:100%}
+.rn-desk #view .grade-grid-fixed .structured-table td input{min-width:44px}
+.rn-desk .desk-progress{font-size:12px;margin-top:12px}
+.rn-desk .desk-progress progress{width:100%;display:block;accent-color:#76c527}
+.rn-desk #view .grade-grid-fixed .fixed-keypad{border:1px solid var(--line)}
+.rn-desk .desk-desc .row h2{margin:0}
+.rn-desk #nav .nav-link .desk-icon svg{width:74%;height:74%}
+.rn-desk .desk-nine button.desk-module svg{width:72%;height:72%}
+.rn-desk #view .desk-module .desk-open{font-size:14px}
+.rn-desk #view .grade-grid-fixed .entry-focus-tools{float:right;margin:0 0 4px 5px}
+.rn-desk #view .grade-grid-fixed .tablewrap{clear:both}
+}
+@media print{.desk-mention,.desk-progress{display:none!important}}
+</style><style>@media screen{
+body.rn-desk #view input[data-direct-ai][data-manual="true"]{border:2px solid #148ee8;background:color-mix(in srgb,#148ee8 12%,var(--card))}
+.ai-entry-card [data-ai-origin]{font-size:12px;line-height:1.15}
+body.rn-desk #view .ai-entry-card .tablewrap td{white-space:normal}
+}</style></head><body><aside><div class="brand">📘 RiyadaNote<small>Collèges pionniers • Français</small></div><nav id="nav" aria-label="Rubriques RiyadaNote"></nav><div class="status" id="status">Initialisation…</div></aside><main><div class="portal-top noprint"><div id="portal-selectors"></div><div class="row noprint"><button class="secondary" onclick="openFichesCompetences()">Fiches de compétences</button><button class="secondary" id="theme">☀ Mode clair / sombre</button></div></div><header><div><div class="muted small studio-eyebrow">ESPACE ENSEIGNANT</div><h1 id="title"></h1></div></header><div class="platform-credit noprint"><div>Plateforme conçue par l’enseignant <strong>Ali Raigat</strong></div><span lang="ar" dir="rtl">(ادعو لابي بالرحمة)</span><button type="button" class="secondary" onclick="document.getElementById('riyadaGuide').showModal()">Guide d’utilisation</button></div><section id="view"></section></main><dialog id="dlg"></dialog><input type="file" id="file" hidden><script>
 'use strict';
-const $=s=>document.querySelector(s), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), norm=x=>String(x??'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toUpperCase().replace(/[^A-Z0-9]/g,''), num=x=>x!==''&&x!=null&&Number.isFinite(Number(String(x).replace(',','.')))?Number(String(x).replace(',','.')):null, rnd=x=>Math.round(x*100)/100, fmt=x=>x==null?'—':String(rnd(x)).replace('.',','), uid=()=>crypto.randomUUID?.()||Date.now()+'-'+Math.random(), clone=x=>JSON.parse(JSON.stringify(x));
+const $=s=>document.querySelector(s), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), norm=x=>String(x??'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toUpperCase().replace(/[^A-Z0-9]/g,''), num=x=>x!=null&&String(x).trim()!==''&&Number.isFinite(Number(String(x).replace(',','.')))?Number(String(x).replace(',','.')):null, rnd=x=>Math.round(x*100)/100, fmt=x=>x==null?'—':String(rnd(x)).replace('.',','), uid=()=>crypto.randomUUID?.()||Date.now()+'-'+Math.random(), clone=x=>JSON.parse(JSON.stringify(x));
 const pages=[['home','🏠','Tableau de bord','#f59e0b'],['classes','👥','Élèves et classes','#1685d4'],['desc','📋','Descriptifs','#d946a5'],['cc','📝','Contrôles continus','#f97316'],['ai','🧩','Activités intégrées','#16a34a'],['livret','📚','Livrets de compétences','#8b5cf6'],['search','🔎','Recherche élève','#eab308'],['stats','📊','Statistiques','#06b6d4'],['releve','📑','Relevé général','#0891b2'],['tarl','🎯','TaRL','#6366f1'],['settings','⚙','Paramètres','#db2777']];
 const levels=['1AC','2AC','3AC'], types=['CC','LF','CO','PO','PD'], tkeys=['LPS','LM','CPS','LPE','CPE','LP'];
 const mk=(code,max,a,b,c)=>({code,max,a,b,c});const cc=(n)=>[mk('CE1F',n===2?2:1,n===2?2:1,n===2?1.5:.75,n===2?1:.5),mk('CE1',[4,1,2][n-1],[3.75,1,2][n-1],[3,.75,1.5][n-1],[2,.5,1][n-1]),mk('CE2',n===1?3:2,n===1?2.75:1.75,n===1?2.25:1.5,n===1?1.5:1),...(n===1?[]:[mk('CE3',3,2.75,2.25,1.5)]),mk('VLA1F',1,1,.5,null),mk('VLA',5,4.5,3.5,2.5),mk('PE',6,5.25,4.5,3)];
 function defaults(){let d={};for(let n=1;n<=3;n++){let l=n+'AC';d[l+'|1|CC']=cc(n);d[l+'|2|LF']=n===1?[mk('LF1.1',1,1,.75,.5),mk('LF1.2',2,2,1.5,1),mk('LF2.1',2,2,1.5,1)]:[mk('LF1.1',1,1,.75,.5),...(n===2?[mk('LF1.2',1,1,.75,.5)]:[]),mk('LF2.1',2,2,1.5,1),...(n===3?[mk('LF2.2',1,1,.75,.5)]:[]),mk('LF3.1',1,1,.75,.5)];d[l+'|2|CO']=[mk('CO1.1',.5,null,null,null),mk('CO1.2',.5,null,null,null),...([[['CO3.1',2],['CO2.2',2]],[['CO2.1',2],['CO3.1',2]],[['CO3.2 UD1',2],['CO3.2 UD2',2]]][n-1].map(([k,v])=>mk(k,v,null,null,null)))];d[l+'|2|PO']=[mk('PO1.1',1,1,.75,.5),mk('PO2',1.5,1.5,1.25,.75),mk('PO3.1',1.5,1.5,1.25,.75),mk('PO3.2',1,1,.75,.5)];for(let p=1;p<=5;p++)d[l+'|'+p+'|PD']=[mk('PD',5,null,null,null)];}return d}
-const fresh=()=>({version:1,classes:[],marks:{},tarl:{},descs:defaults(),templates:{},settings:{initialPeriodTransferred:true,year:'2026-2027',academy:'',province:'',school:'',teacher:'Ali Raigat',subject:'Français',weight:65,periods:[1,2,3,4,5],theme:false}});let S=fresh(), db, current='home', ctx={classId:'',sem:1,period:2,cc:1,activity:'LF',session:'Initial',mode:'saisie'}, saveQueue=Promise.resolve();
+const fresh=()=>({version:1,classes:[],marks:{},tarl:{},descs:defaults(),templates:{},settings:{initialPeriodTransferred:true,year:'2026-2027',academy:'',province:'',school:'',teacher:'Ali Raigat',subject:'Français',weight:65,periods:[1,2,3,4,5],theme:true}});let S=fresh(), db, current='home', ctx={classId:'',sem:1,period:2,cc:1,activity:'LF',session:'Initial',mode:'saisie'}, saveQueue=Promise.resolve();
 function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open('RiyadaNoteStandalone',1);r.onupgradeneeded=()=>r.result.createObjectStore('data');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}function readDB(){return new Promise((res,rej)=>{let r=db.transaction('data').objectStore('data').get('state');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}function save(){let snapshot=clone(S);$('#status').textContent='Enregistrement…';saveQueue=saveQueue.catch(()=>{}).then(()=>new Promise((res,rej)=>{let t=db.transaction('data','readwrite');t.objectStore('data').put(snapshot,'state');t.oncomplete=res;t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})).then(()=>$('#status').textContent='✓ Données enregistrées localement').catch(()=>{$('#status').textContent='⚠ Sauvegarde locale indisponible. Exportez une sauvegarde.'});}
-function download(name,data,type='application/octet-stream'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}function pick(accept){return new Promise(res=>{let f=$('#file');f.accept=accept;f.value='';f.onchange=()=>res(f.files[0]||null);f.oncancel=()=>res(null);f.click()})}function dialog(html){let d=$('#dlg');d.innerHTML=html+'<div class="row" style="margin-top:18px"><button class="secondary" onclick="document.querySelector(\'#dlg\').close()">Fermer</button></div>';d.showModal();return d}function note(x){alert(x)}function cls(){return S.classes.find(c=>c.id===ctx.classId)||S.classes[0]}function roster(){return cls()?.students||[]}function opt(arr,v){return arr.map(x=>`<option value="${esc(Array.isArray(x)?x[0]:x)}" ${String(Array.isArray(x)?x[0]:x)===String(v)?'selected':''}>${esc(Array.isArray(x)?x[1]:x)}</option>`).join('')}function sel(label,key,arr){return `<label>${esc(label)}<select data-ctx="${key}">${opt(arr,ctx[key])}</select></label>`}function filters(extra=''){return `<div class="toolbar">${sel('Classe','classId',S.classes.map(c=>[c.id,c.name+' · '+c.level]))}${sel('Semestre','sem',[1,2])}${sel('Période','period',[1,2,3,4,5])}${extra}</div>`}function onctx(){document.querySelectorAll('[data-ctx]').forEach(e=>e.onchange=()=>{ctx[e.dataset.ctx]=['sem','period','cc'].includes(e.dataset.ctx)?+e.value:e.value;render()})}function switchTo(p){current=p;render()}function badge(v){return `<span class="pill ${esc(v==='N/A'?'NA':v||'INC')}">${esc(v||'INC')}</span>`}function table(head,rows){return `<div class="tablewrap"><table><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`}function noClass(){return '<div class="card">Créez une classe ou importez un fichier Excel dans <button onclick="switchTo(\'classes\')">Élèves et classes</button>.</div>'}function key(type,period=ctx.period,ccn=ctx.cc,sem=ctx.sem){return [cls()?.id,sem,period,type,type==='CC'?ccn:0].join('|')}function marks(type,p=ctx.period,ccn=ctx.cc,sem=ctx.sem){return S.marks[key(type,p,ccn,sem)]||{}}function entry(type,id){let k=key(type);S.marks[k]??={};return S.marks[k][id]??={}}function rubric(type,p=ctx.period){return S.descs[cls()?.level+'|'+p+'|'+type]||null}function mastery(v,r){if(v==null)return 'N/A';if(r.a==null||r.b==null)return 'N/A';return v>=r.a?'A':v>=r.b?'B':r.c!=null&&v>=r.c?'C':'D'}function total(row,r){if(!r||!row)return null;let a=r.map(x=>num(row[x.code]));return a.every((v,i)=>v!==null&&v>=0&&v<=r[i].max)?rnd(a.reduce((a,b)=>a+b,0)):null}function aiLevel(v){return v==null?'N/A':v>=4.5?'A':v>=3.5?'B':v>=1.75?'C':'D'}function scores(id,p=ctx.period,sem=ctx.sem){let cs=[1,2,3].map(i=>total(marks('CC',p,i,sem)[id],rubric('CC',p)));let as=types.slice(1).map(t=>total(marks(t,p,0,sem)[id],rubric(t,p)));return {cs,as,cc:cs.every(x=>x!=null)?rnd(cs.reduce((a,b)=>a+b,0)/3):null,ai:as.every(x=>x!=null)?rnd(as.reduce((a,b)=>a+b,0)):null}}function finalScore(c,a){return c==null||a==null?null:rnd(c*S.settings.weight/100+a*(100-S.settings.weight)/100)}
+function download(name,data,type='application/octet-stream'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}function pick(accept){return new Promise(res=>{let f=$('#file');f.accept=accept;f.value='';f.onchange=()=>res(f.files[0]||null);f.oncancel=()=>res(null);f.click()})}function dialog(html){let d=$('#dlg');d.innerHTML=html+'<div class="row" style="margin-top:18px"><button class="secondary" onclick="document.querySelector(\'#dlg\').close()">Fermer</button></div>';d.showModal();return d}function note(x){alert(x)}function cls(){return S.classes.find(c=>c.id===ctx.classId)||S.classes[0]}function roster(){return cls()?.students||[]}function opt(arr,v){return arr.map(x=>`<option value="${esc(Array.isArray(x)?x[0]:x)}" ${String(Array.isArray(x)?x[0]:x)===String(v)?'selected':''}>${esc(Array.isArray(x)?x[1]:x)}</option>`).join('')}function sel(label,key,arr){return `<label>${esc(label)}<select data-ctx="${key}">${opt(arr,ctx[key])}</select></label>`}function filters(extra=''){return `<div class="toolbar">${sel('Classe','classId',S.classes.map(c=>[c.id,c.name+' · '+c.level]))}${sel('Semestre','sem',[1,2])}${sel('Période','period',[1,2,3,4,5])}${extra}</div>`}function onctx(){document.querySelectorAll('[data-ctx]').forEach(e=>e.onchange=()=>{ctx[e.dataset.ctx]=['sem','period','cc'].includes(e.dataset.ctx)?+e.value:e.value;if(e.dataset.ctx==="activity"&&current==="ai")aiView=ctx.activity;render()})}function switchTo(p){current=p;render()}function badge(v){return `<span class="pill ${esc(v==='N/A'?'NA':v||'INC')}">${esc(v||'INC')}</span>`}function table(head,rows){return `<div class="tablewrap"><table><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`}function noClass(){return '<div class="card">Créez une classe ou importez un fichier Excel dans <button onclick="switchTo(\'classes\')">Élèves et classes</button>.</div>'}function key(type,period=ctx.period,ccn=ctx.cc,sem=ctx.sem){return [cls()?.id,sem,period,type,type==='CC'?ccn:0].join('|')}function marks(type,p=ctx.period,ccn=ctx.cc,sem=ctx.sem){return S.marks[key(type,p,ccn,sem)]||{}}function entry(type,id){let k=key(type);S.marks[k]??={};return S.marks[k][id]??={}}function rubric(type,p=ctx.period){return S.descs[cls()?.level+'|'+p+'|'+type]||null}function mastery(v,r){if(v==null)return 'N/A';if(r.a==null||r.b==null)return 'N/A';return v>=r.a?'A':v>=r.b?'B':r.c!=null&&v>=r.c?'C':'D'}function total(row,r){if(!r||!row)return null;let a=r.map(x=>num(row[x.code]));return a.every((v,i)=>v!==null&&v>=0&&v<=r[i].max)?rnd(a.reduce((a,b)=>a+b,0)):null}function aiLevel(v){return v==null?'N/A':v>=4.5?'A':v>=3.5?'B':v>=1.75?'C':'D'}function scores(id,p=ctx.period,sem=ctx.sem){let cs=[1,2,3].map(i=>total(marks('CC',p,i,sem)[id],rubric('CC',p)));let as=types.slice(1).map(t=>total(marks(t,p,0,sem)[id],rubric(t,p)));return {cs,as,cc:cs.every(x=>x!=null)?rnd(cs.reduce((a,b)=>a+b,0)/3):null,ai:as.every(x=>x!=null)?rnd(as.reduce((a,b)=>a+b,0)):null}}function finalScore(c,a){return c==null||a==null?null:rnd(c*S.settings.weight/100+a*(100-S.settings.weight)/100)}
 // Exact decision tree supplied by the teacher. Null is unevaluated; N/A is derived only for skipped fields.
 function tarlLogic(raw){let data={},needed=null,palier=null;const get=k=>{let v=raw[k];return v===0||v===1?v:null};const ask=k=>{let v=get(k);data[k]=v;if(v===null)needed=k;return v};let a=ask('LPS');if(a===0){let b=ask('LM');if(b!==null)palier=b+1}else if(a===1){let b=ask('CPS');if(b===0)palier=2;else if(b===1){let c=ask('LPE');if(c===0)palier=3;else if(c===1){let d=ask('CPE');if(d===0)palier=3;else if(d===1){let e=ask('LP');if(e!==null)palier=4}}}}for(let k of tkeys)if(!(k in data))data[k]='N/A';return {data,needed,palier}}
 function tset(){let k=[cls()?.id,ctx.session].join('|');return S.tarl[k]??={}}function trow(id){return tset()[id]??={}}function updateT(id,k,v){let row=trow(id);row[k]=v;let result=tarlLogic(row);for(let n of tkeys){if(result.data[n]==='N/A')delete row[n]}save();render()}
@@ -20,11 +408,11 @@ function home(){return `<div class="card"><h2>Bienvenue, ${esc(S.settings.teache
 function classes(){let c=cls();return `<div class="toolbar"><button onclick="newClass()">＋ Nouvelle classe</button><button onclick="importWorkbook('classes')">📥 Importer Excel / CSV</button>${sel('Classe active','classId',S.classes.map(c=>[c.id,c.name]))}<button class="secondary" onclick="newStudent()" ${c?'':'disabled'}>＋ Élève</button></div><div class="grid"><div class="card"><h2>Classes</h2>${table(['Classe','Niveau','Effectif'],S.classes.map(x=>[`<button class="secondary" onclick="ctx.classId='${x.id}';render()">${esc(x.name)}</button>`,esc(x.level),x.students.length]))}</div><div class="card"><h2>Liste des élèves ${c?'· '+esc(c.name):''}</h2>${table(['N°','Code Massar','Nom complet','Action'],roster().map((s,i)=>[i+1,esc(s.code),`<span dir="auto">${esc(s.name)}</span>`,`<button class="secondary" onclick="editStudent('${s.id}')">Modifier</button>`]))}</div></div>`}function newClass(){let d=dialog(`<h2>Nouvelle classe</h2><form id="newC" class="formgrid"><label>Classe<input name="name" required placeholder="3AC-1"></label><label>Niveau<select name="level">${opt(levels,'3AC')}</select></label><button>Créer</button></form>`);d.querySelector('form').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);let c={id:uid(),name:f.get('name').trim(),level:f.get('level'),students:[]};S.classes.push(c);ctx.classId=c.id;save();d.close();render()}}function newStudent(){editStudent(null)}function editStudent(id){let c=cls();if(!c)return;let s=c.students.find(x=>x.id===id);let d=dialog(`<h2>${s?'Modifier':'Ajouter'} un élève</h2><form class="formgrid"><label>Code Massar<input name="code" required value="${esc(s?.code)}"></label><label>Nom complet<input name="name" required dir="auto" value="${esc(s?.name)}"></label><button>Enregistrer</button></form>`);d.querySelector('form').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),code=f.get('code').trim().toUpperCase(),name=f.get('name').trim();if(c.students.some(x=>x.id!==id&&x.code===code))return note('Code Massar déjà présent.');if(s)Object.assign(s,{code,name});else c.students.push({id:uid(),code,name});save();d.close();render()}}
 function desc(){return `<div class="card"><h2>Référentiel des barèmes</h2><p>Barèmes CC et AI disponibles pour les périodes 1 et 2 du premier semestre. Les autres périodes doivent être validées manuellement. PD /5 sans seuil détaillé fourni.</p><button onclick="editRubric()">＋ Ajouter / modifier un descriptif</button><button class="secondary" onclick="importRubrics()">Importer JSON</button></div>${table(['Niveau','Période','Évaluation','Compétences','Total','Action'],Object.entries(S.descs).map(([k,r])=>{let [l,p,t]=k.split('|');return [l,p,t,esc(r.map(x=>x.code+' /'+x.max).join(' · ')),rnd(r.reduce((a,b)=>a+b.max,0)),`<button class="secondary" onclick="editRubric('${esc(k)}')">Modifier</button>`]}))}`}function editRubric(k){let [l,p,t]=(k||'1AC|1|CC').split('|'),r=S.descs[k]||[];let d=dialog(`<h2>Descriptif — barèmes et seuils minimums</h2><form><div class="formgrid"><label>Niveau<select name="level">${opt(levels,l)}</select></label><label>Période<select name="period">${opt([1,2,3,4,5],p)}</select></label><label>Type<select name="type">${opt(types,t)}</select></label></div><p>Une ligne par compétence : code ; maximum ; minimum A ; minimum B ; minimum C. Laisser un seuil vide si non défini. D en dessous de C (ou B si C absent).</p><textarea name="rows" rows="10" style="width:100%" required>${esc(r.map(x=>[x.code,x.max,x.a??'',x.b??'',x.c??''].join(';')).join('\n'))}</textarea><button>Valider le descriptif</button></form>`);d.querySelector('form').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target);try{let a=f.get('rows').trim().split(/\n/).map(line=>{let [code,m,a,b,c]=line.split(';').map(x=>x.trim());return mk(code,num(m),num(a),num(b),num(c))});validateRubric(a,f.get('type'));S.descs[[f.get('level'),f.get('period'),f.get('type')].join('|')]=a;save();d.close();render()}catch(err){note(err.message)}}}function validateRubric(a,t){if(!a.length||new Set(a.map(x=>x.code)).size!==a.length||a.some(x=>!x.code||!Number.isFinite(x.max)||x.max<=0||[x.a,x.b,x.c].some(v=>v!=null&&(!Number.isFinite(v)||v<0||v>x.max))||(x.a!=null&&x.b!=null&&x.a<x.b)||(x.b!=null&&x.c!=null&&x.b<x.c))||Math.abs(a.reduce((s,x)=>s+x.max,0)-(t==='CC'?20:5))>1e-8)throw Error('Codes uniques, seuils décroissants et total '+(t==='CC'?20:5)+' requis.')}async function importRubrics(){let f=await pick('.json');if(!f)return;try{let j=JSON.parse(await f.text());for(let [k,r] of Object.entries(j)){let [l,p,t]=k.split('|');if(!levels.includes(l)||![1,2,3,4,5].includes(+p)||!types.includes(t))throw Error('Clé de descriptif invalide');validateRubric(r,t)}Object.assign(S.descs,j);save();render()}catch(e){note(e.message)}}
 function gradePage(t){if(!cls())return noClass();let r=rubric(t),acts=t==='CC'?sel('Contrôle','cc',[1,2,3]):sel('Activité','activity',[['LF','Lecture fluence'],['CO','Compréhension orale'],['PO','Production orale'],['PD','Participation et devoirs']]);return filters(acts)+`<div class="toolbar"><button onclick="importWorkbook('${t}')">📥 Importer le classeur</button><button onclick="exportTemplate('${t}')">📤 Exporter le classeur rempli</button><button class="secondary" onclick="window.print()">Imprimer / PDF</button><span class="muted">${esc(templateFor(t)?.name||'Aucun modèle associé')}</span></div>`+(r?`<div class="card"><h2>${esc(t)} · ${esc(cls().name)} · P${ctx.period}</h2><p>Notes par compétence. Entrée passe à la cellule suivante. Une note vide reste incomplète.</p>${table(['N°','Code Massar','Nom',...r.map(x=>x.code+' /'+x.max),'Total','Maîtrise'],roster().map((s,i)=>{let row=marks(t)[s.id]||{},v=total(row,r);return [i+1,esc(s.code),esc(s.name),...r.map(x=>`<input type="number" step="0.25" min="0" max="${x.max}" data-mark="${esc(t)}" data-id="${s.id}" data-code="${esc(x.code)}" value="${esc(row[x.code]??'')}">`),`<strong id="total-${s.id}">${fmt(v)}</strong>`,`<span id="level-${s.id}">${t==='CC'?badge(v===null?'INC':'✓'):badge(aiLevel(v))}</span>`]}))}</div>`:`<div class="warn">Aucun descriptif validé pour ce niveau, cette période et cette évaluation. Ajoutez le barème dans Descriptifs.</div>`)}
-function bindInputs(){let ins=[...document.querySelectorAll('[data-mark],[data-lf]')];ins.forEach((e,i)=>{e.onchange=()=>{let t=e.dataset.mark||'LF',id=e.dataset.id,k=e.dataset.code||e.dataset.lf,v=num(e.value),r=rubric(t),max=e.dataset.mark?Number(e.max):Infinity;if(e.value!==''&&(v==null||v<0||v>max||v*4%1!==0)){note('Note invalide. Respectez le barème et le pas de 0,25.');e.value=marks(t)[id]?.[k]??'';return}let row=entry(t,id);if(t==='CC')writeLivretCCNote({id},k,v);else if(v===null)delete row[k];else row[k]=v;if(t==='LF'&&ctx.period===2&&k==='MOTS'&&v!==null){let a={'1AC':[60,51,42],'2AC':[80,68,56],'3AC':[100,85,70]}[cls().level];row['LF2.1']=v>=a[0]?2:v>=a[1]?1.5:v>=a[2]?1:.5;let z=ins.find(el=>el.dataset.id===id&&el.dataset.code==='LF2.1');if(z)z.value=row['LF2.1']}if(t==='LF'&&ctx.period===2&&k==='ERREURS'&&v!==null){row['LF1.1']=v<=3?1:v<=6?.75:v<=9?.5:.25;let z=ins.find(el=>el.dataset.id===id&&el.dataset.code==='LF1.1');if(z)z.value=row['LF1.1']}let totalEl=document.getElementById('total-'+id),lev=document.getElementById('level-'+id),sum=total(t==='CC'?marks('CC')[id]:row,r);if(totalEl)totalEl.textContent=fmt(sum);if(lev)lev.innerHTML=badge(t==='CC'?(sum===null?'INC':'✓'):aiLevel(sum));save()};e.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();e.blur();ins[i+1]?.focus();ins[i+1]?.select()}}})}
+function bindInputs(){let ins=[...document.querySelectorAll('[data-mark],[data-lf]')];ins.forEach((e,i)=>{e.onchange=()=>{let t=e.dataset.mark||'LF',id=e.dataset.id,k=e.dataset.code||e.dataset.lf,v=num(e.value),r=rubric(t),max=e.dataset.mark?Number(e.max):Infinity;if(e.value!==''&&(v==null||v<0||v>max||v*4%1!==0)){note('Note invalide. Respectez le barème et le pas de 0,25.');e.value=marks(t)[id]?.[k]??'';return}if(aiTypes.includes(t)&&v!==null&&aiInputs(id)[t]!=null)setAINote(id,t,null);let row=entry(t,id);if(t==='CC')writeLivretCCNote({id},k,v);else if(v===null)delete row[k];else row[k]=v;if(t==='LF'&&ctx.period===2&&k==='MOTS'&&v!==null){let a={'1AC':[60,51,42],'2AC':[80,68,56],'3AC':[100,85,70]}[cls().level];row['LF2.1']=v>=a[0]?2:v>=a[1]?1.5:v>=a[2]?1:.5;let z=ins.find(el=>el.dataset.id===id&&el.dataset.code==='LF2.1');if(z)z.value=row['LF2.1']}if(t==='LF'&&ctx.period===2&&k==='ERREURS'&&v!==null){row['LF1.1']=v<=3?1:v<=6?.75:v<=9?.5:.25;let z=ins.find(el=>el.dataset.id===id&&el.dataset.code==='LF1.1');if(z)z.value=row['LF1.1']}let totalEl=document.getElementById('total-'+id),lev=document.getElementById('level-'+id),sum=total(t==='CC'?marks('CC')[id]:row,r);if(totalEl)totalEl.textContent=fmt(sum);if(lev)lev.innerHTML=badge(t==='CC'?(sum===null?'INC':'✓'):aiLevel(sum));save()};e.onkeydown=ev=>{if(ev.key==='Enter'){ev.preventDefault();e.blur();ins[i+1]?.focus();ins[i+1]?.select()}}})}
 function tarl(){if(!cls())return noClass();let rs=roster(),set=tset(),done=rs.filter(s=>tarlLogic(set[s.id]||{}).palier!==null).length;return `<div class="toolbar">${sel('Classe','classId',S.classes.map(c=>[c.id,c.name]))}${sel('Évaluation','session',['Initial','Final','Intermédiaire'])}${sel('Mode','mode',[['saisie','Saisie des résultats'],['analyse','Analyse des résultats']])}<button onclick="importWorkbook('TARL')">📥 Importer Excel</button><button onclick="exportTemplate('TARL')">📤 Exporter Excel original</button></div><div class="grid">${statCard('Effectif',rs.length)}${statCard('Terminés',done)}${statCard('Progression',rs.length?Math.round(done/rs.length*100)+' %':'0 %')}</div><div class="card"><h2>Tests de positionnement – Français</h2><p>0 : non validé · 1 : validé · N/A : non applicable ou réponse à compléter (cellule bleue). Le palier est calculé seulement lorsque le parcours est terminé.</p>${table(['N°','Code Massar','Nom complet',...tkeys,'Palier'],rs.map((s,i)=>{let r=tarlLogic(set[s.id]||{});return [i+1,esc(s.code),esc(s.name),...tkeys.map(k=>{let v=r.data[k],editable=v!=='N/A'&&ctx.mode==='saisie';return `<button class="tarlcell ${v===1?'val1':v===0?'val0':''}" ${editable?'':'disabled'} onclick="tarlClick('${s.id}','${k}')">${v===null?'N/A':v}</button>`}),r.palier?badge('P'+r.palier):badge('INC')]}))}</div>${tarlStats()}`}function tarlClick(id,k){let row=trow(id),d=dialog(`<h2>${esc(k)} — ${esc(roster().find(s=>s.id===id)?.name)}</h2><div class="row"><button class="val1" id="yes">1 · Validé</button><button class="val0" id="no">0 · Non validé</button><button class="secondary" id="clear">Effacer</button></div>`);for(let [a,v] of [['yes',1],['no',0],['clear',null]])d.querySelector('#'+a).onclick=()=>{d.close();updateT(id,k,v)}}function statCard(n,v){return `<div class="card"><div class="muted">${esc(n)}</div><div class="stat">${esc(v)}</div></div>`}function bars(title,items,total){return `<div class="card"><h2>${esc(title)}</h2>${items.map(([l,n,c])=>`<div class="barrow"><b>${esc(l)}</b><div class="bar"><i style="width:${total?100*n/total:0}%;--accent:${c}"></i></div><strong>${n} (${total?Math.round(100*n/total):0}%)</strong></div>`).join('')}</div>`}function tarlStats(){let ss=roster(),rows=ss.map(s=>tarlLogic(tset()[s.id]||{})),done=rows.filter(r=>r.palier).length,colors=['#ef4444','#f59e0b','#06b6d4','#16a34a'];return `<div class="grid">${bars('Répartition des paliers',[1,2,3,4].map((n,i)=>['Palier '+n,rows.filter(r=>r.palier===n).length,colors[i]]),done)}<div class="card"><h2>Maîtrise par compétence</h2>${table(['Compétence','Validés','Non validés','N/A','% validés'],tkeys.map(k=>{let a=rows.filter(r=>r.data[k]===1).length,b=rows.filter(r=>r.data[k]===0).length;return [k,a,b,ss.length-a-b,a+b?Math.round(100*a/(a+b))+' %':'—']}))}</div></div><div class="card"><h2>Comparaison initial / final</h2>${table(['Palier','Initial','Final'],[1,2,3,4].map(n=>['P'+n,...['Initial','Final'].map(q=>ss.filter(s=>tarlLogic(S.tarl[cls().id+'|'+q]?.[s.id]||{}).palier===n).length)]))}<button onclick="window.print()">Imprimer les statistiques / PDF</button></div>`}
-function livret(){if(!cls())return noClass();let r=rubric('CC'),s=roster();return filters(sel('Contrôle','cc',[1,2,3]))+`<div class="toolbar"><button onclick="importWorkbook('LIVRET')">📥 Importer livret officiel</button><button onclick="exportTemplate('LIVRET')">📤 Exporter livret rempli</button><span class="muted">${esc(templateFor('LIVRET')?.name||'Aucun modèle associé')}</span></div><div class="card"><h2>Report des compétences</h2>${r?table(['Code Massar','Élève',...r.map(x=>x.code),...types.slice(1)],s.map(x=>[esc(x.code),esc(x.name),...r.map(y=>badge(mastery(num(marks('CC')[x.id]?.[y.code]),y))),...types.slice(1).map(t=>badge(aiLevel(total(marks(t)[x.id],rubric(t)))))])):'<p>Descriptif CC manquant pour cette période.</p>'}</div>`}function releve(){if(!cls())return noClass();let rs=roster(),rows=rs.map(s=>({s,...scores(s.id)}));let completed=rows.map(x=>finalScore(x.cc,x.ai)).filter(x=>x!=null);return filters()+`<div class="warn">Moyenne provisoire : ${S.settings.weight}% CC + ${100-S.settings.weight}% AI. Trois CC et quatre activités nécessaires. Le rattachement des périodes au semestre reste à confirmer.</div><div class="grid">${statCard('Effectif',rs.length)}${statCard('Résultats complets',completed.length)}${statCard('Moyenne',completed.length?fmt(completed.reduce((a,b)=>a+b,0)/completed.length):'—')}</div><div class="toolbar"><button onclick="importWorkbook('RELEVE')">Importer modèle Excel</button><button onclick="exportTemplate('RELEVE')">Exporter modèle rempli</button><button class="secondary" onclick="window.print()">PDF / Imprimer</button></div>${table(['Code Massar','Élève','CC1 /20','CC2 /20','CC3 /20','Moy. CC','LF','CO','PO','PD','AI /20','Moyenne /20'],rows.map(x=>[esc(x.s.code),esc(x.s.name),...x.cs.map(fmt),fmt(x.cc),...x.as.map(fmt),fmt(x.ai),fmt(finalScore(x.cc,x.ai))]))}`}
+function livret(){if(!cls())return noClass();let r=rubric('CC'),s=roster();return filters()+`<div class="toolbar"><button onclick="importWorkbook('LIVRET')">📥 Importer livret officiel</button><button onclick="exportTemplate('LIVRET')">📤 Exporter livret rempli</button><span class="muted">${esc(templateFor('LIVRET')?.name||'Aucun modèle associé')}</span></div><div class="card"><h2>Report des compétences</h2>${r?table(['Code Massar','Élève',...r.map(x=>x.code),...types.slice(1)],s.map(x=>[esc(x.code),esc(x.name),...r.map(y=>badge(mastery(num(marks('CC')[x.id]?.[y.code]),y))),...types.slice(1).map(t=>badge(aiLevel(activityNote(x.id,t))))])):'<p>Descriptif CC manquant pour cette période.</p>'}</div>`}function releve(){if(!cls())return noClass();let rs=roster(),rows=rs.map(s=>({s,...scores(s.id)}));let completed=rows.map(x=>finalScore(x.cc,x.ai)).filter(x=>x!=null);return filters()+`<div class="warn">Moyenne provisoire : ${S.settings.weight}% CC + ${100-S.settings.weight}% AI. Trois CC et quatre activités nécessaires. Le rattachement des périodes au semestre reste à confirmer.</div><div class="grid">${statCard('Effectif',rs.length)}${statCard('Résultats complets',completed.length)}${statCard('Moyenne',completed.length?fmt(completed.reduce((a,b)=>a+b,0)/completed.length):'—')}</div><div class="toolbar"><button onclick="importWorkbook('RELEVE')">Importer modèle Excel</button><button onclick="exportTemplate('RELEVE')">Exporter modèle rempli</button><button class="secondary" onclick="window.print()">PDF / Imprimer</button></div>${table(['Code Massar','Élève','CC1 /20','CC2 /20','CC3 /20','Moy. CC','LF','CO','PO','PD','AI /20','Moyenne /20'],rows.map(x=>[esc(x.s.code),esc(x.s.name),...x.cs.map(fmt),fmt(x.cc),...x.as.map(fmt),fmt(x.ai),fmt(finalScore(x.cc,x.ai))]))}`}
 function stats(){if(!cls())return noClass();let a=roster().map(s=>scores(s.id)),complete=a.map(x=>finalScore(x.cc,x.ai)).filter(v=>v!=null),r=rubric('CC');return filters(sel('Contrôle analysé','cc',[1,2,3]))+`<div class="grid">${statCard('Élèves',a.length)}${statCard('Résultats complets',complete.length)}${statCard('Moyenne',complete.length?fmt(complete.reduce((a,b)=>a+b,0)/complete.length):'—')}</div><div class="grid">${(r||[]).map(x=>{let vs=roster().map(s=>mastery(num(marks('CC')[s.id]?.[x.code]),x));return bars(x.code,['A','B','C','D','N/A'].map((k,i)=>[k,vs.filter(v=>v===k).length,['#16a34a','#0891b2','#f59e0b','#ef4444','#94a3b8'][i]]),vs.length)}).join('')}</div><button onclick="window.print()">Exporter PDF / Imprimer</button>`}function search(){return `<div class="toolbar"><label>Nom ou code Massar<input id="query" placeholder="Rechercher…" oninput="searchResult()"></label></div><div id="results"></div>`}function searchResult(){let q=$('#query').value.toLowerCase().trim();$('#results').innerHTML=q?S.classes.flatMap(c=>c.students.filter(s=>(s.name+' '+s.code).toLowerCase().includes(q)).map(s=>`<div class="card"><h2>${esc(s.name)}</h2><p>${esc(s.code)} · ${esc(c.name)}</p><button onclick="ctx.classId='${c.id}';switchTo('releve')">Consulter le relevé de la classe</button><p>TaRL initial : ${tarlLogic(S.tarl[c.id+'|Initial']?.[s.id]||{}).palier??'—'} · final : ${tarlLogic(S.tarl[c.id+'|Final']?.[s.id]||{}).palier??'—'}</p></div>`)).join('')||'<p>Aucun élève trouvé.</p>':''}
-function settings(){return `<div class="card"><h2>Informations générales</h2><form onsubmit="saveSettings(event)" class="formgrid">${[['academy','Académie (AREF)'],['province','Direction provinciale'],['school','Établissement'],['year','Année scolaire'],['teacher','Enseignant'],['subject','Matière']].map(([k,n])=>`<label>${n}<input name="${k}" value="${esc(S.settings[k])}"></label>`).join('')}<label>Coefficient CC (%)<input name="weight" type="number" min="0" max="100" value="${S.settings.weight}"></label><button>Enregistrer</button></form></div><div class="card"><h2>Sauvegarde et restauration</h2><p>Les données sont enregistrées dans IndexedDB. Conservez une sauvegarde externe : l'effacement des données du navigateur peut supprimer le stockage.</p><button onclick="backup()">💾 Télécharger la sauvegarde complète</button> <button class="secondary" onclick="restore()">📂 Restaurer</button></div>`}function saveSettings(e){e.preventDefault();let f=new FormData(e.target);for(let [k,v] of f)S.settings[k]=k==='weight'?+v:v;save();render()}function backup(){download('RiyadaNote-sauvegarde-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(S),'application/json')}async function restore(){let f=await pick('.json');if(!f)return;try{let a=JSON.parse(await f.text());if(a.version!==1||!Array.isArray(a.classes)||!a.marks||!a.tarl||!a.descs||!a.settings||!a.templates)throw Error('Sauvegarde incompatible.');if(!confirm('Remplacer les données actuelles par cette sauvegarde ?'))return;S=a;migrateFirstPeriod(S);save();render()}catch(e){note(e.message)}}
+function settings(){return `<div class="card"><h2>Informations générales</h2><form onsubmit="saveSettings(event)" class="formgrid">${[['academy','Académie (AREF)'],['province','Direction provinciale'],['school','Établissement'],['year','Année scolaire'],['teacher','Enseignant'],['subject','Matière']].map(([k,n])=>`<label>${n}<input name="${k}" value="${esc(S.settings[k])}"></label>`).join('')}<label>Coefficient CC (%)<input name="weight" type="number" min="0" max="100" value="${S.settings.weight}"></label><button>Enregistrer</button></form></div><div class="card"><h2>Sauvegarde et restauration</h2><p>Les données sont enregistrées dans IndexedDB. Conservez une sauvegarde externe : l'effacement des données du navigateur peut supprimer le stockage.</p><button onclick="backup()">💾 Télécharger la sauvegarde complète</button> <button class="secondary" onclick="restore()">📂 Restaurer</button></div>`}function saveSettings(e){e.preventDefault();let f=new FormData(e.target);for(let [k,v] of f)S.settings[k]=k==='weight'?+v:v;save();render()}function backup(){download('RiyadaNote-sauvegarde-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(S),'application/json')}async function restore(){let f=await pick('.json');if(!f)return;try{let a=JSON.parse(await f.text());if(a.version!==1||!Array.isArray(a.classes)||!a.marks||!a.tarl||!a.descs||!a.settings||!a.templates)throw Error('Sauvegarde incompatible.');if(!confirm('Remplacer les données actuelles par cette sauvegarde ?'))return;S=a;analyzedLivrets=clone(S.savedAnalyzedLivrets||[]);analyzedLivretIndex=0;migrateFirstPeriod(S);save();render()}catch(e){note(e.message)}}
 // Offline XLSX round-trip: preserve every archive member, patch only selected worksheet cells.
 const te=new TextEncoder(),td=new TextDecoder(),XNS='http://schemas.openxmlformats.org/spreadsheetml/2006/main';
 function xml(b){let d=new DOMParser().parseFromString(td.decode(b),'application/xml');if(d.getElementsByTagName('parsererror').length)throw Error('XML Excel illisible');return d}const els=(d,n)=>Array.from(d.getElementsByTagNameNS('*',n)), direct=(e,n)=>Array.from(e.children).find(c=>c.localName===n), colOf=s=>String(s).match(/^[A-Z]+/)?.[0]||'', rowOf=s=>Number(String(s).match(/\d+$/)?.[0]), colNum=s=>[...s].reduce((a,c)=>a*26+c.charCodeAt(0)-64,0);function colName(n){let s='';for(;n;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s}function b64(a){let chunks=[];for(let i=0;i<a.length;i+=32768)chunks.push(String.fromCharCode(...a.subarray(i,i+32768)));return btoa(chunks.join(''))}function un64(a){return Uint8Array.from(atob(a),c=>c.charCodeAt(0))}
@@ -37,7 +425,7 @@ function templateKey(t){return t==='TARL'?[cls()?.id,'TARL',ctx.session].join('|
 function guess(row,aliases){let a=aliases.map(norm);return Object.keys(row).find(k=>a.includes(norm(row[k])))||''}function autoHeader(rows){let best=1,max=-1;for(let [i,r] of rows){if(i>40)continue;let score=0;for(let v of Object.values(r)){let n=norm(v);if(['CODEMASSAR','MASSAR','CODEELEVE','NUMEROMASSAR','NOMETPRENOM','NOMCOMPLET','NOMPRENOM','NOM','PRENOM','LPS','LM','CPS','LPE','CPE','PALIER'].includes(n))score++}if(score>max){best=i;max=score}}return best}
 function csvParse(s){let sep=s.split(/\r?\n/)[0].includes(';')?';':',',out=[],row=[],v='',q=false;for(let i=0;i<s.length;i++){let c=s[i];if(c==='"'){if(q&&s[i+1]==='"'){v+='"';i++}else q=!q}else if(c===sep&&!q){row.push(v);v=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&s[i+1]==='\n')i++;row.push(v);out.push(row);row=[];v=''}else v+=c}if(v||row.length){row.push(v);out.push(row)}return new Map(out.map((r,i)=>[i+1,Object.fromEntries(r.map((v,j)=>[colName(j+1),v]))]))}
 async function importWorkbook(t){if(t!=='classes'&&!cls())return note('Créez une classe.');if(types.includes(t)&&!rubric(t))return note('Ajoutez d’abord le descriptif correspondant.');let f=await pick(t==='classes'?'.xlsx,.csv':'.xlsx');if(!f)return;try{let bytes=new Uint8Array(await f.arrayBuffer()),book=f.name.toLowerCase().endsWith('.csv')?null:await openBook(bytes),sheet=book?book.sheets[0]?.path:'CSV',rows=book?readSheet(book,sheet).rows:csvParse(td.decode(bytes));if(!rows)throw Error('Aucune feuille trouvée.');let header=autoHeader(rows);let d=dialog(`<h2>Importer ${esc(f.name)}</h2><p>Vérifiez la feuille, la ligne des en-têtes et les correspondances. Les valeurs existantes ne remplacent pas les notes déjà enregistrées en cas de conflit.</p><div class="formgrid"><label>Feuille<select id="sheetpick">${opt(book?book.sheets.map(s=>[s.path,s.name]):['CSV'],sheet)}</select></label><label>Ligne des en-têtes<input type="number" min="1" id="headrow" value="${header}"></label>${t==='classes'?`<label>Classe à créer / compléter<input id="classname" value="${esc(cls()?.name||f.name.replace(/\.[^.]+$/,''))}"></label><label>Niveau<select id="classlevel">${opt(levels,cls()?.level||'3AC')}</select></label>`:''}</div><div id="mapping"></div><div class="row"><button id="confirmImport">Importer les données</button></div>`);let mapping={};function draw(){sheet=d.querySelector('#sheetpick').value;rows=book?readSheet(book,sheet).rows:rows;header=+d.querySelector('#headrow').value;let h=rows.get(header)||{},cols=[...new Set([...Object.keys(h),...Array.from(rows.values()).slice(0,40).flatMap(x=>Object.keys(x))])].sort((a,b)=>colNum(a)-colNum(b)),fields=['CODE','NOM',...fieldList(t)],aliases={CODE:['Code Massar','Massar','Code élève','Numéro Massar','Identifiant','Code'],NOM:['Nom complet','Nom et prénom','Nom prénom','Nom','Prénom et nom','Nom de l’élève'],TOTAL:['Total','Note','Note sur 20','Note sur 5','Note /20','Note /5'],NIVEAU:['Niveau','Maîtrise','Niveau de maîtrise'],PALIER:['Palier','Niveau']};d.querySelector('#mapping').innerHTML=`<p>Colonnes de la feuille (les en-têtes peuvent être adaptés manuellement).</p><div class="formgrid">${fields.map(k=>{let g=guess(h,aliases[k]||[k])||Object.keys(h).find(c=>norm(h[c]).startsWith(norm(k))&&norm(k).length>=3)||'';return `<label>${esc(k)}<select data-map="${esc(k)}">${opt([['','— Ne pas utiliser —'],...cols.map(c=>[c,c+' — '+(h[c]??'')])],g)}</select></label>`}).join('')}</div><p>Premières lignes sous les en-têtes</p>${table(cols.slice(0,12),[...rows].filter(([i])=>i>header).slice(0,4).map(([i,r])=>cols.slice(0,12).map(c=>esc(r[c]??''))))}`};d.querySelector('#sheetpick').onchange=()=>{header=autoHeader(readSheet(book,d.querySelector('#sheetpick').value).rows);d.querySelector('#headrow').value=header;draw()};d.querySelector('#headrow').onchange=draw;draw();d.querySelector('#confirmImport').onclick=()=>{try{mapping=Object.fromEntries([...d.querySelectorAll('[data-map]')].map(e=>[e.dataset.map,e.value]));if(!mapping.CODE)throw Error('La colonne Code Massar est obligatoire.');if(new Set(Object.values(mapping).filter(Boolean)).size!==Object.values(mapping).filter(Boolean).length)throw Error('Chaque champ doit avoir une colonne distincte.');let c=cls();if(t==='classes'){let name=d.querySelector('#classname').value.trim(),level=d.querySelector('#classlevel').value;if(!name||!mapping.NOM)throw Error('Classe et colonne nom obligatoires.');c=S.classes.find(x=>x.name===name&&x.level===level);if(!c){c={id:uid(),name,level,students:[]};S.classes.push(c)}ctx.classId=c.id}let refs={},count=0,conflicts=0,invalid=0;for(let [i,r] of rows){if(i<=header)continue;let code=String(r[mapping.CODE]??'').trim().toUpperCase();if(!/^[A-Z][0-9]{6,12}$/.test(code))continue;if(refs[code]){invalid++;continue}refs[code]=i;let s=c.students.find(x=>x.code===code),name=String(r[mapping.NOM]??'').trim();if(!s&&name){s={id:uid(),code,name};c.students.push(s)}if(!s){invalid++;continue}count++;if(t==='TARL'){let raw=trow(s.id);for(let k of tkeys){let v=num(r[mapping[k]]);if(v!==0&&v!==1)continue;if(raw[k]!=null&&raw[k]!==v){conflicts++;continue}raw[k]=v}let result=tarlLogic(raw),imported=num(r[mapping.PALIER]);if(imported!=null&&imported!==result.palier)conflicts++;for(let k of tkeys){if(result.data[k]==='N/A'&&raw[k]!=null){invalid++;delete raw[k]}}}else if(types.includes(t)){let row=entry(t,s.id);for(let field of rubric(t)){let val=num(r[mapping[field.code]]);if(val==null)continue;if(val<0||val>field.max||val*4%1!==0){invalid++;continue}if(row[field.code]!=null&&row[field.code]!==val){conflicts++;continue}row[field.code]=val}if(t==='LF')for(let k of ['MOTS','ERREURS']){let v=num(r[mapping[k]]);if(v!=null&&v>=0&&Number.isInteger(v)){if(row[k]!=null&&row[k]!==v)conflicts++;else row[k]=v}}}}if(book&&t!=='classes')S.templates[templateKey(t)]={name:f.name,bytes:b64(bytes),sheet,mapping,refs};save();d.close();render();note(`${count} élèves reconnus. ${conflicts} conflits / paliers différents, ${invalid} valeurs ou lignes non retenues. Les notes locales existantes sont conservées.`)}catch(e){note(e.message)}}}catch(e){note('Import impossible : '+e.message)}}
-function exportValues(t,s){if(t==='TARL'){let r=tarlLogic(tset()[s.id]||{});return {...Object.fromEntries(tkeys.map(k=>[k,r.data[k]??'N/A'])),PALIER:r.palier}}if(t==='LIVRET'){let r=rubric('CC')||[];return {...Object.fromEntries(r.map(x=>[x.code,mastery(num(marks('CC')[s.id]?.[x.code]),x)])),...Object.fromEntries(types.slice(1).map(t=>[t,aiLevel(total(marks(t)[s.id],rubric(t)))]))}}if(t==='RELEVE'){let x=scores(s.id);return {CC1:x.cs[0],CC2:x.cs[1],CC3:x.cs[2],CC:x.cc,LF:x.as[0],CO:x.as[1],PO:x.as[2],PD:x.as[3],AI:x.ai,MOYENNE:finalScore(x.cc,x.ai)}}let row=marks(t)[s.id]||{},v=total(row,rubric(t));return {...row,TOTAL:v,NIVEAU:t==='CC'?null:aiLevel(v)}}
+function exportValues(t,s){if(t==='TARL'){let r=tarlLogic(tset()[s.id]||{});return {...Object.fromEntries(tkeys.map(k=>[k,r.data[k]??'N/A'])),PALIER:r.palier}}if(t==='LIVRET'){let r=rubric('CC')||[];return {...Object.fromEntries(r.map(x=>[x.code,mastery(num(marks('CC')[s.id]?.[x.code]),x)])),...Object.fromEntries(types.slice(1).map(t=>[t,aiLevel(activityNote(s.id,t))]))}}if(t==='RELEVE'){let x=scores(s.id);return {CC1:x.cs[0],CC2:x.cs[1],CC3:x.cs[2],CC:x.cc,LF:x.as[0],CO:x.as[1],PO:x.as[2],PD:x.as[3],AI:x.ai,MOYENNE:finalScore(x.cc,x.ai)}}let row=marks(t)[s.id]||{},v=total(row,rubric(t));return {...row,TOTAL:v,NIVEAU:t==='CC'?null:aiLevel(v)}}
 async function exportTemplate(t){let m=templateFor(t);if(!m)return note('Importez d’abord le classeur officiel et associez ses colonnes.');try{let book=await openBook(un64(m.bytes)),{doc}=readSheet(book,m.sheet),skip=0,count=0;for(let s of roster()){let row=m.refs[s.code];if(!row)continue;let data=exportValues(t,s);for(let [k,col] of Object.entries(m.mapping)){if(!col||['CODE','NOM'].includes(k)||data[k]==null||data[k]==='')continue;let b=patchCell(doc,row,col,data[k]);if(b===false)skip++;else count++}}book.files.set(m.sheet,te.encode(new XMLSerializer().serializeToString(doc)));let blob=zip(book.files),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=m.name.replace(/\.xlsx$/i,'')+'_rempli.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);note(`${count} cellules renseignées ; ${skip} cellules contenant des formules conservées. Vérifiez le résultat dans Excel.`)}catch(e){note('Export impossible : '+e.message)}}
 // Preserve imported answers downstream of an unanswered applicable step, without calculating a premature palier.
 const baseTarlLogic=tarlLogic;tarlLogic=function(raw){let r=baseTarlLogic(raw);if(r.needed!==null){let branch=raw.LPS;for(const k of tkeys){if(r.data[k]!=='N/A'||!(raw[k]===0||raw[k]===1))continue;if(branch===1&&k==='LM'||branch===0&&k!=='LM')continue;r.data[k]=raw[k]}}return r};
@@ -107,21 +495,21 @@ function linkDescriptorDoc(id){let d=S.descriptorDocs?.[id];if(!d)return;let a=d
 function removeDescriptorDocument(id){if(!S.descriptorDocs?.[id]||!confirm('Retirer ce document de la bibliothèque ? Les barèmes et notes restent conservés.'))return;S.archivedDescriptorDocs??={};S.archivedDescriptorDocs[id]=S.descriptorDocs[id];delete S.descriptorDocs[id];save();render()}
 function restoreDescriptorDocument(id){if(!S.archivedDescriptorDocs?.[id])return;S.descriptorDocs??={};S.descriptorDocs[id]=S.archivedDescriptorDocs[id];delete S.archivedDescriptorDocs[id];save();render()}
 const descV4=desc;desc=function(){return `<div class="card"><h2>Bibliothèque des descriptifs DP</h2><p>Importez plusieurs PDF ou Word. Le niveau et la période sont proposés d'après le nom du fichier ou le texte Word. Validez ensuite le tableau des compétences.</p><button onclick="importDescriptorDocs()">📥 Importer des descriptifs PDF / Word</button>${table(['Document','Niveau','Période','État','Action'],Object.entries(S.descriptorDocs||{}).map(([id,d])=>[esc(d.name),esc(d.meta.level||'À vérifier'),d.meta.period||'À vérifier',d.linked&&S.descs[d.linked]?'Grille associée':'À vérifier',`<button class="secondary" onclick="viewDescriptorDoc('${id}')">Ouvrir</button> <button onclick="linkDescriptorDoc('${id}')">Associer</button> <button style="background:#dc2626" onclick="removeDescriptorDocument('${id}')">Supprimer</button>`]))}${Object.keys(S.archivedDescriptorDocs||{}).length?'<h3>Documents archivés</h3>'+table(['Document','Action'],Object.entries(S.archivedDescriptorDocs).map(([id,d])=>[esc(d.name),`<button onclick="restoreDescriptorDocument('${id}')">Restaurer</button> <button style="background:#c64e60" onclick="deleteArchivedDocument('${id}')">Supprimer définitivement</button>`])):''}</div>`+descV4()};
-let aiView='menu';const aiTypes=['PD','CO','LF','PO'];function aiPeriodRow(id){let a=aiTypes.map(t=>total(marks(t)[id],rubric(t)));return {a,total:a.every(x=>x!==null)?rnd(a.reduce((s,v)=>s+v,0)):ctx.sem===1&&!aiTypes.some(t=>Object.keys(marks(t)[id]||{}).length)?storedMassarScore(cls()?.id,id,'AI'):null}}function aiStatus(a){return a.every(x=>x===null)?'N/A':a.some(x=>x===null)?'INC':'Complet'}
+let aiView='menu';const aiTypes=['PD','CO','LF','PO'];function aiStatus(a){return a.every(x=>x===null)?'N/A':a.some(x=>x===null)?'INC':'Complet'}
 function setAIView(v){aiView=v;if(aiTypes.includes(v))ctx.activity=v;render()}
-function aiOverview(){if(!cls())return noClass();let rows=roster().map(s=>({s,...aiPeriodRow(s.id)})),complete=rows.filter(r=>r.total!==null).length;return filters()+`<div class="card"><div class="row"><h2>Bilan des activités intégrées</h2><span class="spacer"></span><button onclick="setAIView('bilan')">Voir le bilan →</button></div><p>Quatre activités sur 5 · total sur 20.</p></div><div class="grid">${[['CO','👂','#0891b2'],['LF','📖','#8b5cf6'],['PO','🎙️','#f97316'],['PD','✋','#16a34a']].map(([t,i,c])=>`<button class="tile" style="--accent:${c}" onclick="setAIView('${t}')"><span>${i}</span>${typeNames[t]}<small>${rubric(t)?'Ouvrir la grille':'Descriptif à configurer'}</small></button>`).join('')}</div><div class="grid">${statCard('Effectif',rows.length)}${statCard('Bilans complets',complete)}${statCard('Progression',rows.length?Math.round(100*complete/rows.length)+' %':'0 %')}</div>`}
-function aiBilan(){let rows=roster().map(s=>({s,...aiPeriodRow(s.id)})),complete=rows.filter(r=>r.total!==null).length;return filters()+`<div class="toolbar"><button class="secondary" onclick="setAIView('menu')">← Activités intégrées</button><button onclick="exportAIBilan()">Excel</button><button onclick="window.print()">PDF / Imprimer</button></div><div class="grid">${statCard('Élèves',rows.length)}${statCard('Bilans complets',complete)}${statCard('Progression',rows.length?Math.round(100*complete/rows.length)+' %':'0 %')}</div><div class="card"><h2>Bilan des activités intégrées · /20</h2>${table(['Code Massar','Élève','PD /5','CO /5','LF /5','PO /5','Total /20','État'],rows.map(r=>[esc(r.s.code),esc(r.s.name),...r.a.map(fmt),fmt(r.total),badge(aiStatus(r.a))]))}<p>Un total est calculé uniquement après saisie des quatre activités.</p></div>`}
-function exportAIBilan(){generatedWorkbook([['Bilan des activités intégrées',cls().name,'S'+ctx.sem,'P'+ctx.period],['Académie',S.settings.academy,'Direction',S.settings.province],['Établissement',S.settings.school,'Enseignant',S.settings.teacher],['Code Massar','Élève','PD /5','CO /5','LF /5','PO /5','Total /20','État'],...roster().map(s=>{let r=aiPeriodRow(s.id);return [s.code,s.name,...r.a,r.total,aiStatus(r.a)]})],'Bilan_AI_'+cls().name+'_P'+ctx.period+'.xlsx')}
-const previousGradePage=gradePage;gradePage=function(t){if(current!=='ai')return previousGradePage(t);if(aiView==='menu')return aiOverview();if(aiView==='bilan')return aiBilan();return `<div class="toolbar"><button class="secondary" onclick="setAIView('menu')">← Activités intégrées</button><button onclick="setAIView('bilan')">Voir le bilan</button></div>`+previousGradePage(ctx.activity)};
+function aiOverview(){if(!cls())return noClass();let rows=roster().map(s=>({s,...aiPeriodRow(s.id)})),complete=rows.filter(r=>r.total!==null).length;return filters()+`<div class="card"><div class="row"><h2>Bilan des activités intégrées</h2><span class="spacer"></span><button onclick="setAIView('bilan')">Voir le bilan →</button></div><p>Quatre activités sur 5 · total sur 20.</p></div><div class="grid noprint"><button class="tile" style="--accent:#3274db" onclick="setAIView('directTotal')"><span>💯</span>Note totale AI /20<small>Une note par élève</small></button><button class="tile" style="--accent:#159b75" onclick="setAIView('directParts')"><span>📝</span>Notes par activité /5<small>LF · CO · PO · PD</small></button></div><h2>Saisie détaillée par compétence</h2><div class="grid">${[['CO','👂','#0891b2'],['LF','📖','#8b5cf6'],['PO','🎙️','#f97316'],['PD','✋','#16a34a']].map(([t,i,c])=>`<button class="tile" style="--accent:${c}" onclick="setAIView('${t}')"><span>${i}</span>${typeNames[t]}<small>${rubric(t)?'Ouvrir la grille':'Descriptif à configurer'}</small></button>`).join('')}</div><div class="grid">${statCard('Effectif',rows.length)}${statCard('Bilans complets',complete)}${statCard('Progression',rows.length?Math.round(100*complete/rows.length)+' %':'0 %')}</div>`}
+function aiBilan(){let rows=roster().map(s=>({s,...aiPeriodRow(s.id)})),complete=rows.filter(r=>r.total!==null).length;return filters()+`<div class="toolbar"><button class="secondary" onclick="setAIView('menu')">← Activités intégrées</button><button onclick="exportAIBilan()">Excel</button><button onclick="window.print()">PDF / Imprimer</button></div><div class="grid">${statCard('Élèves',rows.length)}${statCard('Bilans complets',complete)}${statCard('Progression',rows.length?Math.round(100*complete/rows.length)+' %':'0 %')}</div><div class="card"><h2>Bilan des activités intégrées · /20</h2>${table(['Code Massar','Élève','PD /5','CO /5','LF /5','PO /5','Total /20','État'],rows.map(r=>[esc(r.s.code),esc(r.s.name),...r.a.map(fmt),fmt(r.total),badge(r.total!=null?r.origin:aiStatus(r.a))]))}<p>Le total saisi directement est prioritaire. Sans total direct, la plateforme additionne les quatre notes ou reprend le total importé si la grille est vide.</p></div>`}
+function exportAIBilan(){generatedWorkbook([['Bilan des activités intégrées',cls().name,'S'+ctx.sem,'P'+ctx.period],['Académie',S.settings.academy,'Direction',S.settings.province],['Établissement',S.settings.school,'Enseignant',S.settings.teacher],['Code Massar','Élève','PD /5','CO /5','LF /5','PO /5','Total /20','État'],...roster().map(s=>{let r=aiPeriodRow(s.id);return [s.code,s.name,...r.a,r.total,r.total!=null?r.origin:aiStatus(r.a)]})],'Bilan_AI_'+cls().name+'_P'+ctx.period+'.xlsx')}
+const previousGradePage=gradePage;gradePage=function(t){if(current!=='ai')return previousGradePage(t);if(aiView==='menu')return aiOverview();if(aiView==='bilan')return aiBilan();if(['directTotal','directParts'].includes(aiView))return aiDirectPage();return `<div class="toolbar"><button class="secondary" onclick="setAIView('menu')">← Activités intégrées</button><button onclick="setAIView('bilan')">Voir le bilan</button></div>`+(roster().some(s=>aiInputs(s.id)[ctx.activity]!=null||aiInputs(s.id).AI!=null)?'<p class="card noprint">Une nouvelle saisie détaillée remplace la note directe de cette activité pour cet élève. Le total direct sur 20 reste prioritaire jusqu’à son effacement.</p>':'')+previousGradePage(ctx.activity)};
 const descOpenV4=openDescriptorGrid;openDescriptorGrid=function(k){let t=k.split('|')[2];if(aiTypes.includes(t))aiView=t;descOpenV4(k)};
 async function importSeveralLivrets(mode){let fs=await pickMany('.xlsx');if(!fs.length)return;livretMode=mode;let old=pick;try{for(let f of fs){pick=async()=>f;await importWorkbook('LIVRET')}}finally{pick=old}render()}
 const lvV4=livret;livret=function(){let m=templateFor('LIVRET');return `<div class="toolbar"><button onclick="importSeveralLivrets('saisie')">📥 Importer plusieurs livrets officiels</button><button class="secondary" onclick="importSeveralLivrets('analyse')">📊 Analyser plusieurs livrets remplis</button></div><div class="card"><div class="row"><span class="pill ${m?'A':''}">1 · Import du livret</span><span class="muted">→</span><span class="pill ${m&&rubric('CC')?'B':''}">2 · Report des seuils disponibles</span><span class="muted">→</span><span class="pill ${m?'A':''}">3 · Export du classeur</span></div></div>`+lvV4()};
 // Numeric quick-entry keypad, attached only to real editable grade cells.
-let keypadEnabled=true;function mountNumericKeypad(inputs){if(!inputs.length)return null;let pos=0;let panel=document.createElement('div');panel.className='card noprint';panel.innerHTML='<div class="row"><h2>Clavier de saisie rapide</h2><span class="spacer"></span><button class="secondary" id="toggleK">Masquer / afficher</button></div><div id="keybody"></div>';$('#view').append(panel);let body=panel.querySelector('#keybody');function show(){body.style.display=keypadEnabled?'block':'none';let e=inputs[pos],name=e.dataset.studentName||roster().find(s=>s.id===e.dataset.id)?.name;let max=+e.max;body.innerHTML=`<p><b>${esc(name)}</b> · ${esc(e.dataset.code)} / ${max}</p><div class="row">${Array.from({length:Math.round(max*4)+1},(_,i)=>i/4).map(v=>`<button data-kval="${v}" class="secondary" style="min-width:48px">${fmt(v)}</button>`).join('')}</div><div class="row" style="margin-top:12px"><button id="kprev" class="secondary">← Précédent</button><button id="kclear" style="background:#dc2626">Effacer</button><button id="knext">Suivant →</button><span class="pill">Cellule ${pos+1} / ${inputs.length}</span></div>`;body.querySelectorAll('[data-kval]').forEach(b=>b.onclick=()=>{e.value=b.dataset.kval;e.dispatchEvent(new Event('change'));pos=Math.min(pos+1,inputs.length-1);inputs[pos].focus();show()});body.querySelector('#kprev').onclick=()=>{pos=Math.max(0,pos-1);inputs[pos].focus();show()};body.querySelector('#knext').onclick=()=>{pos=Math.min(inputs.length-1,pos+1);inputs[pos].focus();show()};body.querySelector('#kclear').onclick=()=>{e.value='';e.dispatchEvent(new Event('change'));show()}}inputs.forEach((e,i)=>e.addEventListener('focus',()=>{pos=i;show()}));panel.querySelector('#toggleK').onclick=()=>{keypadEnabled=!keypadEnabled;show()};show();return panel}
+let keypadEnabled=true;function mountNumericKeypad(inputs){if(!inputs.length)return null;let pos=0;let panel=document.createElement('div');panel.className='card noprint';panel.innerHTML='<div class="row"><h2>Clavier de saisie rapide</h2><span class="spacer"></span><button class="secondary" id="toggleK">Masquer / afficher</button></div><div id="keybody"></div>';$('#view').append(panel);let body=panel.querySelector('#keybody');function show(){body.style.display=keypadEnabled?'block':'none';let e=inputs[pos],name=e.dataset.studentName||roster().find(s=>s.id===e.dataset.id)?.name;let max=+e.max;body.innerHTML=`<p><b>${esc(name)}</b> · ${esc(e.dataset.code)} / ${fmt(max)}</p><div class="row">${Array.from({length:Math.round(max*4)+1},(_,i)=>i/4).map(v=>`<button data-kval="${v}" class="secondary" style="min-width:48px">${fmt(v)}</button>`).join('')}</div><div class="row" style="margin-top:12px"><button id="kprev" class="secondary">← Précédent</button><button id="kclear" style="background:#dc2626">Effacer</button><button id="knext">Suivant →</button><span class="pill">Cellule ${pos+1} / ${inputs.length}</span></div>`;body.querySelectorAll('[data-kval]').forEach(b=>b.onclick=()=>{e.value=b.dataset.kval;e.dispatchEvent(new Event('change',{bubbles:true}));pos=Math.min(pos+1,inputs.length-1);inputs[pos].focus();show()});body.querySelector('#kprev').onclick=()=>{pos=Math.max(0,pos-1);inputs[pos].focus();show()};body.querySelector('#knext').onclick=()=>{pos=Math.min(inputs.length-1,pos+1);inputs[pos].focus();show()};body.querySelector('#kclear').onclick=()=>{e.value='';e.dispatchEvent(new Event('change',{bubbles:true}));show()}}inputs.forEach((e,i)=>e.addEventListener('focus',()=>{pos=i;show()}));panel.querySelector('#toggleK').onclick=()=>{keypadEnabled=!keypadEnabled;show()};show();return panel}
 const renderBeforeKeypad=render;render=function(){renderBeforeKeypad();if(['cc','ai'].includes(current))mountNumericKeypad([...document.querySelectorAll('[data-mark]')])};
 // Period dashboard, individual reports and a light print-only layout.
 const bands=['A','B','C','D','N/A','INC'],bandColors=['#79c8a1','#84cbe9','#f7d88c','#f3a7ac','#d8dde6','#c6b6ec'];
-function periodRecord(s){let r=rubric('CC'),ccRow=marks('CC')[s.id]||{},cv=total(ccRow,r),a=aiPeriodRow(s.id),ccStarted=Object.values(ccRow).some(v=>num(v)!==null),aiStarted=aiTypes.some(t=>Object.values(marks(t)[s.id]||{}).some(v=>num(v)!==null));return {s,cc:cv,ai:a.total,bilan:finalScore(cv,a.total),ccStarted,aiStarted}}
+function periodRecord(s){let r=rubric('CC'),ccRow=marks('CC')[s.id]||{},cv=total(ccRow,r),a=aiPeriodRow(s.id),ccStarted=Object.values(ccRow).some(v=>num(v)!==null),aiStarted=a.started;return {s,cc:cv,ai:a.total,bilan:finalScore(cv,a.total),ccStarted,aiStarted}}
 function aggregateBand(v,started){if(v===null)return started?'INC':'N/A';let p=S.settings.globalBands||[16,12,10];return v>=p[0]?'A':v>=p[1]?'B':v>=p[2]?'C':'D'}function periodStats(){let rows=roster().map(student=>({...periodRecord(student),bilan:evaluationSummary(student.id).average}));return {rows,groups:[['Activités intégrées','ai','aiStarted'],['Contrôle continu sélectionné','cc','ccStarted'],['Moyenne provisoire · 65 % CC + 35 % AI','bilan',null]].map(([title,key,flag])=>{let values=rows.map(r=>aggregateBand(r[key],flag?r[flag]:r.ccStarted||r.aiStarted)),numbers=rows.map(r=>r[key]).filter(x=>x!==null);return {title,key,counts:bands.map(k=>values.filter(x=>x===k).length),mean:numbers.length?rnd(numbers.reduce((a,b)=>a+b,0)/numbers.length):null,done:numbers.length}})}}
 function setGlobalBands(){let p=S.settings.globalBands||[16,12,10],d=dialog(`<h2>Seuils globaux indicatifs /20</h2><p>Ces seuils sont distincts des seuils officiels par compétence. Modifiez-les lorsque le référentiel global est confirmé.</p><form class="formgrid">${['A','B','C'].map((k,i)=>`<label>Minimum ${k}<input type="number" name="${k}" min="0" max="20" step="0.25" required value="${p[i]}"></label>`).join('')}<button>Valider</button></form>`);d.querySelector('form').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),a=['A','B','C'].map(k=>+f.get(k));if(!(a[0]>a[1]&&a[1]>a[2]&&a[2]>=0&&a[0]<=20))return note('Seuils décroissants requis.');S.settings.globalBands=a;save();d.close();render()}}
 function verticalGroup(g,n){return `<div class="card distribution"><h2>${esc(g.title)}</h2><div class="stat">${fmt(g.mean)} /20</div><p>${g.done} élève(s) évalué(s)</p><div class="columns">${g.counts.map((count,i)=>`<div class="colbar"><b>${count}</b><div class="coltrack"><i style="height:${n?100*count/n:0}%;background:${bandColors[i]}"></i></div><span class="pill ${bands[i]==='N/A'?'NA':bands[i]}">${bands[i]}</span></div>`).join('')}</div></div>`}
@@ -129,7 +517,7 @@ function printPeriodStats(){window.print()}
 function exportPeriodStats(){let x=periodStats();generatedWorkbook([['Statistiques de la période',cls().name,'S'+ctx.sem,'P'+ctx.period],['Académie',S.settings.academy,'Direction',S.settings.province],['Établissement',S.settings.school,'Enseignant',S.settings.teacher],['Indicateur','Moyenne','Évalués',...bands],...x.groups.map(g=>[g.title,g.mean,g.done,...g.counts]),[],['Code Massar','Élève','CC /20','AI /20','Bilan /20','État'],...x.rows.map(r=>[r.s.code,r.s.name,r.cc,r.ai,r.bilan,aggregateBand(r.bilan,r.ccStarted||r.aiStarted)])],'Statistiques_'+cls().name+'_P'+ctx.period+'.xlsx')}
 function statDetail(kind){let {rows}=periodStats(),a=rows.filter(r=>kind==='incomplete'?r.bilan===null:r.bilan!==null);dialog(`<h2>${kind==='incomplete'?'Résultats incomplets ou non évalués':'Résultats complets'}</h2>${table(['Élève','CC','AI','Bilan'],a.map(r=>[esc(r.s.name),fmt(r.cc),fmt(r.ai),fmt(r.bilan)]))}`)}
 const detailedStats=stats;stats=function(){if(!cls())return noClass();let x=periodStats(),n=x.rows.length,done=x.groups[2].done;return filters(sel('Contrôle analysé','cc',[1,2,3]))+`<div class="grid">${statCard('Effectif',n)}${statCard('Bilans calculés',done+' / '+n)}${statCard('Moyenne de classe',fmt(x.groups[2].mean))}${statCard('Bilans non calculés',n-done)}</div><div class="grid stats3">${x.groups.map(g=>verticalGroup(g,n)).join('')}</div><div class="card"><div class="row">${bands.map((b,i)=>`<span class="pill" style="background:${bandColors[i]}">${b} · ${['Maîtrise avancée','Bonne maîtrise','Faible maîtrise','Non-maîtrise','Non évalué','Incomplet'][i]}</span>`).join('')}</div><p>Seuils globaux indicatifs à confirmer : ${esc((S.settings.globalBands||[16,12,10]).join(' / '))}. Bilan de période : ${S.settings.weight}% CC sélectionné + ${100-S.settings.weight}% AI.</p><div class="row"><button class="secondary" onclick="setGlobalBands()">Configurer les seuils</button><button onclick="statDetail('incomplete')">Résultats à compléter · ${n-done}</button><button onclick="statDetail('complete')">Résultats complets · ${done}</button><button onclick="exportPeriodStats()">Exporter Excel</button><button onclick="printPeriodStats()">Imprimer / PDF</button></div></div><div class="card"><h2>Détail par compétence du contrôle sélectionné</h2><div class="grid">${(rubric('CC')||[]).map(c=>{let v=roster().map(s=>mastery(num(marks('CC')[s.id]?.[c.code]),c));return bars(c.code,['A','B','C','D','N/A'].map((k,i)=>[k,v.filter(x=>x===k).length,bandColors[i]]),v.length)}).join('')}</div></div>`};
-let individualId=null;function showIndividual(cId,id){ctx.classId=cId;individualId=id;switchTo('search')}function studentCard(){let s=roster().find(x=>x.id===individualId);if(!s)return '';let r=periodRecord(s),sem=semesterScores(s.id),c=rubric('CC')||[];return filters(sel('Contrôle','cc',[1,2,3]))+`<div class="toolbar"><button class="secondary" onclick="individualId=null;render()">← Recherche</button><button onclick="window.print()">Imprimer la fiche individuelle / PDF</button></div><div class="card individual"><h2>Fiche individuelle des résultats</h2><div class="grid">${statCard('Élève',s.name)}${statCard('Code Massar',s.code)}${statCard('Classe',cls().name)}</div><h3>Résultats de la période</h3>${table(['Évaluation','Résultat','État'],[['Contrôle continu sélectionné',fmt(r.cc)+' /20',badge(aggregateBand(r.cc,r.ccStarted))],['Activités intégrées',fmt(r.ai)+' /20',badge(aggregateBand(r.ai,r.aiStarted))],['Bilan indicatif',fmt(r.bilan)+' /20',badge(aggregateBand(r.bilan,r.ccStarted||r.aiStarted))]])}<h3 style="margin-top:15px">Activités intégrées</h3>${table(['Activité','Note /5'],aiTypes.map(t=>[typeNames[t],fmt(total(marks(t)[s.id],rubric(t))) ]))}<h3 style="margin-top:15px">Bilan de la période ${ctx.period}</h3>${table(['Contrôle /20','AI /20','Moyenne'],[[fmt(r.cc),fmt(r.ai),fmt(r.bilan)]])}<h3 style="margin-top:15px">TaRL</h3><div class="row">${['Initial','Final'].map(q=>`<span class="pill">${q==='Initial'?'Positionnement':'Post-test'} : ${tarlLogic(S.tarl[cls().id+'|'+q]?.[s.id]||{}).palier??'N/A'}</span>`).join('')}</div></div>`}
+let individualId=null;function showIndividual(cId,id){ctx.classId=cId;individualId=id;switchTo('search')}function studentCard(){let s=roster().find(x=>x.id===individualId);if(!s)return '';let r=periodRecord(s),sem=semesterScores(s.id),c=rubric('CC')||[];return filters(sel('Contrôle','cc',[1,2,3]))+`<div class="toolbar"><button class="secondary" onclick="individualId=null;render()">← Recherche</button><button onclick="window.print()">Imprimer la fiche individuelle / PDF</button></div><div class="card individual"><h2>Fiche individuelle des résultats</h2><div class="grid">${statCard('Élève',s.name)}${statCard('Code Massar',s.code)}${statCard('Classe',cls().name)}</div><h3>Résultats de la période</h3>${table(['Évaluation','Résultat','État'],[['Contrôle continu sélectionné',fmt(r.cc)+' /20',badge(aggregateBand(r.cc,r.ccStarted))],['Activités intégrées',fmt(r.ai)+' /20',badge(aggregateBand(r.ai,r.aiStarted))],['Bilan indicatif',fmt(r.bilan)+' /20',badge(aggregateBand(r.bilan,r.ccStarted||r.aiStarted))]])}<h3 style="margin-top:15px">Activités intégrées</h3>${table(['Activité','Note /5'],aiTypes.map(t=>[typeNames[t],fmt(activityNote(s.id,t)) ]))}<h3 style="margin-top:15px">Bilan de la période ${ctx.period}</h3>${table(['Contrôle /20','AI /20','Moyenne'],[[fmt(r.cc),fmt(r.ai),fmt(r.bilan)]])}${personalTarlTable(s)}</div>`}
 const searchBase=search;search=function(){return individualId?studentCard():searchBase()};searchResult=function(){let q=$('#query').value.toLowerCase().trim();$('#results').innerHTML=q?S.classes.flatMap(c=>c.students.filter(s=>(s.name+' '+s.code).toLowerCase().includes(q)).map(s=>`<div class="card"><div class="row"><div><h2>${esc(s.name)}</h2><p>${esc(s.code)} · ${esc(c.name)}</p></div><span class="spacer"></span><button onclick="showIndividual('${c.id}','${s.id}')">Voir la fiche individuelle</button></div></div>`)).join('')||'<p>Aucun élève trouvé.</p>':''};
 const homeV5=home;home=function(){return `<div class="card row"><div><h2>RiyadaNote · ${esc(S.settings.year)}</h2><p>${esc(S.settings.school||'Collège pionnier')} · ${esc(S.settings.teacher||'Enseignant')}</p></div><span class="spacer"></span><input id="homeSearch" placeholder="Nom, prénom ou code Massar"><button onclick="let q=document.getElementById('homeSearch').value;individualId=null;switchTo('search');document.getElementById('query').value=q;searchResult()">Rechercher</button><button onclick="switchTo('tarl')">🎯 TaRL</button></div><div class="grid dashboard9">${pages.filter(([p])=>p!=='home'&&p!=='tarl').map(([p,i,n,c])=>`<button class="tile" style="--accent:${c}" onclick="${p==='search'?'individualId=null;':''}${p==='ai'?"aiView='menu';":''}switchTo('${p}')"><span>${i}</span>${n}<small>Ouvrir</small></button>`).join('')}</div>`};
 if(typeof document!=='undefined'){let s=document.createElement('style');s.textContent=`.dashboard9{grid-template-columns:repeat(3,minmax(0,1fr))}.dashboard9 .tile{min-height:155px}.stats3{grid-template-columns:repeat(3,minmax(0,1fr))}.distribution{text-align:center}.distribution h2{font-size:16px}.columns{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-top:16px}.colbar{display:flex;flex-direction:column;align-items:center;gap:5px}.coltrack{position:relative;width:23px;height:125px;border:1px solid #b7c9d8;border-radius:12px;background:#e3eaf0;overflow:hidden}.coltrack i{position:absolute;bottom:0;width:100%;left:0;border-radius:10px}.colbar .pill{padding:3px 6px;font-size:11px}.individual .stat{font-size:18px}table th{font-weight:800}table td{font-variant-numeric:tabular-nums}table input[type=number]{text-align:center;background:color-mix(in srgb,var(--card),#cbe1f3 25%);border-radius:10px}tr:focus-within td{background:color-mix(in srgb,var(--card),#cbe1f3 35%)}@media(max-width:850px){.dashboard9,.stats3{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:500px){.dashboard9,.stats3{grid-template-columns:1fr}}@media print{body,body.dark{--bg:#fff;--card:#fff;--ink:#263648;--muted:#536474;--line:#c7d5df;background:#fff!important;color:#263648!important}.printhead{border-bottom:2px solid #b7c9db!important}.print-brand{color:#637c94!important}.printmeta{background:#fff!important}.printmeta b{color:#50677e!important}.card{background:#fff!important;border:1px solid #d6e0e9!important}.tablewrap{border:0!important}th{background:#edf3f8!important;color:#263648!important}tr:nth-child(even) td{background:#fafcfe!important}tr:nth-child(odd) td{background:white!important}td,th{border-color:#d6e0e9!important;color:#263648!important}.stat{color:#344f67!important;font-size:19pt}.pill{color:#344354!important;background:#f1f5f9!important}.pill.A,.pill.P4{background:#eaf5eb!important}.pill.B,.pill.P3{background:#ebf5fa!important}.pill.C,.pill.P2{background:#fff6e4!important}.pill.D,.pill.P1{background:#fcecef!important}.pill.INC{background:#f3eef9!important}.warn{background:#fff9ec!important;color:#6b5739!important;border-color:#e7d8bc!important}.coltrack{background:#f2f5f8!important;height:90px}.columns{gap:4px}.distribution{break-inside:avoid}.printlivret h2{color:#334b63}.noprint{display:none!important}a{color:#263648!important}}`;document.head.appendChild(s)}
@@ -315,7 +703,7 @@ const ministryCurrent='Ministère de l’Éducation nationale, du Préscolaire, 
 const headerBeforeMinistry=adminPrintHeader;adminPrintHeader=function(...args){return headerBeforeMinistry(...args).replace('Ministère de l’Éducation nationale, du Préscolaire et des Sports',ministryCurrent)};
 const isMastery=v=>['A','B','C','D'].includes(String(v??'').trim().toUpperCase());
 const cleanMastery=v=>isMastery(v)?String(v).trim().toUpperCase():'';
-const priorLivretMastery=livretValue;livretValue=function(s,code){const k=norm(code);if(['LF','CO','PO','PD'].includes(k)){const r=rubric(k,ctx.period),v=total(marks(k,ctx.period,0,ctx.sem)[s.id],r);return cleanMastery(aiLevel(v))||null}const r=(rubric('CC')||[]).find(x=>norm(x.code)===k);if(r)return cleanMastery(mastery(num(marks('CC')[s.id]?.[r.code]),r))||null;return priorLivretMastery(s,code)};
+const priorLivretMastery=livretValue;livretValue=function(s,code){const k=norm(code);if(['LF','CO','PO','PD'].includes(k)){const v=activityNote(s.id,k);return cleanMastery(aiLevel(v))||null}const r=(rubric('CC')||[]).find(x=>norm(x.code)===k);if(r)return cleanMastery(mastery(num(marks('CC')[s.id]?.[r.code]),r))||null;return priorLivretMastery(s,code)};
 function livretDisplayModel(){const m=templateFor('LIVRET');if(m?.sourceStudents)return m;if(!cls()||!roster().length)return null;const sourceStudents=roster().map((s,i)=>({col:colName(i+5),name:s.name}));return {sourceStudents,sourceCompetences:(rubric('CC')||[]).map(c=>({code:c.code,label:c.label||c.code})),columns:Object.fromEntries(roster().map((s,i)=>[s.code,sourceStudents[i].col])),displayOnly:true};}
 const livretCompetenceOrder=['CE1F','CE1','CE2','CE3','VLA','VLA1F','PE','LF','CO','PO'];
 function livretCompetenceKey(c){
@@ -366,7 +754,7 @@ body{font-size:16px;line-height:1.5}h1{font-size:32px;font-weight:850}h2{font-si
 function isLatinStudentName(v){return /[A-Za-zÀ-ÿ]/.test(String(v||''))&&!/\p{Script=Arabic}/u.test(String(v||''))}
 function linkedLivretStudent(m,st){const code=Object.keys(m.columns||{}).find(k=>m.columns[k]===st.col);return roster().find(s=>s.code===code)}
 function livretLatinName(m,st){const s=linkedLivretStudent(m,st);return [s?.latinName,[s?.latinLastName,s?.latinFirstName].filter(Boolean).join(' '),s?.nameFr,s?.name,st.nameFr,st.name].find(isLatinStudentName)||''}
-livretResultTable=function(m,students,start=0){const cs=livretDisplayCompetences(m);return table(['N°','Nom et prénom',...cs.map(c=>c.code)],students.map((s,i)=>[start+i+1,esc(livretLatinName(m,s).toLocaleUpperCase('fr-FR')),...cs.map(c=>livretColored(livretPresentationValue(m,c,s)))]));};
+livretResultTable=function(m,students,start=0){const cs=livretDisplayCompetences(m);return table(['N°','Nom et prénom',...cs.map(c=>c.code),'AI /20'],students.map((s,i)=>[start+i+1,esc(livretLatinName(m,s).toLocaleUpperCase('fr-FR')),...cs.map(c=>livretColored(livretPresentationValue(m,c,s))),bookAI(m,s,false,true)]));};
 function updateLivretIdentities(group,edits){
   const byId=new Map(edits.map(edit=>[edit.id,edit]));
   const used=new Set();
@@ -453,7 +841,7 @@ function massarTargetColumns(rows){
   if(new Set(columns).size!==columns.length)throw Error('Les colonnes de notes du modèle se chevauchent.');
   return columns;
 }
-function massarPeriodValues(id){const cc=effectiveCC(id,ctx.period,ctx.sem,1),parts=aiTypes.map(t=>total(marks(t)[id],rubric(t)));return {cc,ai:parts.every(v=>v!==null)?rnd(parts.reduce((a,b)=>a+b,0)):null,parts}}
+function massarPeriodValues(id){const r=aiPeriodRow(id);return {cc:effectiveCC(id,ctx.period,ctx.sem,1),ai:r.total,parts:r.a}}
 function massarPeriodUpdates(rows,students,templateRefs={}){
   const columns=massarTargetColumns(rows),source=massarRoster(rows);
   if(!source)throw Error('Structure NotesCC non reconnue.');
@@ -470,7 +858,7 @@ function massarPeriodUpdates(rows,students,templateRefs={}){
   return updates;
 }
 exportMassar=async function(){const m=S.templates[cls()?.id+'|MASSAR|1'];if(!m?.bytes)return note('Importez le fichier officiel NotesCC du premier semestre.');try{const book=await openBook(un64(m.bytes)),{doc,rows}=readSheet(book,m.sheet),updates=massarPeriodUpdates(rows,roster(),m.refs);let count=0;for(const u of updates)if(patchCell(doc,u.row,u.col,u.value))count++;if(count)book.files.set(m.sheet,te.encode(new XMLSerializer().serializeToString(doc)));download(m.name.replace(/\.xlsx$/i,'')+'_rempli.xlsx',zip(book.files),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');note(`${count} notes reportées dans les colonnes CC 1, CC 2, CC 3 et AI du fichier importé.`)}catch(e){note('Export impossible : '+e.message)}};
-semesterScores=function(id){const v=massarPeriodValues(id),official=S.massarTotals?.[massarPeriodKey(cls()?.id,ctx.sem,ctx.period)]?.[id]||{},cc=v.cc??official.CC1??null,ai=v.ai??official.AI??null;return {cs:[cc,official.CC2??null,official.CC3??null],as:types.slice(1).map(t=>total(marks(t)[id],rubric(t))),cc,ai}};
+semesterScores=function(id){const v=massarPeriodValues(id),official=S.massarTotals?.[massarPeriodKey(cls()?.id,ctx.sem,ctx.period)]?.[id]||{},cc=v.cc??official.CC1??null,ai=v.ai??official.AI??null;return {cs:[cc,official.CC2??null,official.CC3??null],as:types.slice(1).map(t=>activityNote(id,t)),cc,ai}};
 const gradeBeforeMassarMapping=gradePage;gradePage=function(t){let h=gradeBeforeMassarMapping(t);if(current==='cc'&&ccView==='officiel')h=h.replace('Notes de la période 2 dans le modèle officiel','Report vers le fichier officiel · période '+ctx.period).replace('Contrôle /20','الفرض الأول /20').replace('AI /20','الأنشطة المندمجة /20');return h};
 // TaRL : présence, type de test et identité telle qu'elle figure dans le classeur.
 function presenceFlag(value){
@@ -606,11 +994,11 @@ async function importFilledLivrets(multiple=false){
 }
 function filledResultTable(m,students){
   const competencies=orderLivretCompetences(m.sourceCompetences);
-  const html=table(['Nom et prénom',...competencies.map(c=>c.code)],students.map(s=>[esc(s.name),...competencies.map(c=>{
-    const value=m.originalValues[c.code][s.col];
+  const html=table(['Nom et prénom',...competencies.map(c=>c.code),'AI /20'],students.map(s=>[esc(s.name),...competencies.map(c=>{
+    const value=filledBookValue(m,c,s);
     return cleanMastery(value)?livretColored(value):/^NA$|^N\/A$/i.test(value)?'':esc(value);
-  })]));
-  const cols='<colgroup><col style="width:34%">'+competencies.map(()=>'<col style="width:'+(66/Math.max(1,competencies.length))+'%">').join('')+'</colgroup>';
+  }),bookAI(m,s,true,true)]));
+  const cols='<colgroup><col style="width:34%">'+[...competencies,'AI'].map(()=>'<col style="width:'+(66/(competencies.length+1))+'%">').join('')+'</colgroup>';
   return '<div class="filled-livret-table">'+html.replace('<thead>',cols+'<thead>')+'</div>';
 }
 function splitStudentPages(values){return [values.slice(0,20),values.slice(20)].filter((p,i)=>i===0||p.length)}
@@ -623,7 +1011,7 @@ function printLivretSections(m,filled=false){
   return pages.map((students,i)=>{
     const fields=[['Académie',m.meta?.academy],['Direction',m.meta?.province],['Établissement',m.meta?.school],['Classe',m.meta?.className],['Période',m.meta?.period],['Année scolaire',m.meta?.year]].filter(([,v])=>v);
     const header=filled?'<div class="report-ministry">ROYAUME DU MAROC<br>'+esc(ministryCurrent)+'</div><div class="report-title"><h2>Livret de compétences</h2><span>'+(i+1)+' / '+pages.length+'</span></div><table class="report-admin-table"><tbody><tr>'+fields.slice(0,3).map(([k,v])=>'<th>'+esc(k)+'</th><td>'+esc(v)+'</td>').join('')+'</tr><tr>'+fields.slice(3).map(([k,v])=>'<th>'+esc(k)+'</th><td>'+esc(v)+'</td>').join('')+'</tr></tbody></table>':adminPrintHeader('Livret de compétences',m.meta||{},(i+1)+' / '+pages.length);
-    return '<section class="livret-print-page compact-student-page two-page-print" style="--student-row-height:'+printStudentRowHeight(i,students.length)+'">'+(i===0?header:continuationPrintHeader('Livret de compétences',i+1,pages.length))+(students.length?(filled?filledResultTable(m,students):livretResultTable(m,students,i*20)):'')+'<p class="livret-print-footer">A : avancée · B : bonne · C : faible · D : non-maîtrise. Case vide : non évalué.</p>'+(i===pages.length-1?filledLivretPrintCounts(m,filled):'')+'</section>';
+    return '<section class="livret-print-page compact-student-page two-page-print" style="--student-row-height:'+printStudentRowHeight(i,students.length)+'">'+(i===0?header:continuationPrintHeader('Livret de compétences',i+1,pages.length))+(students.length?(filled?filledResultTable(m,students):livretResultTable(m,students,i*20)):'')+'<p class="livret-print-footer">A : avancée · B : bonne · C : faible · D : non-maîtrise. Case vide : non évalué.</p>'+(i===pages.length-1?printableLivretDistribution(m,filled):'')+'</section>';
   }).join('');
 }
 livretPrintPages=m=>printLivretSections(m);
@@ -653,13 +1041,13 @@ function aiPrintSummaryTable(students,start=0){
 function prepareStudentPrint(){
   if(current==='tarl'&&!tarlWorkflow)return;
   if(!['tarl','cc','ai','releve','classes'].includes(current)||!roster().length)return;
-  const source=current==='classes'?$('#studentList table'):[...document.querySelectorAll('#view table.structured-table')].find(t=>t.tBodies[0]?.rows.length===roster().length&&[...t.tHead?.rows[0]?.cells||[]].some(c=>/Code Massar|Nom et prénom|Nom complet/i.test(c.textContent)));
+  const source=current==='classes'?$('#studentList table'):[...document.querySelectorAll('#view table.structured-table')].find(t=>t.tBodies[0]?.rows.length===roster().length&&[...t.tHead?.rows[0]?.cells||[]].some(c=>/Code Massar|Nom et prénom|Nom complet|^Nom$/i.test(c.textContent)));
   if(!source&&!['tarl','ai'].includes(current))return;
   removeStudentPrint();
   const root=document.createElement('div');
   root.id='studentPrintOnly';
   const students=roster(),pages=splitStudentPages(students);
-  if(['releve','tarl'].includes(current)&&pages.length===1)pages.push([]);
+  if(['releve','tarl','ai','cc'].includes(current)&&pages.length===1)pages.push([]);
   for(let i=0;i<pages.length;i++){
     const page=document.createElement('section');
     page.className='compact-student-page two-page-print';
@@ -860,7 +1248,7 @@ function printableGradeDistribution(section){
 function livretCompetencyDistribution(model,filled){
   const competencies=filled?orderLivretCompetences(model.sourceCompetences):livretDisplayCompetences(model);
   const columns=competencies.map(c=>model.sourceStudents.map(s=>{
-    const value=filled?model.originalValues[c.code]?.[s.col]:livretPresentationValue(model,c,s);
+    const value=filled?filledBookValue(model,c,s):livretPresentationValue(model,c,s);
     return cleanMastery(value)||'Sans résultat';
   }));
   return {competencies,columns,grid:table(['Niveau',...competencies.map(c=>c.code)],printResultBands.map(k=>[k,...columns.map(c=>c.filter(v=>v===k).length)]))};
@@ -872,10 +1260,11 @@ function printableLivretDistribution(model,filled){
 }
 if(typeof document!=='undefined'){
   window.addEventListener('beforeprint',()=>{
-    if(current!=='releve')return;
-    const page=document.querySelector('#studentPrintOnly .compact-student-page:last-child');
-    if(page&&!page.querySelector('.print-evaluation-dashboard'))page.insertAdjacentHTML('beforeend','<section class="print-evaluation-dashboard">'+evaluationDashboard(current)+'</section>');
+    if(!['cc','ai','releve'].includes(current)||!roster().length)return;
+    const page=document.querySelector('#studentPrintOnly .compact-student-page:last-child')||$('#view');
+    if(page&&!page.querySelector('.print-evaluation-dashboard'))page.insertAdjacentHTML('beforeend','<section class="print-evaluation-dashboard print-only">'+(current==='releve'?periodOverview():evaluationDashboard(current))+'</section>');
   });
+  window.addEventListener('afterprint',()=>$('#view .print-evaluation-dashboard')?.remove());
   const css=document.createElement('style');
   css.textContent='@media print{.printed-result-stats{margin-top:2mm;break-inside:avoid;font-size:7.5pt}.printed-result-stats h3,.printed-result-stats p{margin:1mm 0}.printed-result-chart{display:flex;gap:4mm;margin:1mm 0 2mm;align-items:end}.printed-result-chart>div{display:grid;justify-items:center;gap:1px;min-width:14mm;line-height:1.05}.printed-result-track{height:10mm;width:6mm;display:flex;align-items:end;background:#e2e8f0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.printed-result-track i{display:block;width:100%;print-color-adjust:exact;-webkit-print-color-adjust:exact}.printed-result-stats .tablewrap{margin:0!important}}';
   document.head.appendChild(css);
@@ -924,10 +1313,10 @@ tarlPrintStats=function(){
 function refreshGradeDashboard(){
   if(!['cc','ai','releve'].includes(current)||!roster().length)return;
   const view=$('#view');
-  if(!view?.querySelector('table.structured-table'))return;
+  if(!view||current==='cc'&&!['total','notes'].includes(ccView))return;
   let panel=view.querySelector('.screen-results-dashboard');
   if(!panel){panel=document.createElement('div');panel.className='card noprint screen-results-dashboard result-dashboard';view.append(panel)}
-  panel.innerHTML=evaluationDashboard(current);
+  panel.innerHTML=current==='releve'?periodOverview():evaluationDashboard(current);
 }
 const renderBeforeGradeDashboard=render;
 render=function(){renderBeforeGradeDashboard();refreshGradeDashboard()};
@@ -947,11 +1336,17 @@ gradePage=function(type){
   if(current!=='cc'||ccView!=='total'||!cls())return html;
   return html.replace(filters(),filters(sel('Évaluation','cc',[1,2,3])));
 };
+function periodCCWeight(){
+  const value=num(S.settings.weight);
+  return value!==null&&value>=0&&value<=100?value:65;
+}
 function evaluationSummary(id){
   const ai=aiPeriodRow(id);
   const cc=[1,2,3].map(n=>effectiveCC(id,ctx.period,ctx.sem,n));
-  const average=ai.total===null||cc.some(v=>v==null)?null:rnd(.65*(cc[0]+cc[1]+cc[2])/3+.35*ai.total);
-  return {activities:evaluationActivities.map(([type])=>ai.a[aiTypes.indexOf(type)]),ai:ai.total,cc,average};
+  const ccMean=cc.some(value=>value===null)?null:cc.reduce((sum,value)=>sum+value,0)/cc.length;
+  const weight=periodCCWeight();
+  const average=ai.total===null||ccMean===null?null:rnd((ccMean*weight+ai.total*(100-weight))/100);
+  return {activities:evaluationActivities.map(([type])=>ai.a[aiTypes.indexOf(type)]),ai:ai.total,cc,ccMean,average};
 }
 releve=function(){
   if(!cls())return noClass();
@@ -965,7 +1360,7 @@ releve=function(){
     <div class="toolbar noprint"><button onclick="exportMassar()">Exporter le fichier officiel rempli</button><button onclick="window.print()">PDF / Imprimer</button></div>
     <section class="card evaluation-summary">
       ${adminPrintHeader('Dispositif de dépouillement de l’évaluation')}
-      <p>Moyenne provisoire sur 20 = 65 % de la moyenne des trois EVA + 35 % du total AI de la période ${ctx.period}.</p>
+      <p>Moyenne provisoire sur 20 = ${periodCCWeight()} % de la moyenne des trois EVA + ${100-periodCCWeight()} % du total AI de la période ${ctx.period}.</p>
       <div class="tablewrap"><table class="structured-table evaluation-table">
         <thead>
           <tr><th rowspan="2" scope="col">N°</th><th rowspan="2" scope="col">Nom et prénom</th><th colspan="5" scope="colgroup">Activités intégrées</th><th colspan="3" scope="colgroup">Contrôle continu</th><th rowspan="2" scope="col">Moyenne provisoire /20</th></tr>
@@ -1083,7 +1478,7 @@ if(typeof document!=='undefined'){
 }
 function rosterStudentRecords(classId,studentId){
   const prefix=classId+'|';
-  return [S.marks,S.ccDirect,S.massarTotals].filter(Boolean).flatMap(store=>
+  return [S.marks,S.ccDirect,S.aiDirect,S.massarTotals].filter(Boolean).flatMap(store=>
     Object.entries(store).filter(([key,rows])=>key.startsWith(prefix)&&Object.hasOwn(rows,studentId))
       .map(([key,rows])=>({store,suffix:key.slice(prefix.length),rows,value:rows[studentId]}))
   );
@@ -1165,10 +1560,10 @@ function livretLinkedActivityScore(model,competency,student){
   const activity=livretLinkedActivity(competency);
   if(!activity)return null;
   const linked=linkedLivretStudent(model,student);
-  return linked?total(marks(activity)[linked.id],rubric(activity)):null;
+  return linked?activityNote(linked.id,activity):null;
 }
 function livretControlSelector(){
-  return '<div class="toolbar noprint">'+(livretMode==='analyse'&&S.classes.length?sel('Classe associée','classId',S.classes.map(c=>[c.id,c.name])):'')+sel('Contrôle continu sélectionné','cc',[[1,'EVA 1'],[2,'EVA 2'],[3,'EVA 3']])+'</div>';
+ return livretMode==='analyse'&&S.classes.length?'<div class="toolbar noprint">'+sel('Classe associée','classId',S.classes.map(c=>[c.id,c.name]))+'</div>':'';
 }
 function livretCCItem(code){
   return (rubric('CC')||[]).find(item=>norm(item.code)===norm(code));
@@ -1246,10 +1641,10 @@ livret=function(){
       }
       if(!scale)return '<span title="Barème indisponible">—</span>';
       return `<input type="number" inputmode="decimal" min="0" max="${scale.max}" step="0.25" data-livret-note="${esc(student.col)}" data-code="${esc(c.code)}" data-student-name="${esc(name)}" aria-label="${esc(name+' · '+c.code)}" value="${esc(livretNumericScore(model,c,student)??'')}" title="${esc('Seuils : A ≥ '+fmt(scale.a)+' · B ≥ '+fmt(scale.b)+(scale.c==null?'':' · C ≥ '+fmt(scale.c)))}">`;
-    }),'<strong data-livret-cc-total="'+esc(student.col)+'">'+formatLivretCCTotal(linkedLivretStudent(model,student))+'</strong>'];
+    }),'<strong data-livret-cc-total="'+esc(student.col)+'">'+formatLivretCCTotal(linkedLivretStudent(model,student))+'</strong>',bookAI(model,student)];
   });
   const grid='<div class="card noprint livret-note-card"><h2>Notes par compétence</h2>'+livretControlSelector()+'<p>Les notes de LF, CO et PO sont reportées automatiquement depuis les activités intégrées.</p>'+
-    table(['Nom et prénom',...columns.map(({c,scale,activity})=>c.code+(activity?' /5':scale?' /'+scale.max:'')),'CC '+ctx.cc+' /20'],rows)+'</div>';
+    table(['Nom et prénom',...columns.map(({c,scale,activity})=>c.code+(activity?' /5':scale?' /'+scale.max:'')),'CC '+ctx.cc+' /20','AI /20'],rows)+'</div>';
   return html.replace('<div class="card livret-summary noprint">',grid+'<div class="card livret-summary noprint">');
 };
 const livretPresentationBeforeNotes=livretPresentationValue;
@@ -1331,9 +1726,9 @@ studentCard=function(){
     const {code}=competency, activity=livretLinkedActivity(competency), scale=livretNoteRubric(activity||code);
     const points=source?model.numericValues?.[code]?.[source.col]:null;
     const ccItem=(rubric('CC')||[]).find(item=>norm(item.code)===norm(code));
-    const score=activity?total(marks(activity)[student.id],rubric(activity))??points:
+    const score=activity?activityNote(student.id,activity)??points:
       points??(ccItem?num(marks('CC')[student.id]?.[ccItem.code]):null);
-    const level=source&&!model.displayOnly?cleanMastery(sourceLivretCell(model,competency,source)):
+    const level=activity&&Number.isFinite(score)?aiLevel(score):source&&!model.displayOnly?cleanMastery(sourceLivretCell(model,competency,source)):
       scale&&score!=null?cleanMastery(mastery(score,scale)):'';
     return [esc(code),esc(competencyLabels[code]||typeNames[activity]||competency.label||code),
       score==null?'—':fmt(score),scale?fmt(scale.max):'—',livretColored(level)];
@@ -1386,7 +1781,7 @@ function changeFilledLivretCell(field,kind){
 function filledLivretColumns(model,filled){
   const competencies=filled?orderLivretCompetences(model.sourceCompetences):livretDisplayCompetences(model);
   const grid=table(['Code','Compétence',...model.sourceStudents.map(s=>s.name)],
-    competencies.map(c=>[esc(c.code),esc(c.label),...model.sourceStudents.map(s=>filled?filledLivretCellInput(c,s,'level',cleanMastery(model.originalValues[c.code]?.[s.col])):livretColored(livretPresentationValue(model,c,s)))]));
+    competencies.map(c=>[esc(c.code),esc(c.label),...model.sourceStudents.map(s=>filled?filledLivretCellInput(c,s,'level',cleanMastery(filledBookValue(model,c,s))):livretColored(livretPresentationValue(model,c,s)))]));
   const heading='<thead><tr><th>Code</th><th>Compétence</th>'+model.sourceStudents.map(s=>
     '<th><input class="livret-column-name" type="text" dir="auto" aria-label="Modifier le nom de '+esc(s.name)+'" data-livret-name="'+esc(s.col)+'" data-filled="'+(filled?'1':'0')+'" value="'+esc(s.name)+'" onchange="renameLivretColumnStudent(this)"></th>').join('')+'</tr></thead>';
   const editable=grid.replace(/<thead>[\s\S]*?<\/thead>/,()=>heading);
@@ -1415,17 +1810,18 @@ function renameLivretColumnStudent(field){
 }
 function livretDisplayedNumericScore(model,competency,source,filled){
   if(!filled)return livretLinkedActivityScore(model,competency,source)??livretNumericScore(model,competency,source);
+  const linked=missingBookScore(model,competency,source);if(linked!=null)return linked;
   const edited=model.editedScores?.[competency.code];
   return edited&&Object.hasOwn(edited,source.col)?edited[source.col]:num(model.originalValues[competency.code]?.[source.col]);
 }
 function filledLivretNotesTable(model,filled=true){
   const items=filled?orderLivretCompetences(model.sourceCompetences):livretDisplayCompetences(model);
-  return '<div class="card livret-numeric-results noprint"><h2>Notes par compétence</h2>'+table(['Nom et prénom',...items.map(c=>c.code),'CC '+ctx.cc+' /20'],model.sourceStudents.map(s=>[esc(s.name),...items.map(c=>{
+  return '<div class="card livret-numeric-results noprint"><h2>Notes par compétence</h2>'+table(['Nom et prénom',...items.map(c=>c.code),'CC '+ctx.cc+' /20','AI /20'],model.sourceStudents.map(s=>[esc(s.name),...items.map(c=>{
     const scale=filled?filledLivretScale(model,c):livretNoteRubric(livretLinkedActivity(c)||c.code);
     const value=livretDisplayedNumericScore(model,c,s,filled);
     if(filled)return filledLivretCellInput(c,s,'score',value,scale);
     return value==null?'':esc(fmt(value)+(scale?' / '+fmt(scale.max):''));
-  }),filled?filledLivretControlTotal(model,s):formatLivretCCTotal(linkedLivretStudent(model,s))]))+'</div>';
+  }),filled?filledLivretControlTotal(model,s):formatLivretCCTotal(linkedLivretStudent(model,s)),bookAI(model,s,filled)]))+'</div>';
 }
 function filledLivretControlTotal(model,student){
   const linked=filledLivretLinkedStudent(model,student);
@@ -1467,6 +1863,10 @@ async function exportEditedFilledLivret(){
     const {doc}=readSheet(book,model.sheetPath);
     writeLivretRosterChanges(doc,model,model.sourceCompetences);
     for(const [col,name] of Object.entries(model.editedStudents||{}))if(!(model.removedStudentCols||[]).includes(col))patchCell(doc,11,col,name);
+    for(const c of model.sourceCompetences)for(const source of model.sourceStudents){
+      const score=missingBookScore(model,c,source);
+      if(score!=null)patchCell(doc,c.row,source.col,aiLevel(score));
+    }
     for(const c of model.sourceCompetences)for(const [col,value] of Object.entries(model.editedCells?.[c.code]||{})){
       if(value)patchCell(doc,c.row,col,value);
       else{
@@ -1584,11 +1984,11 @@ function filledLivretEditor(model){
   const rows=model.sourceStudents.map(student=>[
     '<input class="filled-editor-name" dir="auto" aria-label="Nom et prénom" data-student-column="'+esc(student.col)+'" value="'+esc(student.name)+'"><br><button class="secondary student-delete" data-remove-filled="'+esc(student.col)+'">Supprimer</button>',
     ...items.map(c=>{
-      const value=model.originalValues[c.code]?.[student.col], edited=model.editedScores?.[c.code];
-      const score=edited&&Object.hasOwn(edited,student.col)?edited[student.col]:num(value);
+      const value=filledBookValue(model,c,student);
+      const score=livretDisplayedNumericScore(model,c,student,true);
       return filledLivretCellInput(c,student,kind,kind==='level'?cleanMastery(value):score,filledLivretScale(model,c));
     }),
-    '<strong data-editor-total="'+esc(student.col)+'">'+filledLivretControlTotal(model,student)+'</strong>'
+    '<strong data-editor-total="'+esc(student.col)+'">'+filledLivretControlTotal(model,student)+'</strong>',bookAI(model,student,true)
   ]);
   return '<div class="toolbar noprint"><button class="secondary" onclick="closeFilledLivretEditor()">← Retour au livret</button><button onclick="exportEditedFilledLivret()">Exporter Excel</button><button onclick="window.print()">Imprimer / PDF</button></div>'+
     livretControlSelector()+
@@ -1596,7 +1996,7 @@ function filledLivretEditor(model){
     '<div class="row entry-focus-tools"><button class="secondary" id="entryFocusButton" onclick="toggleEntryFocus()" aria-pressed="false">⛶ Agrandir le tableau</button></div>'+
     '<div class="row"><h2>Modifier les noms et résultats</h2><label>Saisie<select onchange="filledLivretEditKind=this.value;render()">'+
     opt([['level','Niveaux A à D'],['score','Notes chiffrées']],kind)+'</select></label></div>'+
-    table(['Nom et prénom',...items.map(c=>c.code),'CC '+ctx.cc+' /20'],rows)+
+    table(['Nom et prénom',...items.map(c=>c.code),'CC '+ctx.cc+' /20','AI /20'],rows)+
     '</div><div class="card fixed-keypad"><h2>Clavier de saisie rapide</h2><div id="filledEditorKeys"></div></div></div>'+
     '<div class="livret-inline-print">'+printLivretSections(model,true)+'</div>';
 }
@@ -2394,7 +2794,745 @@ function openFichesCompetences(){
   };
 }
 
-$('#theme').onclick=()=>{S.settings.theme=!S.settings.theme;save();render()};(async()=>{try{selfTest();db=await openDB();let old=await readDB();if(old?.version===1){S=old;if(migrateFirstPeriod(S)){save();await saveQueue;}}$('#status').textContent='✓ Stockage local prêt'}catch(e){$('#status').textContent='⚠ Stockage non disponible : faites une sauvegarde externe.';console.error(e)}render()})();
+function dashboardPeriodStats(group){
+  const students=group?.students||[];
+  const count=students.length;
+  const evaluations=[1,2,3].map(control=>marks('CC',ctx.period,control,ctx.sem));
+  const activities=aiTypes.map(type=>marks(type,ctx.period,0,ctx.sem));
+  const model=count?livretDisplayModel():null;
+  const codes=new Set(model?livretDisplayCompetences(model).map(livretCompetenceKey):[]);
+  const skills=ficheCompetences.map(([code],index)=>codes.has(code)?index:-1).filter(index=>index>=0);
+  const records=count?ficheData(group,ctx.period,students):[];
+  const controls=[0,0,0];
+  let started=0,complete=0,ai=0,livret=0;
+  const hasNumeric=row=>Object.values(row||{}).some(value=>num(value)!==null);
+  for(const [index,student] of students.entries()){
+    const result=evaluationSummary(student.id);
+    result.cc.forEach((value,i)=>{if(value!==null)controls[i]++;});
+    const filledSkills=skills.filter(i=>!!records[index].bands[i]).length;
+    livret+=filledSkills;
+    if(result.ai!==null)ai++;
+    if(result.average!==null)complete++;
+    if(result.cc.some(value=>value!==null)||result.ai!==null||result.activities.some(Number.isFinite)||filledSkills||
+        evaluations.some(rows=>hasNumeric(rows[student.id]))||activities.some(rows=>hasNumeric(rows[student.id])))started++;
+  }
+  return {count,started,complete,controls,ai,livret,livretCapacity:count*skills.length};
+}
+
+function portalPeriodProgress(group,stats){
+  const rows=[
+    ['Contrôles continus',stats.controls.reduce((a,b)=>a+b,0),stats.count*3,'orange'],
+    ['Activités intégrées',stats.ai,stats.count,'green'],
+    ['Livret de compétences',stats.livret,stats.livretCapacity,'violet']
+  ];
+  return `<section class="portal-progress portal-period-progress">
+    <h2>Avancement de la saisie · Période ${ctx.period}</h2>
+    ${rows.map(([label,value,max,color])=>`<div class="portal-progress-row" data-tone="${color}"><span>${label}</span><progress aria-label="${label}" max="${max||1}" value="${value}"></progress><b>${group&&max?Math.round(100*value/max)+' %':'—'}</b></div>`).join('')}
+    ${group?`<div class="portal-checks">${stats.controls.map((value,i)=>`<span>CC ${i+1} <b>${value}/${stats.count}</b></span>`).join('')}<span>AI complets <b>${stats.ai}/${stats.count}</b></span><span>Compétences renseignées <b>${stats.livret}/${stats.livretCapacity}</b></span></div>`:''}
+  </section>`;
+}
+
+home=function(){
+  const group=cls(), stats=dashboardPeriodStats(group);
+  const cards=[['classes',stats.count,'Élèves'],['cc',stats.started,'Saisie commencée'],['livret',stats.complete,'Dossiers complets'],['stats',stats.count-stats.complete,'À compléter']];
+  const actions=[['cc','Saisir les notes',"ccView='notes';switchTo('cc')"],['livret','Ouvrir le livret',"switchTo('livret')"],['releve','Imprimer les fiches','openFichesCompetences()']];
+  return `<section class="portal-home">
+    <p class="portal-context">${group?esc(group.name)+' · ':''}Semestre ${ctx.sem} · Période ${ctx.period}</p>
+    <h2>Statistiques de la période ${ctx.period}</h2>
+    <div class="portal-grid portal-metrics">${cards.map(([icon,value,label])=>`<div class="portal-kpi" data-module="${icon}"><span class="portal-symbol">${uiIcon(icon)}</span><div><strong>${group?value:'—'}</strong>${label}</div></div>`).join('')}</div>
+    ${group?'<p class="portal-hint">Une première note ou un niveau renseigné compte dans « Saisie commencée ». Un dossier complet exige trois CC et le total AI.</p>':'<p class="portal-hint">Importez une classe pour afficher ses statistiques.</p>'}
+    <h2>Accès rapides</h2>
+    <div class="portal-grid">${actions.map(([icon,label,action])=>`<button class="portal-action" data-module="${icon}" onclick="${action}" ${group?'':'disabled'}>${uiIcon(icon)}<span>${label}</span><span aria-hidden="true">›</span></button>`).join('')}</div>
+    ${portalPeriodProgress(group,stats)}
+    <div class="row portal-utility"><button class="secondary" onclick="importWorkbook('classes')">Importer une classe</button><button class="secondary" onclick="backup()">Sauvegarder</button>
+    <form class="row" onsubmit="event.preventDefault();const query=this.elements.recherche.value;individualId=null;switchTo('search');const field=document.getElementById('query');if(field){field.value=query;field.dispatchEvent(new Event('input',{bubbles:true}));}">
+    <input name="recherche" aria-label="Rechercher un élève" placeholder="Nom, prénom ou code Massar"><button class="secondary">Rechercher</button></form></div>
+  </section>`;
+};
+
+const statsBeforePeriodProgress=stats;
+stats=function(){
+  const group=cls();
+  return statsBeforePeriodProgress()+(group?portalPeriodProgress(group,dashboardPeriodStats(group)):'');
+};
+
+const moduleOrder=['home','classes','desc','cc','ai','livret','search','stats','releve','tarl','settings'];
+const moduleDescriptions={
+  classes:'Importer et gérer les listes',desc:'Consulter les barèmes et documents',
+  cc:'Saisir et exporter les notes',ai:'Évaluer les activités et consulter le bilan',
+  livret:'Consulter et modifier les compétences',search:'Retrouver un élève et son dossier',
+  stats:'Comparer les résultats de la période',releve:'Consulter, imprimer et exporter les résultats',
+  tarl:'Passer un test ou analyser les résultats',settings:'Configurer et sauvegarder les données'
+};
+const renderBeforePortal=render;
+render=function(){
+  renderBeforePortal();
+  const nav=$('#nav');
+  nav.innerHTML=moduleOrder.map(id=>{
+    const [, ,label]=pages.find(item=>item[0]===id);
+    return `<button type="button" data-module="${id}" class="nav-link ${id===current?'active':''}" ${id===current?'aria-current="page"':''} onclick="switchTo('${id}')"><span class="nav-glyph">${uiIcon(id)}</span><span>${esc(label)}</span></button>`;
+  }).join('');
+  const selectors=$('#portal-selectors');
+  const optionsClasses=current==='tarl'?currentTarlClasses():S.classes;
+  selectors.innerHTML=`<label>Classe <select aria-label="Classe active" id="portal-class" ${optionsClasses.length?'':'disabled'}>${optionsClasses.length?opt(optionsClasses.map(group=>[group.id,group.name]),ctx.classId):'<option>Aucune classe</option>'}</select></label>
+    <label>Période <select aria-label="Période active" id="portal-period" ${current==='tarl'?'disabled':''}>${opt(allowedPeriods(ctx.sem),ctx.period)}</select></label>`;
+  $('#portal-class').onchange=event=>{
+    ctx.classId=event.target.value;
+    if(current==='search')individualId=null;
+    render();
+  };
+  $('#portal-period').onchange=event=>{ctx.period=Number(event.target.value);render();};
+  document.body.dataset.portalModule=current;
+  const priorBadge=$('#portal-section-icon');
+  if(priorBadge)priorBadge.remove();
+  const title=$('#title');
+  const badge=document.createElement('span');
+  badge.id='portal-section-icon';
+  badge.className='portal-symbol noprint';
+  badge.innerHTML=uiIcon(current);
+  title.prepend(badge);
+  const brand=$('.brand small');
+  if(brand)brand.textContent='Espace enseignant';
+};
+
+let entryDraft=null, entryMutating=0, entrySaving=false, entryLocation=null, entrySaved=false;
+const entrySaveBase=save;
+const entryTableSelector='#view [data-direct-ai],#view [data-mark],#view [data-lf],#view [data-cc-direct],#view [data-livret-note],#view [data-livret-name],#view .filled-editor-card [data-kind],#view [onchange*="LivretCell"],#view .tarlcell,#view [onclick*="tarlQuickValue"]';
+function entrySnapshot(){
+  return {current,ctx:{...ctx},ccView,aiView,livretMode,filledLivretEditing,filledLivretEditKind,analyzedLivrets,analyzedLivretIndex,tarlWorkflow};
+}
+function entryLocationKey(state){
+  return JSON.stringify([state.current,state.ctx.classId,state.ctx.sem,state.ctx.period,state.ctx.cc,state.ctx.session,state.ctx.mode,state.ccView,state.aiView,state.livretMode,state.filledLivretEditing,state.filledLivretEditKind,state.analyzedLivretIndex,state.tarlWorkflow]);
+}
+function entryRestoreLocation(state){
+  ({current,ccView,aiView,livretMode,filledLivretEditing,filledLivretEditKind,analyzedLivrets,analyzedLivretIndex,tarlWorkflow}=state);
+  Object.assign(ctx,state.ctx);
+}
+function entryMutation(fn){
+  return function(...args){
+    if(entrySaving)return;
+    if(entryMutating)return fn.apply(this,args);
+    const initial=entryDraft||{state:clone(S),books:clone(analyzedLivrets),changed:false};
+    entryDraft=initial;
+    const before=JSON.stringify([S,analyzedLivrets]);
+    entryMutating++;
+    try{return fn.apply(this,args);}
+    finally{
+      entryMutating--;
+      if(before!==JSON.stringify([S,analyzedLivrets]))initial.changed=true;
+      if(!initial.changed)entryDraft=null;
+      paintEntryBar();
+    }
+  };
+}
+save=function(){
+  if(entryDraft){entryDraft.changed=true;return;}
+  return entrySaveBase();
+};
+const bindEntryBase=bindInputs;
+bindInputs=function(){
+  bindEntryBase();
+  document.querySelectorAll('#view [data-mark],#view [data-lf]').forEach(field=>{
+    if(field.onchange)field.onchange=entryMutation(field.onchange);
+  });
+};
+saveDirectCC=entryMutation(saveDirectCC);
+editLivretCell=entryMutation(editLivretCell);
+changeFilledLivretCell=entryMutation(changeFilledLivretCell);
+renameLivretColumnStudent=entryMutation(renameLivretColumnStudent);
+updateT=entryMutation(updateT);
+tarlQuickValue=entryMutation(tarlQuickValue);
+setTarlPresence=entryMutation(setTarlPresence);
+resetIndividualTarl=entryMutation(resetIndividualTarl);
+
+function entryCounts(){
+  const counts={done:0,partial:0,waiting:0};
+  const classify=(filled,expected)=>counts[expected&&filled===expected?'done':filled?'partial':'waiting']++;
+  if(current==='ai'&&['directParts','directTotal'].includes(aiView)){
+    for(const student of roster()){
+     const r=aiPeriodRow(student.id);
+     if(aiView==='directParts')classify(r.a.filter(Number.isFinite).length,4);
+     else classify(r.total!=null?2:r.started?1:0,2);
+    }
+  }else if(current==='tarl'){
+    for(const student of roster()){
+      const raw=tset()[student.id]||{},result=tarlLogic(raw);
+      classify(result.palier!=null||result.absent?2:Object.keys(raw).length?1:0,2);
+    }
+  }else if(current==='livret'){
+    const filled=filledLivretEditing&&analyzedLivrets[analyzedLivretIndex];
+    const model=filled||livretDisplayModel();
+    if(model){
+      const items=filled?orderLivretCompetences(model.sourceCompetences):livretDisplayCompetences(model);
+      for(const student of model.sourceStudents){
+        const entered=items.filter(item=>filled
+          ? cleanMastery(filledBookValue(model,item,student))||num(model.editedScores?.[item.code]?.[student.col]??model.originalValues?.[item.code]?.[student.col])!==null
+          : livretPresentationValue(model,item,student)).length;
+        classify(entered,items.length);
+      }
+    }
+  }else{
+    const type=current==='cc'?'CC':aiTypes.includes(aiView)?aiView:ctx.activity;
+    const scales=rubric(type)||[],rows=marks(type);
+    for(const student of roster()){
+      if(type==='CC'&&effectiveCC(student.id)!==null){classify(1,1);continue;}
+      classify(scales.filter(scale=>num(rows[student.id]?.[scale.code])!==null).length,type==='CC'&&ccView==='total'?1:scales.length);
+    }
+  }
+  return counts;
+}
+function paintEntryBar(){
+  const view=$('#view');
+  if(!view)return;
+  let bar=$('#entry-status-bar');
+  const editable=['cc','ai','livret','tarl'].includes(current)&&
+    (document.querySelector(entryTableSelector)||(current==='livret'&&filledLivretEditing));
+  if(!editable){bar?.remove();return;}
+  if(!bar){
+    bar=document.createElement('section');
+    bar.id='entry-status-bar';
+    bar.className='entry-status-bar noprint';
+    bar.setAttribute('aria-label','Suivi de la saisie');
+    view.prepend(bar);
+  }
+  const values=entryCounts();
+  bar.innerHTML=`<span class="entry-done">Terminés <b>${values.done}</b></span><span class="entry-partial">En cours <b>${values.partial}</b></span><span class="entry-waiting">À évaluer <b>${values.waiting}</b></span>
+  <span class="entry-state" role="status">${entrySaving?'Enregistrement…':entryDraft?.changed?'Modifications à enregistrer':entrySaved?'Enregistré':'Prêt pour la saisie'}</span>
+  <button type="button" onclick="commitEntryDraft()" ${entryDraft?.changed&&!entrySaving?'':'disabled'}>Enregistrer</button>`;
+  mountPeriodKeypadToggle(bar);deskEntry(bar);
+}
+async function commitEntryDraft(after){
+  const draft=entryDraft;
+  if(entrySaving)return;
+  if(!draft?.changed){after?.();return;}
+  entrySaving=true;
+  paintEntryBar();
+  try{
+    await saveQueue;
+    const snapshot=clone(S);
+    const booksChanged=JSON.stringify(draft.books)!==JSON.stringify(analyzedLivrets);
+    if(booksChanged)snapshot.savedAnalyzedLivrets=clone(analyzedLivrets);
+    await new Promise((resolve,reject)=>{
+      const transaction=db.transaction('data','readwrite');
+      transaction.oncomplete=resolve;
+      transaction.onabort=transaction.onerror=()=>reject(transaction.error);
+      transaction.objectStore('data').put(snapshot,'state');
+    });
+    if(booksChanged)S.savedAnalyzedLivrets=snapshot.savedAnalyzedLivrets;
+    entryDraft=null;
+    entrySaved=true;
+    $('#status').textContent='✓ Données enregistrées localement';
+    cloudSchedule();
+    after?.();
+  }catch(error){
+    note('Enregistrement impossible. Les modifications sont toujours disponibles dans cette grille.');
+  }finally{
+    entrySaving=false;
+    paintEntryBar();
+  }
+}
+function chooseEntryExit(after){
+  if(entrySaving)return;
+  const d=dialog('<h2>Quitter la saisie ?</h2><p>Vous avez des modifications en attente.</p><div class="row"><button type="button" data-entry-save>Confirmer et enregistrer</button><button type="button" class="secondary" data-entry-discard>Abandonner les modifications</button><button type="button" class="secondary" data-entry-stay>Continuer la saisie</button></div>');
+  d.querySelector('[data-entry-stay]').onclick=()=>d.close();
+  d.querySelector('[data-entry-save]').onclick=()=>{d.close();commitEntryDraft(after);};
+  d.querySelector('[data-entry-discard]').onclick=()=>{
+    const originalBooks=analyzedLivrets;
+    S=entryDraft.state;
+    analyzedLivrets=entryDraft.books;
+    entryDraft=null;
+    entrySaved=false;
+    d.close();
+    after(originalBooks);
+  };
+}
+const renderEntryBase=render;
+render=function(){
+  const next=entrySnapshot();
+  if(entryDraft?.changed&&entryLocation&&entryLocationKey(next)!==entryLocationKey(entryLocation)){
+    entryRestoreLocation(entryLocation);
+    chooseEntryExit(originalBooks=>{
+      if(originalBooks&&next.analyzedLivrets===originalBooks)next.analyzedLivrets=analyzedLivrets;
+      entryRestoreLocation(next);
+      render();
+    });
+    return;
+  }
+  if(entryLocation&&entryLocationKey(next)!==entryLocationKey(entryLocation))entrySaved=false;
+  renderEntryBase();
+  document.querySelectorAll('#view [data-livret-note],#view [data-student-column]').forEach(field=>{
+    if(field.onchange)field.onchange=entryMutation(field.onchange);
+  });
+  entryLocation=entrySnapshot();
+  paintEntryBar();
+  if(current==='livret'){
+    const imported=analyzedLivrets[analyzedLivretIndex],model=imported||livretDisplayModel();
+    if(model){
+      const panel=document.createElement('section');
+      panel.className='card livret-screen-figures noprint';
+      panel.innerHTML=printableLivretDistribution(model,Boolean(imported));
+      $('#view').append(panel);
+    }
+  }
+};
+if(typeof window!=='undefined'){
+  window.addEventListener('beforeunload',event=>{
+    if(entryDraft?.changed||entrySaving){event.preventDefault();event.returnValue='';}
+  });
+}
+
+// Les mêmes données alimentent les graphiques, le relevé imprimé et l’export.
+periodStats=function(){
+  const ccRows=[1,2,3].map(control=>marks('CC',ctx.period,control,ctx.sem));
+  const aiRows=aiTypes.map(type=>marks(type,ctx.period,0,ctx.sem));
+  const hasScore=row=>Object.values(row||{}).some(value=>num(value)!==null);
+  const rows=roster().map(student=>{
+    const summary=evaluationSummary(student.id);
+    return {s:student,cc:summary.ccMean,ai:summary.ai,bilan:summary.average,
+      ccStarted:summary.cc.some(value=>value!==null)||ccRows.some(rows=>hasScore(rows[student.id])),
+      aiStarted:summary.ai!==null||summary.activities.some(Number.isFinite)||aiRows.some(rows=>hasScore(rows[student.id]))};
+  });
+  const groups=[
+    ['Activités intégrées','ai',row=>row.aiStarted],
+    ['Contrôles continus · moyenne des 3 CC','cc',row=>row.ccStarted],
+    ['Bilan de la période','bilan',row=>row.ccStarted||row.aiStarted]
+  ].map(([title,key,started])=>{
+    const counts=bands.map(()=>0);
+    let sum=0,done=0;
+    for(const row of rows){
+      const score=row[key];
+      counts[bands.indexOf(aggregateBand(score,started(row)))]++;
+      if(score!==null){sum+=score;done++;}
+    }
+    return {title,key,counts,mean:done?rnd(sum/done):null,done};
+  });
+  return {rows,groups};
+};
+
+function livretPeriodOverview(model,filled){
+  const group=cls();
+  if(!group?.students.length)return '';
+  if(filled){
+    const declared=String(model.meta?.className||'').trim();
+    const period=Number(String(model.meta?.period||'').match(/[1-5]/)?.[0]);
+    if(!declared||norm(declared)!==norm(group.name)||period!==ctx.period)return '';
+  }
+  return periodOverview();
+}
+function periodOverview(){
+  const {rows,groups}=periodStats();
+  const [ai,cc,bilan]=groups;
+  const count=rows.length, ab=bilan.counts[0]+bilan.counts[1], d=bilan.counts[3];
+  const labels=['A','B','C','D','NA','INC'];
+  const colors=['#76be20','#08b5e8','#efb418','#e6335e','#879ab3','#ab42e5'];
+  const percent=(n,total)=>total?Math.round(100*n/total):null;
+  const ratios=[['Évalués',bilan.done,count,colors[1]],['Maîtrise A/B',ab,bilan.done,colors[0]],['À accompagner (D)',d,bilan.done,colors[3]]];
+  const cards=[['Effectif',count],['Bilans complets',bilan.done+' / '+count],['Moyenne de la période',bilan.mean===null?'—':fmt(bilan.mean)+' /20'],['Niveaux A et B',bilan.done?ab+' / '+bilan.done:'—']];
+  return `<section class="period-overview" aria-label="Statistiques de la période">
+    <h2>Statistiques · ${esc(cls()?.name||'')} · Semestre ${ctx.sem} · Période ${ctx.period}</h2>
+    <div class="period-indicators">${cards.map(([label,value])=>`<div><span>${label}</span><b>${value}</b></div>`).join('')}</div>
+    <div class="period-rings">${ratios.map(([label,n,total,color])=>{
+      const value=percent(n,total);return `<div><div class="period-ring" style="--ring:${color};--share:${value??0}%"><b>${value===null?'—':value+' %'}</b></div><strong>${label}</strong><small>${n} / ${total}</small></div>`;
+    }).join('')}</div>
+    <div class="period-figures">${[ai,cc,bilan].map(group=>`<figure class="period-figure"><figcaption><strong>${esc(group.title)}</strong><b>${group.mean===null?'—':fmt(group.mean)+' /20'}</b><small>${group.done} / ${count} élèves évalués</small></figcaption><div class="period-bars">${group.counts.map((value,i)=>`<div aria-label="${labels[i]} : ${value}"><b>${value}</b><div class="period-track"><i style="height:${count?100*value/count:0}%;background:${colors[i]}"></i></div><strong>${labels[i]}</strong></div>`).join('')}</div></figure>`).join('')}</div>
+    <p class="period-legend">Bilan : ${periodCCWeight()} % CC + ${100-periodCCWeight()} % AI. Le bilan est calculé lorsque les trois CC et le total AI sont disponibles.</p>
+    <p class="period-legend">A : avancée · B : bonne · C : faible · D : non-maîtrise · NA : non évalué · INC : saisie incomplète.</p>
+  </section>`;
+}
+
+stats=function(){
+  if(!cls())return noClass();
+  return filters()+`<div class="toolbar noprint"><button class="secondary" onclick="setGlobalBands()">Configurer les seuils</button><button class="secondary" onclick="statDetail('complete')">Bilans complets</button><button class="secondary" onclick="statDetail('incomplete')">À compléter</button><button onclick="exportPeriodStats()">Exporter Excel</button><button onclick="printPeriodStats()">Imprimer / PDF</button></div>`+
+    periodOverview()+portalPeriodProgress(cls(),dashboardPeriodStats(cls()));
+};
+
+const homeBeforeModuleCards=home;
+home=function(){
+  const modules=moduleOrder.filter(id=>id!=='home');
+  const launcher=`<section class="studio-launcher noprint"><h2>Outils pédagogiques</h2><div class="studio-module-grid">${modules.map(id=>{
+    const [, ,label]=pages.find(item=>item[0]===id);
+    return `<button type="button" class="studio-module" data-module="${id}" onclick="switchTo('${id}')"><span class="studio-module-icon">${uiIcon(id)}</span><span class="studio-module-copy"><strong>${esc(label)}</strong><small>${esc(moduleDescriptions[id])}</small></span><span class="studio-module-arrow" aria-hidden="true">›</span></button>`;
+  }).join('')}</div></section>`;
+  const overview=homeBeforeModuleCards();
+  return overview.replace('<h2>Statistiques de la période ',launcher+'<h2>Statistiques de la période ');
+};
+
+let keypadCollapsed=false;
+function mountPeriodKeypadToggle(bar){
+  const layout=$('#view .grade-grid-fixed');
+  const keypad=layout&&[...layout.children].find(child=>child.classList.contains('fixed-keypad'));
+  if(!keypad)return;
+  const toggle=document.createElement('button');
+  toggle.type='button';
+  toggle.className='secondary';
+  function update(){
+    layout.classList.toggle('period-keypad-hidden',keypadCollapsed);
+    toggle.textContent=keypadCollapsed?'Afficher le clavier':'Masquer le clavier';
+    toggle.setAttribute('aria-expanded',String(!keypadCollapsed));
+  }
+  toggle.onclick=()=>{keypadCollapsed=!keypadCollapsed;update();};
+  bar.insertBefore(toggle,bar.lastElementChild);
+  update();
+};
+
+function columnProfile(label,values,max){
+ const notes=values.filter(Number.isFinite),n=notes.length;
+ return {label,max,n,mean:n?notes.reduce((a,b)=>a+b,0)/n:null,notes};
+}
+function tableProfiles(section){
+ const rows=roster(),profile=(label,max,fn)=>columnProfile(label,rows.map(s=>fn(s.id)),max);
+ if(section==='ai'){
+   const data=rows.map(s=>aiPeriodRow(s.id));
+   const parts=['LF','CO','PO','PD'].map(t=>columnProfile(t,data.map(r=>r.a[aiTypes.indexOf(t)]),5));
+   if(aiTypes.includes(aiView))return [profile(aiView,5,id=>total(marks(aiView)[id],rubric(aiView)))];
+   return [columnProfile('Total AI',data.map(r=>r.total),20),...parts];
+ }
+ const data=marks('CC');
+ return [profile('CC '+ctx.cc,20,id=>effectiveCC(id)),...(ccView==='notes'?(rubric('CC')||[]).map(item=>profile(item.code,item.max,id=>num(data[id]?.[item.code]))):[])];
+}
+evaluationDashboard=function(section){
+ const profiles=tableProfiles(section),n=roster().length,p=profiles[0];
+ const colors=['#da485e','#edaf24','#3274db','#159b75'];
+ const counts=dashboardCounts(p.notes,p.max);
+ const labels=counts.map((_,i)=>fmt(i*p.max/4)+(i===3?' à ':' à < ')+fmt((i+1)*p.max/4));
+ const parts=profiles.map((q,i)=>'<div style="--accent:'+colors[(i+2)%4]+'"><strong>'+esc(q.label)+' /'+q.max+'</strong><b>'+(q.n?fmt(q.mean):'—')+'</b><span>'+q.n+' sur '+n+' · saisies</span><progress max="'+(n||1)+'" value="'+q.n+'"></progress></div>').join('');
+ let extra='';
+ if(section==='cc'&&profiles.length>1){
+   const columns=profiles.slice(1),scale=rubric('CC');
+   extra=table(['Maîtrise',...columns.map(q=>esc(q.label))],['A','B','C','D','Sans seuil ou note'].map((level,i)=>[level,...columns.map((q,j)=>i===4?n-q.notes.filter(v=>mastery(v,scale[j])!=='N/A').length:q.notes.filter(v=>mastery(v,scale[j])===level).length)]));
+ }
+ return '<section class="local-report"><h3>'+esc(cls().name)+' · Période '+ctx.period+' · '+esc(p.label)+' /'+p.max+'</h3><div class="local-means">'+parts+'</div><p>Moyennes par colonne · '+(n-p.n)+' sans note pour '+esc(p.label)+' · Répartition des '+p.n+' notes disponibles</p>'+distributionDashboard(labels,counts,p.label,colors)+extra+'</section>';
+};
+printableLivretDistribution=filledLivretPrintCounts;
+livretAnalysis=()=>'';
+if(typeof document!=='undefined'){
+ let pending;
+ function updateLocal(){
+   if(!['ai','cc','livret'].includes(current))return;
+   clearTimeout(pending);
+   pending=setTimeout(()=>{
+     if(current!=='livret'){refreshGradeDashboard();return}
+     const panel=$('#view .livret-screen-figures'),book=analyzedLivrets[analyzedLivretIndex],model=book||livretDisplayModel();
+     if(panel&&model)panel.innerHTML=printableLivretDistribution(model,!!book);
+   },90);
+ }
+ for(const event of ['change','input','click'])document.addEventListener(event,updateLocal,true);
+}
+
+// Navigation et fenêtres de RiyadaNote
+const deskLabels={home:'Tableau de bord',classes:'Élèves et classes',desc:'Descriptifs de la DC',cc:'Contrôles continus',ai:'Activités intégrées',livret:'Livrets de compétences',search:'Recherche élève',stats:'Statistiques',releve:'Relevé général',settings:'Paramètres',tarl:'TaRL'};
+const deskModules=moduleOrder.filter(k=>k!=='tarl'&&k!=='home');
+const deskColors={home:'#ff9e18',classes:'#2089fc',desc:'#ef378d',cc:'#ff8708',ai:'#7acb22',livret:'#a348ff',search:'#ef4069',stats:'#526cff',releve:'#0bb7ca',settings:'#f32a83',tarl:'#2779fc'};
+const deskIcon=k=>'<span class="desk-icon" aria-hidden="true" style="--ink:'+deskColors[k]+'">'+uiIcon(k)+'</span>';
+const deskHomeBase=homeBeforeModuleCards;
+home=function(){
+ const tiles=deskModules.map(k=>`<button type="button" data-module="${k}" class="desk-module" style="--ink:${deskColors[k]}" onclick="switchTo('${k}')" title="${esc(moduleDescriptions[k])}">${deskIcon(k)}<strong>${deskLabels[k]}</strong><span class="desk-open">Ouvrir</span></button>`).join('');
+ return '<section class="desk-nine noprint">'+tiles+'</section><details class="desk-more noprint"><summary>Suivi de la période '+ctx.period+' · Accès rapides</summary>'+deskHomeBase()+'</details>';
+};
+let deskQuery='';
+search=function(){
+ return `<div class="desk-find noprint">${uiIcon('search')}<input id="query" aria-label="Nom, prénom ou code Massar" value="${esc(deskQuery)}" oninput="searchResult()" placeholder="Nom, prénom ou code Massar"><button onclick="searchResult()">Rechercher</button></div>
+ <div class="desk-columns"><section class="desk-list noprint"><h2>Résultats <small id="desk-found"></small></h2><div id="results"></div></section>
+ <section class="desk-student">${individualId&&roster().some(s=>s.id===individualId)?studentCard():'<div class="desk-empty">'+deskIcon('search')+'<h2>Fiche individuelle</h2><p>Sélectionnez un élève dans les résultats.</p></div>'}</section></div>`;
+};
+searchResult=function(){
+ const input=$('#query');if(!input)return;
+ deskQuery=input.value;
+ const clean=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ const words=clean(deskQuery).split(/\s+/);
+ const found=words[0]?S.classes.flatMap(c=>c.students.filter(s=>words.every(w=>clean([s.name,s.latinName,s.code].join(' ')).includes(w))).map(s=>({c,s}))):[];
+ const list=$('#results');list.replaceChildren();
+ $('#desk-found').textContent=found.length+' élève'+(found.length>1?'s':'');
+ if(!found.length){list.textContent=words[0]?'Aucun élève trouvé.':'Saisissez un nom ou un code Massar.';return;}
+ for(const {c,s} of found){
+   const b=document.createElement('button');b.className=individualId===s.id&&ctx.classId===c.id?'desk-hit chosen':'desk-hit';
+   b.innerHTML='<b dir="auto">'+esc(s.latinName||s.name)+'</b><small>'+esc(c.name)+' · '+esc(s.code)+'</small>';b.onclick=()=>showIndividual(c.id,s.id);list.append(b);
+ }
+};
+function deskDescriptor(k){
+ const [level,period,type]=k.split('|'),items=S.descs[k];if(!items)return;
+ const sum=items.reduce((a,c)=>a+c.max,0);
+ const data=[['Niveau',level],['Période','S'+ctx.sem+' · P'+period],['Type',type],['Barème',fmt(sum)+' pts']];
+ const summary='<div class="local-means">'+data.map(([name,value])=>'<div><strong>'+esc(name)+'</strong><b>'+esc(value)+'</b></div>').join('')+'</div>';
+ const labels=['Résumé','Activités','Notation et seuils'];
+ const detail=[summary+'<p>'+items.length+' éléments · '+esc(typeNames[type])+'</p>',table(['Code','Compétence','Points'],items.map(c=>[esc(c.code),esc(c.label||competencyLabels[c.code]||c.code),fmt(c.max)])),table(['Code','Barème','Minimum A','Minimum B','Minimum C'],items.map(c=>[esc(c.code),fmt(c.max),fmt(c.a),fmt(c.b),fmt(c.c)]))];
+ const d=dialog('<h2>'+esc(level)+' · '+esc(typeNames[type])+'</h2><div class="row desk-tabs">'+labels.map(l=>'<button>'+l+'</button>').join('')+'</div><section class="desk-detail"></section>');
+ const buttons=[...d.querySelectorAll('.desk-tabs button')];buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(o=>o.classList.toggle('secondary',o!==b));d.querySelector('.desk-detail').innerHTML=detail[i]});buttons[0].click();
+}
+function arrangeDescriptors(view){
+ const select=view.querySelector('select[onchange*="descriptorLevel"]');
+ if(!select)return;
+ const filter=document.createElement('div');filter.className='desk-filters noprint';
+ const make=(text,items,active,set)=>{
+   const row=document.createElement('div');row.innerHTML='<strong>'+text+'</strong>';
+   for(const option of items){const b=document.createElement('button');b.textContent=option;b.className=option===active?'':'secondary';b.onclick=()=>{set(option);render()};row.append(b)}
+   filter.append(row);
+ };
+ make('Niveau scolaire',levels,descriptorLevel,v=>descriptorLevel=v);
+ make('Période scolaire',allowedPeriods(ctx.sem),ctx.period,v=>ctx.period=Number(v));
+ const toolbar=select.closest('.toolbar');toolbar.before(filter);toolbar.hidden=true;toolbar.classList.add('desk-hidden');
+ for(const b of view.querySelectorAll('button[onclick^="archiveDesc("]')){
+   const key=b.getAttribute('onclick').split("'")[1],card=b.closest('.card');
+   if(!card||!S.descs[key])continue;
+   const open=document.createElement('button');open.textContent='Ouvrir';open.className='noprint';open.onclick=()=>deskDescriptor(key);b.before(open);
+   card.classList.add('desk-desc');card.querySelector('h2').insertAdjacentHTML('beforeend','<small>'+esc(descriptorLevel)+' · P'+ctx.period+' · '+S.descs[key].length+' éléments</small>');
+ }
+}
+function deskReturn(){
+ if(current==='cc')setCCView('menu');
+ else if(current==='ai')setAIView('menu');
+ else if(current==='livret'&&filledLivretEditing){closeFilledLivretEditor()}
+ else switchTo('home');
+}
+function deskEntry(bar){
+ if(!['ai','cc','livret'].includes(current))return;
+ deskAppreciations();
+ const keypad=$('#view .fixed-keypad');
+ if(keypad){
+  const counts=entryCounts(),n=counts.done+counts.partial+counts.waiting;
+  keypad.querySelector('.desk-progress')?.remove();
+  keypad.insertAdjacentHTML('beforeend','<div class="desk-progress">'+counts.done+' / '+n+' élèves évalués · '+(n?Math.round(100*counts.done/n):0)+' %<progress max="'+(n||1)+'" value="'+counts.done+'"></progress></div>');
+ }
+ const title=current==='cc'?'Contrôle continu n° '+ctx.cc:current==='ai'?(aiView==='directTotal'?'Total AI /20':aiView==='directParts'?'Activités /5':typeNames[ctx.activity]):'Livret de compétences';
+ const m=current==='livret'?analyzedLivrets[analyzedLivretIndex]:null;
+ const group=m?m.meta?.className||m.name:cls()?.name;
+ const label=m?m.meta?.period||'':'P'+ctx.period;
+ bar.insertAdjacentHTML('afterbegin','<button type="button" onclick="deskReturn()">← Retour</button><span class="desk-context">'+esc(title)+'<small>'+esc(group||'')+' · '+esc(label)+'</small></span>');
+}
+function deskDirectPanel(){
+ const card=$('#view .cc-direct-card');if(!card||card.closest('.grade-grid-fixed'))return;
+ const fields=[...card.querySelectorAll('input[data-cc-direct]')];if(!fields.length)return;
+ fields.forEach(e=>{e.dataset.studentName=roster().find(s=>s.id===e.dataset.ccDirect)?.name||'';e.dataset.code='CC '+ctx.cc});
+ const panel=mountNumericKeypad(fields),wrap=document.createElement('div');
+ wrap.className='grade-grid-fixed entry-focus-target';card.classList.remove('entry-focus-target');card.before(wrap);panel.classList.add('fixed-keypad');wrap.append(card,panel);paintEntryBar();
+}
+function deskSettings(view){
+ const cards=[...view.children].filter(c=>c.classList.contains('card')&&c.querySelector('h2'));
+ if(cards.length<2)return;
+ const tabs=document.createElement('div');tabs.className='desk-tabs row noprint';
+ const buttons=cards.map(card=>{const b=document.createElement('button');b.textContent=card.querySelector('h2').textContent;b.onclick=()=>{cards.forEach((el,j)=>{buttons[j].classList.toggle('secondary',el!==card);el.classList.toggle('desk-hidden',el!==card)})};tabs.append(b);return b});
+ cards[0].before(tabs);buttons[0].click();
+}
+const deskRender=render;
+render=function(){
+ deskRender();
+ const view=$('#view');if(!view)return;
+ if(view.querySelector(':scope > .desk-stamp'))return;
+ view.insertAdjacentHTML('beforeend','<span hidden class="desk-stamp"></span>');
+ document.body.classList.add('rn-desk');
+ document.body.style.setProperty('--desk-tone',deskColors[current]);
+ const nav=$('#nav');
+ nav.innerHTML=['home',...deskModules].map(k=>`<button type="button" data-module="${k}" style="--ink:${deskColors[k]}" class="nav-link ${k===current?'active':''}" ${current===k?'aria-current="page"':''} onclick="switchTo('${k}')">${deskIcon(k)}<span>${deskLabels[k]}</span></button>`).join('');
+ const top=$('.portal-top'),title=$('#title');
+ title.innerHTML=deskIcon(current)+'<span>'+(current==='home'?'RiyadaNote<small>Français · '+esc(S.settings.year)+'</small>':deskLabels[current])+'</span>';
+ if(!top.querySelector('#title'))top.prepend(title);
+ const theme=$('#theme');theme.innerHTML='☾ Mode sombre <i></i>';theme.setAttribute('aria-pressed',String(!!S.settings.theme));
+ if(!$('#desk-tarl'))theme.parentElement.insertAdjacentHTML('afterbegin',`<button type="button" id="desk-tarl" onclick="switchTo('tarl')">${deskIcon('tarl')}TaRL</button>`);
+ const selectors=$('#portal-selectors');
+ selectors.classList.toggle('desk-hidden',!!view.querySelector('[data-ctx="classId"]')||['desc','settings','tarl','search'].includes(current)||!!(current==='livret'&&analyzedLivrets[analyzedLivretIndex]));
+ view.querySelector('.workspace-strip')?.remove();
+ if(current==='search')searchResult();
+ if(current==='livret'&&!analyzedLivrets[analyzedLivretIndex]){
+   for(const t of view.querySelectorAll('table')){
+    const head=t.tHead?.rows[0];
+    if(!head||!head.querySelector('th')||!head.textContent.includes('CE1'))continue;
+    const pd=[...head.cells].findIndex(x=>x.textContent.trim()==='PD');
+    if(pd>=0&&head.cells[1]?.textContent.trim()==='Élève')for(const r of t.rows)r.cells[pd]?.remove();
+   }
+ }
+ if(current==='desc')arrangeDescriptors(view);
+ if(current==='settings')deskSettings(view);
+ if(current==='cc'&&ccView==='total')deskDirectPanel();
+ if(current==='ai'&&['directParts','directTotal'].includes(aiView))mountAIEntry();
+ const isGrid=!!view.querySelector('#entry-status-bar')&&(current==='cc'||current==='ai'||(current==='livret'&&filledLivretEditing));
+ document.body.classList.toggle('desk-writing',isGrid);
+ const statsBlock=view.querySelector('.screen-results-dashboard,.livret-screen-figures,.period-overview,.tarl-report-stats');
+ if(statsBlock&&current!=='stats'){
+  const jump=document.createElement('button');jump.className='noprint desk-jump';jump.textContent='Statistiques ↓';jump.onclick=()=>statsBlock.scrollIntoView({behavior:'smooth'});
+  (view.querySelector('.toolbar')||view).append(jump);
+ }
+ if(current==='livret'&&!analyzedLivrets[analyzedLivretIndex]){
+  const tiles=view.querySelector('.grid:has(button.tile)');
+  if(tiles){
+   const actions=[...view.querySelectorAll('button')].filter(b=>/Exporter.*livret/i.test(b.textContent));
+   const exp=actions.find(b=>b.getAttribute('onclick')||b.onclick);
+   if(exp&&templateFor('LIVRET')){const b=document.createElement('button');b.className='tile';b.style.setProperty('--accent','#78bd22');b.innerHTML='<span>📤</span>Exporter le livret<small>Classeur rempli</small>';b.onclick=()=>exp.click();tiles.append(b)}
+   tiles.classList.add('desk-books');
+  }
+ }
+ if(current==='stats'){
+  const filter=view.querySelector('[data-ctx="classId"]')?.closest('.toolbar');
+  filter?.insertAdjacentHTML('beforeend','<div class="desk-meta"><small>Contexte</small>'+esc(cls()?.name||'')+' · '+esc(S.settings.year)+'</div>');
+ }
+};
+function deskAppreciations(){
+ if(!['cc','ai'].includes(current))return;
+ const grid=$('#view [data-mark],#view [data-cc-direct]')?.closest('table');
+ if(!grid?.tHead||!grid.tBodies.length)return;
+ const h=grid.tHead.rows[0];
+ if(!h.querySelector('.desk-mention'))h.insertAdjacentHTML('beforeend','<th class="desk-mention">Appréciation</th>');
+ const words={A:'Maîtrise avancée',B:'Bonne maîtrise',C:'Faible maîtrise',D:'Non-maîtrise',INC:'En cours','N/A':'Non évalué'};
+ const criteria=current==='cc'?rubric('CC'):rubric(ctx.activity);
+ for(const row of grid.tBodies[0].rows){
+   const fields=[...row.querySelectorAll('[data-mark],[data-cc-direct]')];
+   if(!fields.length)continue;
+   const id=fields[0].dataset.id||fields[0].dataset.ccDirect;
+   const score=current==='cc'?effectiveCC(id):total(marks(ctx.activity)[id],criteria);
+   const entered=fields.some(e=>e.value!=='');
+   const band=score==null?(entered?'INC':'N/A'):current==='ai'?aiLevel(score):aggregateBand(score,true);
+   let cell=row.querySelector('.desk-mention');
+   if(!cell){cell=row.insertCell();cell.className='desk-mention'}
+   cell.innerHTML='<span class="desk-band" data-band="'+band+'">'+words[band]+'</span>';
+   if(current==='cc'&&ccView==='notes'){
+    const level=row.querySelector('[id^="level-"]'),sum=row.querySelector('[id^="total-"]');
+    if(level)level.innerHTML=badge(band);
+    if(sum){sum.textContent=fmt(score);sum.title=directCC(id)!=null?'Note directe prioritaire':'Total des compétences'}
+    fields.forEach((field,i)=>{
+     const v=num(field.value),scale=criteria?.[i];
+     field.dataset.band=scale&&v!=null?mastery(v,scale):'';
+    });
+   }
+ }
+}
+
+// Les valeurs directes restent séparées des grilles détaillées et des modèles Excel.
+const aiCodes=['LF','CO','PO','PD'];
+function aiDirectKey(period=ctx.period,sem=ctx.sem){return [cls()?.id,sem,period].join('|')}
+function aiInputs(id,period=ctx.period,sem=ctx.sem){return S.aiDirect?.[aiDirectKey(period,sem)]?.[id]||{}}
+function activityNote(id,type,period=ctx.period,sem=ctx.sem){
+ return aiInputs(id,period,sem)[type]??total(marks(type,period,0,sem)[id],rubric(type,period));
+}
+function aiPeriodRow(id,period=ctx.period,sem=ctx.sem){
+ const raw=aiInputs(id,period,sem),a=aiTypes.map(type=>activityNote(id,type,period,sem));
+ const detailed=aiTypes.some(type=>Object.values(marks(type,period,0,sem)[id]||{}).some(v=>num(v)!==null));
+ const complete=a.every(Number.isFinite);
+ const sum=complete?rnd(a.reduce((acc,v)=>acc+v,0)):null;
+ const started=detailed||a.some(Number.isFinite);
+ const imported=!started&&sem===1?storedMassarScore(cls()?.id,id,'AI',period,sem):null;
+ const result=raw.AI??sum??imported;
+ return {a,total:result,started:started||result!=null,sum,origin:raw.AI!=null?'Total saisi':complete?'Somme des 4 activités':imported!=null?'Total importé':started?'En cours':'À évaluer'};
+}
+function setAINote(id,type,value){
+ if(![...aiCodes,'AI'].includes(type)||!roster().some(s=>s.id===id))return false;
+ if(value!=null&&(!Number.isFinite(value)||value<0||value>(type==='AI'?20:5)||!Number.isInteger(value*4)))return false;
+ const k=aiDirectKey();
+ if(value===null){
+  const rows=S.aiDirect?.[k];
+  if(rows?.[id]){
+   delete rows[id][type];
+   if(!Object.keys(rows[id]).length)delete rows[id];
+   if(!Object.keys(rows).length)delete S.aiDirect[k];
+  }
+ }else{
+  S.aiDirect??={};S.aiDirect[k]??={};S.aiDirect[k][id]??={};S.aiDirect[k][id][type]=value;
+ }
+ return true;
+}
+function aiDirectPage(){
+ const totalOnly=aiView==='directTotal';
+ const row=(s,i)=>{
+  const result=aiPeriodRow(s.id);
+  const cells=[...aiCodes,'AI'].map(code=>{
+    const val=code==='AI'?result.total:result.a[aiTypes.indexOf(code)];
+    if(totalOnly!==(code==='AI'))return '<strong data-auto-ai="'+code+'">'+(val==null?'—':fmt(val))+'</strong>';
+    const max=code==='AI'?20:5,manual=aiInputs(s.id)[code]!=null;
+    return '<input type="number" min="0" max="'+max+'" step="0.25" inputmode="decimal" data-direct-ai="'+esc(s.id)+'" data-code="'+code+'" data-student-name="'+esc(s.name)+'" aria-label="'+esc(s.name+' · '+code+' /'+max)+'" value="'+(val??'')+'" data-manual="'+manual+'" onchange="changeAINote(this)">';
+  });
+  return [i+1,esc(s.code),esc(s.latinName||s.name),...cells,'<span data-ai-origin>'+result.origin+'</span>'];
+ };
+ return filters()+'<div class="toolbar noprint"><button class="secondary" onclick="setAIView(\''+(totalOnly?'directParts':'directTotal')+'\')">'+(totalOnly?'Saisir les quatre notes /5':'Saisir le total /20')+'</button><button onclick="setAIView(\'bilan\')">Bilan AI</button><button onclick="exportAIBilan()">Excel</button><button onclick="window.print()">Imprimer / PDF</button></div>'+
+ '<div class="card ai-entry-card"><h2>'+(totalOnly?'Note totale AI /20':'Notes par activité /5')+'</h2><p class="noprint">Les notes directes sont encadrées en bleu. Effacez une note directe pour retrouver le calcul automatique. Un total saisi sur 20 reste prioritaire et ne crée aucune note sur 5.</p>'+
+ table(['N°','Code Massar','Nom et prénom','LF /5','CO /5','PO /5','PD /5','AI /20','Origine du total'],roster().map(row))+'</div>';
+}
+function updateAIRow(field){
+ const id=field.dataset.directAi,row=field.closest('tr'),res=aiPeriodRow(id);
+ for(const el of row.querySelectorAll('[data-direct-ai],[data-auto-ai]')){
+   const code=el.dataset.code||el.dataset.autoAi,val=code==='AI'?res.total:res.a[aiTypes.indexOf(code)];
+   if(el.tagName==='INPUT'){el.value=val??'';el.dataset.manual=String(aiInputs(id)[code]!=null)}
+   else el.textContent=val==null?'—':fmt(val);
+ }
+ row.querySelector('[data-ai-origin]').textContent=res.origin;
+}
+const changeAINote=entryMutation(function(field){
+ const v=field.value===''?null:num(field.value);
+ if(field.validity.badInput||!field.validity.valid||!setAINote(field.dataset.directAi,field.dataset.code,v)){
+   note('Saisissez une note entre 0 et '+field.max+' par quart de point.');
+ }
+ updateAIRow(field);
+ refreshGradeDashboard();
+});
+function mountAIEntry(){
+ const card=$('#view .ai-entry-card');if(!card)return;
+ const fields=[...card.querySelectorAll('[data-direct-ai]')];if(!fields.length)return;
+ const panel=mountNumericKeypad(fields),wrap=document.createElement('div');
+ wrap.className='grade-grid-fixed entry-focus-target';
+ card.before(wrap);wrap.append(card,panel);panel.classList.add('fixed-keypad');
+ fields.forEach((field,i)=>field.onkeydown=e=>{
+   if(e.key==='Enter'){e.preventDefault();field.blur();fields[i+1]?.focus();fields[i+1]?.select()}
+ });
+ card.insertAdjacentHTML('afterbegin','<div class="row entry-focus-tools noprint"><button id="entryFocusButton" class="secondary" onclick="toggleEntryFocus()">Agrandir le tableau</button></div>');
+ updateEntryFocus();paintEntryBar();
+}
+function personalTarl(student,session){
+ const clean=value=>String(value??'').trim().replace(/\s+/g,'').toUpperCase();
+ const code=clean(student.code);
+ if(!code||['NA','N/A','-','—'].includes(code))return {status:'Code Massar manquant'};
+ const groups=S.tarlClasses?.[session]||[];
+ const matches=[];
+ for(const group of groups){
+   for(const candidate of group.students||[]){
+    if(clean(candidate.code)!==code)continue;
+    const raw=S.tarl?.[group.id+'|'+session]?.[candidate.id];
+    if(raw)matches.push({raw,group});
+   }
+ }
+ const exact=matches.filter(x=>norm(x.group.name)===norm(cls()?.name));
+ const candidates=exact.length?exact:matches;
+ if(candidates.length>1)return {status:'Plusieurs fiches TaRL'};
+ const raw=candidates[0]?.raw??S.tarl?.[cls()?.id+'|'+session]?.[student.id];
+ if(!raw)return {status:'Non renseigné'};
+ const res=tarlLogic(raw);
+ if(res.absent)return {status:'Absent'};
+ const status=res.palier!=null?'Palier '+res.palier:tkeys.some(k=>raw[k]===0||raw[k]===1)?'En cours':'Non évalué';
+ return {status,palier:res.palier,data:res.data};
+}
+function personalTarlTable(student){
+ const tests=['Initial','Final'].map(q=>personalTarl(student,q));
+ const rows=tests.map((r,i)=>[i?'Post-test':'Positionnement',...tkeys.map(k=>[0,1].includes(r.data?.[k])?r.data[k]:'—'),r.status]);
+ const delta=tests.every(r=>r.palier!=null)?tests[1].palier-tests[0].palier:null;
+ const trend=delta==null?'':delta===0?'Palier stable':(delta>0?'+':'')+delta+' palier'+(Math.abs(delta)>1?'s':'');
+ return '<h3>TaRL</h3>'+table(['Test',...tkeys,'Résultat'],rows)+(trend?'<p><b>Progression</b> · '+trend+'</p>':'');
+}
+function aiBookRow(model,source,filled){
+ if(!filled){
+  const student=linkedLivretStudent(model,source);
+  return student?aiPeriodRow(student.id):null;
+ }
+ const period=Number(String(model.meta?.period||'').match(/[1-5]/)?.[0]);
+ const group=cls(),label=norm(model.meta?.className);
+ if(!group||!label||!period||label!==norm(group.name))return null;
+ const student=filledLivretLinkedStudent(model,source,group);
+ if(!student)return null;
+ const sem=period<=2?1:2;
+ return aiPeriodRow(student.id,period,sem);
+}
+function bookAI(model,source,filled=false,print=false){
+ const n=aiBookRow(model,source,filled)?.total;
+ return n==null?'—':fmt(n)+(print?'':' /20');
+}
+function missingBookScore(model,c,source){
+ const type=livretLinkedActivity(c);
+ if(!type||Object.hasOwn(model.editedCells?.[c.code]||{},source.col))return null;
+ const original=String(model.originalValues[c.code]?.[source.col]??'').trim();
+ if(original&&!/^N\s*\/?\s*A$/i.test(original))return null;
+ return aiBookRow(model,source,true)?.a[aiTypes.indexOf(type)]??null;
+}
+function filledBookValue(model,c,source){
+ const score=missingBookScore(model,c,source);
+ return score==null?model.originalValues[c.code]?.[source.col]:aiLevel(score);
+}
+
+$('#theme').onclick=()=>{S.settings.theme=!S.settings.theme;save();render()};(async()=>{try{selfTest();db=await openDB();let old=await readDB();if(old?.version===1){S=old;analyzedLivrets=clone(S.savedAnalyzedLivrets||[]);if(migrateFirstPeriod(S)){save();await saveQueue;}}$('#status').textContent='✓ Stockage local prêt'}catch(e){$('#status').textContent='⚠ Stockage non disponible : faites une sauvegarde externe.';console.error(e)}render()})();
 </script><dialog id="riyadaGuide" class="noprint" aria-labelledby="riyadaGuideTitle">
 <div class="guide-heading"><h2 id="riyadaGuideTitle">Guide d’utilisation de RiyadaNote</h2><form method="dialog"><button type="submit" class="secondary">Fermer</button></form></div>
 <nav aria-label="Sommaire du guide"><a href="#guide-start">Démarrer</a><a href="#guide-files">Noms des fichiers</a><a href="#guide-cc">Notes et AI</a><a href="#guide-book">Livret</a><a href="#guide-tarl">TaRL</a><a href="#guide-print">Relevé et impression</a><a href="#guide-backup">Sauvegarde</a></nav>
@@ -2411,6 +3549,6 @@ $('#theme').onclick=()=>{S.settings.theme=!S.settings.theme;save();render()};(as
 </tbody></table></div><p>Ces préfixes servent à vous repérer. RiyadaNote vérifie la structure du classeur. Gardez les feuilles et les en-têtes du modèle. Pour TaRL, la mention dans le fichier doit correspondre au test choisi, même si vous avez renommé le fichier.</p></section><section id="guide-cc"><h3>Saisir les contrôles et les activités intégrées</h3><ul><li>Dans <b>Contrôles continus → Tableau des notes CC</b>, choisissez <b>EVA 1, EVA 2 ou EVA 3</b> et saisissez les notes par compétence. Une fois la saisie complète, la somme sur 20 apparaît dans <b>Note totale CC /20</b>.</li><li>Une note saisie directement dans <b>Note totale CC /20</b> prime sur le total calculé tant qu’elle est enregistrée.</li><li>Dans <b>Activités intégrées</b>, sélectionnez LF, CO, PO ou Participation et devoirs. Chaque activité est sur 5 et leur total sur 20.</li><li>Utilisez le <b>clavier de saisie rapide</b> et, si besoin, <b>Agrandir le tableau</b>. Une note de 0 compte. Laissez vide une compétence non évaluée.</li><li>Pour consulter les résultats d’un élève, cliquez sur <b>Voir fiche</b> dans la liste des élèves.</li></ul></section>
 <section id="guide-book"><h3>Compléter ou corriger le livret</h3><ul><li><b>Importer le livret de compétences</b> ouvre le modèle officiel. Choisissez l’EVA dans <b>Notes par compétence</b>, puis saisissez les notes. Les niveaux A à D sont calculés selon les barèmes disponibles. LF, CO et PO sont repris depuis les AI.</li><li><b>Importer un livret déjà rempli</b> permet de consulter les résultats sans importer de classe. <b>Modifier les noms et résultats</b> ouvre la grille de la classe, avec saisie en niveaux ou en chiffres.</li><li>Pour reporter les notes vers les CC, vérifiez l’association entre la classe et l’élève. Exportez le livret corrigé avant de quitter le mode analyse.</li></ul></section>
 <section id="guide-tarl"><h3>Faire passer ou analyser un test TaRL</h3><ol><li>Choisissez <b>Passer le test</b> pour importer le fichier vierge ou reprendre une saisie, ou <b>Analyser les résultats</b> pour importer le fichier déjà rempli.</li><li>Le type de test (positionnement ou post-test) est reconnu dans le classeur.</li><li>Consultez les paliers, les absences et les résultats par étape. Utilisez <b>Imprimer / PDF</b> ou <b>Exporter Excel</b>.</li></ol></section>
-<section id="guide-print"><h3>Consulter le relevé, imprimer et exporter</h3><p>Ouvrez <b>Analyse et suivi → Relevé des résultats</b>. Choisissez la période 1 ou 2 dans le sélecteur. Pour la période sélectionnée, la moyenne provisoire est calculée avec <b>65 % de la moyenne des trois EVA et 35 % du total AI</b>. Elle reste vide si une note nécessaire manque.</p><p>Utilisez <b>Exporter le fichier officiel rempli</b> pour reporter les notes dans le classeur NotesCC de la classe. Dans <b>Imprimer / PDF</b>, vérifiez l’aperçu et la pagination avant d’enregistrer.</p></section>
+<section id="guide-print"><h3>Consulter le relevé, imprimer et exporter</h3><p>Ouvrez <b>Analyse et suivi → Relevé des résultats</b>. Choisissez la période 1 ou 2 dans le sélecteur. Pour la période sélectionnée, la moyenne provisoire utilise <b>la pondération CC et AI des paramètres</b> (65 % CC et 35 % AI par défaut). Elle reste vide si une note nécessaire manque.</p><p>Utilisez <b>Exporter le fichier officiel rempli</b> pour reporter les notes dans le classeur NotesCC de la classe. Dans <b>Imprimer / PDF</b>, vérifiez l’aperçu et la pagination avant d’enregistrer.</p></section>
 <section id="guide-backup"><h3>Sauvegarder et restaurer les saisies</h3><p>Pour retrouver vos saisies locales, ouvrez la même adresse dans le même profil de navigateur, sur le même appareil. Après chaque séance et avant une mise à jour, ouvrez <b>Paramètres → Sauvegarde et restauration</b> et téléchargez une sauvegarde. Conservez-la dans un dossier sécurisé.</p><p>Sur un autre ordinateur ou après un effacement du navigateur, utilisez <b>Restaurer</b> et choisissez votre fichier de sauvegarde. L’export Excel sert à conserver ou transmettre un classeur rempli.</p></section>
 </dialog></body></html>
