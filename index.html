@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RiyadaNote | Gestion pédagogique</title>
 <style>
 :root{--bg:#eef4fa;--card:#fff;--ink:#17304c;--muted:#64748b;--line:#dce6ef;--blue:#1565c0;--green:#14966c;--shadow:0 5px 20px #183b6510}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,Arial,sans-serif}body.dark{--bg:#101b2b;--card:#19283c;--ink:#e7f1ff;--muted:#a9b8cc;--line:#35465d;--shadow:none}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;background:var(--blue);color:white;padding:10px 15px;font-weight:700}button.secondary{background:var(--card);color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:default}input,select,textarea{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px;max-width:100%}input[type=number]{width:86px}label{display:grid;gap:4px;font-weight:650;color:var(--muted);font-size:13px}aside{position:fixed;inset:0 auto 0 0;width:245px;background:#102d4c;color:white;padding:20px 13px;overflow:auto}.brand{font-size:28px;font-weight:900;letter-spacing:-1px;padding:4px 10px}.brand small{display:block;font-size:12px;font-weight:500;letter-spacing:0;color:#a8d9ff}nav{margin-top:24px;display:grid;gap:6px}nav button{text-align:left;background:transparent;color:#d8ecff;font-size:14px}nav button.active,nav button:hover{background:#25679c;color:white}main{margin-left:245px;padding:25px;max-width:1800px}header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:20px}h1{margin:0;font-size:28px}h2{margin:0 0 12px;font-size:19px}h3{margin:0 0 10px}p{margin:8px 0;color:var(--muted)}.card,.toolbar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.tile{display:flex;flex-direction:column;gap:12px;text-align:left;background:var(--card);color:var(--ink);min-height:145px;border:1px solid var(--line);border-top:5px solid var(--accent);box-shadow:var(--shadow);font-size:17px}.tile span{font-size:32px}.stat{font-size:32px;font-weight:900;color:var(--blue)}.muted{color:var(--muted)}.warn{background:#fff3cd;color:#674600;border:1px solid #f0d489;border-radius:9px;padding:12px;margin:10px 0}.ok{color:var(--green);font-weight:700}.tablewrap{overflow:auto;max-height:66vh;border:1px solid var(--line);border-radius:10px}table{border-collapse:separate;border-spacing:0;width:100%;white-space:nowrap;font-size:14px}th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left}th{background:#dbeafe;color:#17304c;position:sticky;top:0;z-index:1}tr:nth-child(even) td{background:color-mix(in srgb,var(--card),var(--bg) 40%)}.pill{padding:4px 10px;border-radius:20px;font-weight:800;display:inline-block;background:#e2e8f0;color:#334155}.A,.P4{background:#dcfce7;color:#166534}.B,.P3{background:#cffafe;color:#155e75}.C,.P2{background:#fef3c7;color:#92400e}.D,.P1{background:#fee2e2;color:#991b1b}.NA{background:#e2e8f0;color:#64748b}.INC{background:#ede9fe;color:#6d28d9}.val1{background:#16a34a}.val0{background:#dc2626}.tarlcell{min-width:66px;padding:7px}.tarlcell:disabled{opacity:.75;background:#64748b}.barrow{display:grid;grid-template-columns:100px 1fr 70px;align-items:center;gap:10px;margin:10px 0}.bar{height:16px;border-radius:10px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent,#1565c0)}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.spacer{flex:1}.small{font-size:12px}.status{font-size:12px;color:#a8d9ff;padding:18px 10px}dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;width:min(900px,94vw);max-height:90vh;overflow:auto;padding:22px}dialog::backdrop{background:#0e203a88}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.sticky{position:sticky;left:0;background:var(--card);z-index:1}th.sticky{background:#dbeafe;z-index:2}@media(max-width:850px){aside{position:static;width:auto}nav{display:flex;flex-wrap:wrap;margin-top:8px}main{margin:0;padding:14px}header{flex-wrap:wrap}}@media print{aside,header button,.toolbar,.noprint,button{display:none!important}main{margin:0;padding:0}.tablewrap{max-height:none;overflow:visible}body{background:white;color:black}.card{box-shadow:none;border:0}th{position:static}table{white-space:normal}}
-</style><style>.platform-credit{display:grid;justify-items:center;gap:5px;padding:12px 16px;margin:0 0 16px;border:1px solid #42688b;border-radius:10px;background:#173653;color:#f5f8fc;text-align:center;font-size:.96rem}.platform-credit strong{color:#ffdb91;font-weight:800}.platform-credit span{font-size:1.12rem;color:#f8e4bd;line-height:1.5}@media print{.platform-credit{display:none!important}}</style><style>#riyadaGuide{width:min(760px,calc(100% - 32px));max-height:85vh;padding:18px;overflow:auto}#riyadaGuide .guide-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}#riyadaGuide nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0}#riyadaGuide nav a{color:var(--blue);text-decoration:underline}#riyadaGuide section{margin-top:16px}#riyadaGuide li{margin-bottom:5px}</style><style>.livret-column-name{width:100%;min-width:9rem;box-sizing:border-box;text-align:center;font-weight:750}</style></head><body><aside><div class="brand">📘 RiyadaNote<small>Collèges pionniers • Français</small></div><nav id="nav"></nav><div class="status" id="status">Initialisation…</div></aside><main><header><div><div class="muted small">GESTION PÉDAGOGIQUE · HORS CONNEXION</div><h1 id="title"></h1></div><button class="secondary" id="theme">☀ Mode clair / sombre</button></header><div class="platform-credit noprint"><div>Plateforme conçue par l’enseignant <strong>Ali Raigat</strong></div><span lang="ar" dir="rtl">(ادعو لابي بالرحمة)</span><button type="button" class="secondary" onclick="document.getElementById('riyadaGuide').showModal()">Guide d’utilisation</button></div><section id="view"></section></main><dialog id="dlg"></dialog><input type="file" id="file" hidden><script>
+</style><style>.platform-credit{display:grid;justify-items:center;gap:5px;padding:12px 16px;margin:0 0 16px;border:1px solid #42688b;border-radius:10px;background:#173653;color:#f5f8fc;text-align:center;font-size:.96rem}.platform-credit strong{color:#ffdb91;font-weight:800}.platform-credit span{font-size:1.12rem;color:#f8e4bd;line-height:1.5}@media print{.platform-credit{display:none!important}}</style><style>#riyadaGuide{width:min(760px,calc(100% - 32px));max-height:85vh;padding:18px;overflow:auto}#riyadaGuide .guide-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}#riyadaGuide nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:12px 0}#riyadaGuide nav a{color:var(--blue);text-decoration:underline}#riyadaGuide section{margin-top:16px}#riyadaGuide li{margin-bottom:5px}</style><style>.livret-column-name{width:100%;min-width:9rem;box-sizing:border-box;text-align:center;font-weight:750}</style></head><body><aside><div class="brand">📘 RiyadaNote<small>Collèges pionniers • Français</small></div><nav id="nav"></nav><div class="status" id="status">Initialisation…</div></aside><main><header><div><div class="muted small">GESTION PÉDAGOGIQUE · HORS CONNEXION</div><h1 id="title"></h1></div><div class="row noprint"><button class="secondary" onclick="openFichesCompetences()">Fiches de compétences</button><button class="secondary" id="theme">☀ Mode clair / sombre</button></div></header><div class="platform-credit noprint"><div>Plateforme conçue par l’enseignant <strong>Ali Raigat</strong></div><span lang="ar" dir="rtl">(ادعو لابي بالرحمة)</span><button type="button" class="secondary" onclick="document.getElementById('riyadaGuide').showModal()">Guide d’utilisation</button></div><section id="view"></section></main><dialog id="dlg"></dialog><input type="file" id="file" hidden><script>
 'use strict';
 const $=s=>document.querySelector(s), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), norm=x=>String(x??'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toUpperCase().replace(/[^A-Z0-9]/g,''), num=x=>x!==''&&x!=null&&Number.isFinite(Number(String(x).replace(',','.')))?Number(String(x).replace(',','.')):null, rnd=x=>Math.round(x*100)/100, fmt=x=>x==null?'—':String(rnd(x)).replace('.',','), uid=()=>crypto.randomUUID?.()||Date.now()+'-'+Math.random(), clone=x=>JSON.parse(JSON.stringify(x));
 const pages=[['home','🏠','Tableau de bord','#f59e0b'],['classes','👥','Élèves et classes','#1685d4'],['desc','📋','Descriptifs','#d946a5'],['cc','📝','Contrôles continus','#f97316'],['ai','🧩','Activités intégrées','#16a34a'],['livret','📚','Livrets de compétences','#8b5cf6'],['search','🔎','Recherche élève','#eab308'],['stats','📊','Statistiques','#06b6d4'],['releve','📑','Relevé général','#0891b2'],['tarl','🎯','TaRL','#6366f1'],['settings','⚙','Paramètres','#db2777']];
@@ -2273,6 +2273,126 @@ function migrateFirstPeriod(state){
 const cloudLocalSave=save;save=function(){cloudLocalSave();cloudSchedule()};
 const cloudOldSettings=settings;settings=function(){return cloudOldSettings()+cloudSettings()};
 
+
+const ficheCompetences = [
+  ['CE1F','Compréhension directe'], ['VLA1F','Identification'],
+  ['CE1','Compréhension directe'], ['CE2','Compréhension indirecte'],
+  ['CE3','Compréhension intégrative, critique et créative'],
+  ['VLA','Vocabulaire, langue et actes de parole'], ['PE','Production de l’écrit'],
+  ['CO','Compréhension de l’oral'], ['PO','Production de l’oral'], ['LF','Lecture fluence']
+];
+
+function ficheData(group, period, students){
+  const previous = {...ctx};
+  const previousMode = livretMode;
+  try {
+    Object.assign(ctx,{classId:group.id,sem:1,period,cc:1});
+    livretMode='saisie';
+    const model=livretDisplayModel();
+    const competencies=livretDisplayCompetences(model);
+    const analyzed=analyzedLivrets[analyzedLivretIndex];
+    const imported=Number(String(analyzed?.meta?.period||'').match(/[1-5]/)?.[0])===period
+      ? analyzed : null;
+    const importedStudents=new Map();
+    for(const source of imported?.sourceStudents||[]){
+      const linked=filledLivretLinkedStudent(imported,source,group);
+      if(linked)importedStudents.set(linked.id,source);
+    }
+    return students.map(student=>{
+      const col=model.columns?.[student.code];
+      const source=col ? model.sourceStudents.find(row=>row.col===col) : null;
+      const bands=ficheCompetences.map(([code])=>{
+        const item=competencies.find(row=>livretCompetenceKey(row)===code);
+        if(source&&item){
+          const raw=sourceLivretCell(model,item,source);
+          const band=cleanMastery(livretPresentationValue(model,item,source));
+          if(band)return band;
+          if(model.manualValues?.[item.code]?.[source.col]&&raw==='N/A')return '';
+        }
+        const band=cleanMastery(livretValue(student,code));
+        if(band)return band;
+        const importedSource=importedStudents.get(student.id);
+        const importedItem=imported?.sourceCompetences?.find(row=>livretCompetenceKey(row)===code);
+        return importedSource&&importedItem
+          ? cleanMastery(imported.originalValues?.[importedItem.code]?.[importedSource.col]) : '';
+      });
+      return {name:student.latinName||student.name, code:student.code, bands, score:effectiveCC(student.id,period,1,1)};
+    });
+  } finally {
+    Object.assign(ctx,previous);
+    livretMode=previousMode;
+  }
+}
+
+function fichePage(group,period,record){
+  const letters=Array.from(String(record.code||'').trim());
+  const boxes=Array.from({length:Math.max(10,letters.length)},(_,i)=>'<span>'+esc(letters[i]||'')+'</span>').join('');
+  const rows=ficheCompetences.map(([code,label],i)=>'<tr><th scope="row">'+code+'</th><td>'+label+'</td>'+
+    ['A','B','C','D'].map(band=>'<td><span class="circle">'+(record.bands[i]===band?'X':'')+'</span></td>').join('')+'</tr>').join('');
+  return `<section class="sheet"><h1>LANGUE FRANÇAISE</h1><h2>FICHE INDIVIDUELLE DE COMPÉTENCES</h2>
+  <div class="identity"><div><b>Nom et prénom</b><strong>${esc(record.name)}</strong>Classe : ${esc(group.name)}</div>
+  <div><b>Premier semestre · Période ${period}</b><br>Contrôle surveillé 1<br>Année scolaire ${esc(S.settings.year)}</div></div>
+  <div class="massar"><b>Code Massar</b><div>${boxes}</div></div>
+  <p>Une croix indique le niveau de maîtrise enregistré pour chaque compétence.</p>
+  <table><colgroup><col style="width:12%"><col style="width:51%"><col span="4" style="width:9.25%"></colgroup>
+  <thead><tr><th>Code</th><th>Compétence</th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead><tbody>${rows}</tbody></table>
+  <div class="global"><b>Note globale du devoir</b><strong>${record.score==null?'':esc(fmt(record.score))+' / 20'}</strong></div></section>`;
+}
+
+function fichesPrint(group,period,students){
+  const pages=ficheData(group,period,students).map(record=>fichePage(group,period,record)).join('');
+  const fileTitle='Fiches de compétences - '+group.name+' - Période '+period;
+  const printWindow=window.open('','_blank');
+  if(!printWindow)return note('Autorisez l’ouverture de la fenêtre d’impression pour RiyadaNote.');
+  printWindow.document.open();
+  printWindow.document.write(`<!doctype html><html lang="fr"><meta charset="utf-8"><title>${esc(fileTitle)}</title>
+  <style>
+  @page{size:A4 portrait;margin:12mm}
+  *{box-sizing:border-box}body{margin:0;color:#111;background:#fff;font:10pt Arial,sans-serif}
+  .sheet{max-width:186mm;margin:0 auto;break-after:page}.sheet:last-child{break-after:auto}
+  h1,h2{text-align:center;margin:0}h1{font-size:15pt}h2{font-size:12pt;margin:2mm 0 5mm}
+  .identity{border-top:1px solid;padding:4mm 0;display:grid;grid-template-columns:1fr 1fr;line-height:1.5}
+  .identity>div+div{border-left:1px solid;text-align:center}.identity strong{display:block;font-size:13pt;overflow-wrap:anywhere}
+  .massar{display:flex;align-items:center;gap:5mm;margin:5mm 0}.massar div{display:flex;flex-wrap:wrap;gap:.7mm}
+  .massar span{width:7.5mm;height:8mm;border:1px solid;display:grid;place-items:center;font-weight:bold}
+  p{font-size:9pt;margin:0 0 3mm}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{border:1px solid;text-align:center;padding:1.5mm}
+  thead th{background:#e5ebee;print-color-adjust:exact;-webkit-print-color-adjust:exact;height:11mm}
+  tbody tr{height:14mm;break-inside:avoid}tbody td:nth-child(2){text-align:left;padding-left:3mm}
+  .circle{display:inline-flex;align-items:center;justify-content:center;width:7mm;height:7mm;border:1px solid;border-radius:50%;font-weight:bold}
+  .global{border:1px solid;margin-top:3mm;display:grid;grid-template-columns:63% 37%;text-align:center}
+  .global>*{padding:3mm}.global strong{border-left:1px solid}
+  .print-tools{padding:10px;text-align:center}@media print{.print-tools{display:none}}
+  </style><body><div class="print-tools"><button onclick="window.print()">Imprimer / Enregistrer en PDF</button></div>${pages}</body></html>`);
+  printWindow.document.close();
+  printWindow.focus();
+  printWindow.print();
+}
+
+function openFichesCompetences(){
+  const groups=S.classes.filter(group=>group.students?.length);
+  if(!groups.length)return note('Ajoutez ou importez une classe contenant des élèves.');
+  const groupId=groups.some(group=>group.id===ctx.classId)?ctx.classId:groups[0].id;
+  const d=dialog(`<h2>Fiches de compétences</h2><form id="fiche-export-form" class="formgrid">
+    <label>Classe<select name="classe">${opt(groups.map(group=>[group.id,group.name]),groupId)}</select></label>
+    <label>Période<select name="periode">${opt(allowedPeriods(1).map(period=>[period,'Période '+period]),ctx.period)}</select></label>
+    <label>Élève<select name="eleve"></select></label>
+    <button type="submit" value="one">Exporter la fiche de l’élève</button>
+    <button type="submit" value="all" formnovalidate>Exporter toutes les fiches de la classe</button></form>`);
+  const form=d.querySelector('#fiche-export-form');
+  const fields=form.elements;
+  const selectedGroup=()=>groups.find(group=>group.id===fields.classe.value);
+  const update=()=>{fields.eleve.innerHTML=opt(selectedGroup().students.map(student=>[student.id,student.latinName||student.name]),'');};
+  fields.classe.onchange=update;
+  update();
+  form.onsubmit=event=>{
+    event.preventDefault();
+    const group=selectedGroup();
+    const period=Number(fields.periode.value);
+    const students=event.submitter?.value==='all'?group.students:group.students.filter(student=>student.id===fields.eleve.value);
+    if(!students.length)return note('Sélectionnez un élève.');
+    fichesPrint(group,period,students);
+  };
+}
 
 $('#theme').onclick=()=>{S.settings.theme=!S.settings.theme;save();render()};(async()=>{try{selfTest();db=await openDB();let old=await readDB();if(old?.version===1){S=old;if(migrateFirstPeriod(S)){save();await saveQueue;}}$('#status').textContent='✓ Stockage local prêt'}catch(e){$('#status').textContent='⚠ Stockage non disponible : faites une sauvegarde externe.';console.error(e)}render()})();
 </script><dialog id="riyadaGuide" class="noprint" aria-labelledby="riyadaGuideTitle">
